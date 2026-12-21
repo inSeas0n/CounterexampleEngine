@@ -1,0 +1,101 @@
+[project]
+name = "counterexample-engine"
+version = "1.0.0"
+description = "Silicon-accelerated differentiable relaxation, AVX-512 exact search, rational witness snapping, and Pure-Init Lean 4.37.0 Palomar 5/5 disproof engine for open mathematical conjectures."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+keywords = [
+    "counterexample-discovery",
+    "lean4",
+    "formal-verification",
+    "palomar",
+    "cuda",
+    "nvrtc",
+    "avx512",
+    "z3",
+    "spectral-graph-theory",
+    "optimization",
+]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "torch",
+    "numpy>=2.2",
+    "scipy>=1.15",
+    "sympy>=1.14",
+    "mpmath>=1.3",
+    "gmpy2>=2.2",
+    "python-flint>=0.8",
+    "z3-solver>=4.14",
+    "networkx>=3.4",
+    "python-sat>=1.8",
+    "cvxpy>=1.6",
+    "ortools>=9.12",
+    "highspy>=1.9",
+    "openevolve>=0.4.1",
+    "optuna>=4.0",
+    "httpx>=0.28",
+    "google-genai>=3.6.1",
+    "python-igraph>=1.0.0",
+]
+
+[project.optional-dependencies]
+ci = [
+    "numpy>=2.2",
+    "z3-solver>=4.14",
+    "pytest>=8.3",
+    "ruff>=0.11",
+]
+
+[project.urls]
+Homepage = "https://github.com/inSeas0n/CounterexampleEngine"
+Repository = "https://github.com/inSeas0n/CounterexampleEngine"
+Issues = "https://github.com/inSeas0n/CounterexampleEngine/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+    "ty>=0.0.1a1",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu134"
+url = "https://download.pytorch.org/whl/cu134"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu134" },
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ce_engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+extend-exclude = ["out"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "PERF", "PIE", "RUF"]
+ignore = ["E501"]
+
+[tool.ty.environment]
+python = ".venv"
+python-version = "3.14"
+
+[tool.ty.src]
+exclude = [".pytest_cache", "out", ".venv"]

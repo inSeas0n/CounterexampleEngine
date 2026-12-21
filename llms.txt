@@ -1,0 +1,23 @@
+# CounterexampleEngine (v1.0.0) — Machine Discovery Card (llms.txt)
+# Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
+# Repo: https://github.com/inSeas0n/CounterexampleEngine | Site: https://jordanendres.com
+# Pillar: Pillar II (Silicon & Hardware-Accelerated Search) | License: MIT
+# Epistemic Tiers: LEAN_KERNEL, Z3_SMT, HARDWARE_PARITY, EMPIRICAL_BENCH
+# Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio.
+
+## Summary
+- Pitch: Dual-rail RTX sm_89 NVRTC + AVX-512 counterexample discovery engine with 80-thm Pure-Init Lean 4.37.0 Palomar 5/5 soundness tower
+- Verified Headline: 80 Pure-Init Lean 4.37.0 thms (50 SpectralCertLib + 15 E8MotifBridge + 15 SnapGateSoundness) · 5/5 KERNEL_PARANOID · 8/8 negs · 20 golden vectors · 8/10 blind Tier-0 + 0/5 decoy phantoms (RTX 4070 Ti SUPER sm_89)
+- External Status: 0 Mathlib · 0 sorryAx · 0 native_decide · 0 Classical.choice on E8MotifBridge & SnapGateSoundness · 188/188 pytest pass
+
+## Commands
+- Lean 4.37.0 Tower: `cd lean && lake build && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean && lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean`
+- Golden Vectors: `cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean`
+- Fast CPU Parity & Z3: `pytest -v tests/test_lean_palomar_and_golden_vectors.py`
+- Full Calibration Gate: `python -m ce_engine.cli calibrate --min-pass 8 --max-decoy-min 10 --out out/calibration`
+
+## Key Paths
+- `lean/CounterexampleCert.lean`, `lean/SpectralCertLib.lean`, `lean/E8MotifBridge.lean`, `lean/SnapGateSoundness.lean`, `lean/Challenge.lean`, `lean/VerifyAxioms.lean`, `lean/EmitGoldenVectors.lean`, `lean/neg/neg_01..neg_08.lean`
+- `formalization.yaml`, `comparator.json`, `artifacts/golden_vectors.json`, `SHA256SUMS.txt`
+- `src/ce_engine/gpu/tabu_sm89_kernels.cu`, `src/ce_engine/gpu/nvrtc_runner.py`, `src/ce_engine/exact_lane/avx512_graph_bits.cpp`, `src/ce_engine/certify/snap_and_certify.py`
+- `tests/test_lean_palomar_and_golden_vectors.py`, `.github/workflows/ci.yml`

@@ -1,0 +1,29 @@
+name = "CounterexampleCert"
+version = "1.0.0"
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
+defaultTargets = [
+  "SpectralCertLib",
+  "E8MotifBridge",
+  "SnapGateSoundness",
+  "CounterexampleCert",
+  "Challenge",
+  "VerifyAxioms"
+]
+
+[[lean_lib]]
+name = "SpectralCertLib"
+
+[[lean_lib]]
+name = "E8MotifBridge"
+
+[[lean_lib]]
+name = "SnapGateSoundness"
+
+[[lean_lib]]
+name = "CounterexampleCert"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "VerifyAxioms"

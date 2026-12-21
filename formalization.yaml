@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "CounterexampleEngine v1.0.0: Silicon-Accelerated Counterexample Discovery & Pure-Init Lean 4.37.0 Spectral, E8 & Snap-Gate Soundness Tower"
+  description: >-
+    Unified 3-module Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorryAx, 0 native_decide,
+    0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 grind) verification tower for CounterexampleEngine
+    v1.0.0 (80 public theorems: 50 in SpectralCertLib, 15 zero-Classical.choice in E8MotifBridge,
+    and 15 zero-Classical.choice in SnapGateSoundness). Proves universal spectral soundness over any
+    LinearOrderedCommRing (Collatz-Wielandt, shifted Cholesky-Gershgorin SOS, Rayleigh quotient,
+    Gram PSD), constructive arbitrary-length integer Cauchy-Schwarz and pair-checker soundness, and
+    exact unscaled 2x2 plus recursive arbitrary-dimension n x n integer LDL^T PSD, Lipschitz
+    snap-margin separation, and zero-phantom decoy quarantine soundness. Paired with 8 kernel-failing
+    negative controls (lean/neg/neg_01..neg_08.lean), 20 executable Lean-to-Python/Flint/Z3 golden
+    vectors (artifacts/golden_vectors.json), Ryzen 9800X3D AVX-512 bit-exact parity, and RTX 4070 Ti
+    SUPER sm_89 NVRTC calibration with zero decoy phantoms.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "cs.LO"
+    - "cs.MS"
+    - "math.CO"
+    - "math.OC"
+  msc2020:
+    - "68V15"
+    - "68V20"
+    - "05C50"
+    - "15A18"
+
+sources:
+  - title: "CounterexampleEngine v1.0.0: GPU Differentiable Relaxation, AVX-512 Exact Search, Rational Witness Snapping, and Pure-Init Lean 4.37.0 Disproof Certification"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://github.com/inSeas0n/CounterexampleEngine"
+    type: "software"
+    location: "https://github.com/inSeas0n/CounterexampleEngine"
+    relationship: "original"
+    note: "Primary open-source repository (MIT license); Zenodo v1.0.0 archival DOI minted upon release."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json verification convention (arXiv:2611.21749); mathematically
+      independent Pure-Init Lean 4.37.0 formalization of spectral bounds, E8 Cauchy-Schwarz
+      motifs, recursive integer LDL^T PSD checks, Lipschitz snap margins, and decoy quarantine.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs axiom pinning (0 Classical.choice on E8MotifBridge and SnapGateSoundness), 8/8 kernel negative controls, 20 differential golden vectors, Z3 5.5.0 laws, and 5-kernel Palomar replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU); bounded RTX 4070 Ti SUPER sm_89 runtime parity"
+  notes: >-
+    Research direction, formalization design, and verification gates were directed and reviewed
+    by Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all 80 Pure-Init Lean 4.37.0
+    theorems, 8 failing negative controls, 20 differential golden vectors, Z3 5.5.0 proofs,
+    AVX-512/GPU hardware checks, and independent external kernel replays (leanchecker-paranoid,
+    nanoda_bin, con-leche, con-ron) were independently machine-checked. Affiliation Disclaimer:
+    This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by,
+    sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., NVIDIA
+    Corporation, AMD, or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 80 Pure-Init Lean 4.37.0 theorems across SpectralCertLib.lean (50 theorems, standard
+    Lean axioms), E8MotifBridge.lean (15 theorems, 0 Classical.choice), and SnapGateSoundness.lean
+    (15 theorems, 0 Classical.choice), unified by CounterexampleCert.lean, restated and
+    #guard_msgs-pinned across 20 headline theorems in Challenge.lean, audited in VerifyAxioms.lean,
+    paired with 20 golden vectors in artifacts/golden_vectors.json (via EmitGoldenVectors.lean)
+    and 8 individual failing kernel negative controls in lean/neg/.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean && lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean"
+  main_results:
+    - declaration: "S.collatz_wielandt_sound"
+      file: "lean/SpectralCertLib.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "S.cholesky_gershgorin_sos_sound"
+      file: "lean/SpectralCertLib.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "S.eig_pos_of_pd"
+      file: "lean/SpectralCertLib.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "S.rayleigh_lower_sound"
+      file: "lean/SpectralCertLib.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "S.rayleigh_eig_lower_sound"
+      file: "lean/SpectralCertLib.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "S.gram_psd_sound"
+      file: "lean/SpectralCertLib.lean"
+      sorry_count: 0
+      axioms: ["Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "E8MotifBridge.cauchy_schwarz_pair"
+      file: "lean/E8MotifBridge.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "E8MotifBridge.cauchy_schwarz_list"
+      file: "lean/E8MotifBridge.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "E8MotifBridge.diagProd_nonneg_of_nonneg"
+      file: "lean/E8MotifBridge.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "E8MotifBridge.checkAllNatPairs_sound"
+      file: "lean/E8MotifBridge.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SnapGateSoundness.ldlt2_psd_sound"
+      file: "lean/SnapGateSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SnapGateSoundness.ldlt2_pd_sound"
+      file: "lean/SnapGateSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SnapGateSoundness.checkLDLT2_sound"
+      file: "lean/SnapGateSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SnapGateSoundness.ldlt_weighted_sos_nonneg"
+      file: "lean/SnapGateSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SnapGateSoundness.schur_step_psd_sound"
+      file: "lean/SnapGateSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SnapGateSoundness.checkRecLDLTPsd_sound"
+      file: "lean/SnapGateSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SnapGateSoundness.lipschitz_snap_margin_sound"
+      file: "lean/SnapGateSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SnapGateSoundness.scaled_lipschitz_snap_sound"
+      file: "lean/SnapGateSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SnapGateSoundness.decoy_quarantine_zero_phantom"
+      file: "lean/SnapGateSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "SnapGateSoundness.decoy_batch_zero_phantoms"
+      file: "lean/SnapGateSoundness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"

@@ -1,0 +1,40 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "CounterexampleEngine",
+  "description": "Silicon-accelerated counterexample discovery and Pure-Init Lean 4.37.0 Palomar 5/5 disproof certification engine combining RTX sm_89 NVRTC bit-packed Tabu and differentiable manifold relaxation, Ryzen AVX-512 single-ZMM bitset graph kernels, arbitrary-precision Flint/Arb rational snapping, an 80-theorem 3-module Pure-Init Lean 4.37.0 soundness tower (SpectralCertLib, E8MotifBridge, SnapGateSoundness; zero Classical.choice on E8MotifBridge and SnapGateSoundness), 8 kernel-failing negative controls, 20 differential golden vectors, and Z3 5.5.0 soundness laws.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/inSeas0n/CounterexampleEngine",
+  "url": "https://github.com/inSeas0n/CounterexampleEngine",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "programmingLanguage": [
+    "Python",
+    "Lean 4",
+    "CUDA",
+    "C++"
+  ],
+  "keywords": [
+    "counterexample-discovery",
+    "lean4",
+    "formal-verification",
+    "palomar",
+    "cuda",
+    "nvrtc",
+    "avx512",
+    "z3",
+    "spectral-graph-theory",
+    "mathematical-optimization"
+  ]
+}

@@ -1,0 +1,7 @@
+# CounterexampleEngine — Agent Build & Verification Invariants
+<!-- governance: audience=agent authority=normative lifecycle=current mutation=human-approved -->
+
+- **Lean 4.37.0 Palomar Gate (`lean/`):** Run `cd lean && lake build && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean && lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean` sequentially (`ELAN_NO_UPDATE=1`, `CUDA_VISIBLE_DEVICES=-1`). Enforce `0` Mathlib, `0` `sorryAx`, `0` `native_decide`, `0` `grind`, `0` `Classical.choice` on `E8MotifBridge` & `SnapGateSoundness`, and confirm all 8 `lean/neg/neg_*.lean` controls exit non-zero.
+- **Golden Vectors & Differential Parity:** Keep `artifacts/golden_vectors.json` + `.sha256` synced via `lake env lean --run EmitGoldenVectors.lean` and run `ruff check .`, `ty check`, and `pytest -v tests/test_lean_palomar_and_golden_vectors.py`.
+- **Dual-Rail Silicon Safety:** Keep Ollama at `size_vram == 0` and verify GPU quiescence before running `ce_engine.cli calibrate --min-pass 8 --max-decoy-min 10`. Preserve bit-exact AVX-512 vs Python fallback parity (`avx512_wrapper.py`).
+- **Archival Hygiene & Zero-PII:** Keep all tracked text files LF-only (`\n`), maintain zero hardcoded local paths or private workspace names, and keep `SHA256SUMS.txt`, `CITATION.cff`, `codemeta.json`, `.zenodo.json`, `formalization.yaml`, and `comparator.json` in lockstep.

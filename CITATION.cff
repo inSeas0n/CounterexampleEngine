@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, CUDA/AVX-512 kernels, or Pure-Init Lean 4.37.0 / Z3 formalizations, please cite this repository."
+title: "CounterexampleEngine: Silicon-Accelerated Counterexample Discovery and Pure-Init Lean 4.37.0 Disproof Certification"
+type: software
+version: "1.0.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/inSeas0n/CounterexampleEngine"
+url: "https://github.com/inSeas0n/CounterexampleEngine"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    website: "https://jordanendres.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - counterexample-discovery
+  - lean4
+  - formal-verification
+  - palomar
+  - cuda
+  - nvrtc
+  - avx512
+  - z3
+  - spectral-graph-theory
+  - mathematical-optimization

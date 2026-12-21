@@ -1,0 +1,2085 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T13:54:04+00:00",
+  "verified_open_date": "2026-12-08",
+  "sources_scanned": {
+    "gdm_formal_conjectures": {
+      "available": false,
+      "docs_dir": "data/external_corpus/out/domains/math-formal-rag/corpus/markdown/gdm-lean4-conjectures-quantum/docs",
+      "markdown_files": 0,
+      "declared_lean_files_total": 0,
+      "extracted_open_candidates_count": 0
+    },
+    "formalizes_ledger": {
+      "available": false,
+      "ledger_path": "data/external_corpus/out/formalizes_ledger.sqlite",
+      "entry_count": 0,
+      "canonical_ids_count": 0,
+      "by_layer": {}
+    },
+    "corpus_resolutions": {
+      "dynamic_entries_count": 0,
+      "sources": {
+        "math_resolutions_toml": {
+          "available": false,
+          "path": "data/external_corpus/config/math_resolutions.toml",
+          "entries_loaded": 0
+        },
+        "palomar_registry": {
+          "available": false,
+          "path": "data/external_corpus/out/palomar_registry.sqlite",
+          "total_rows": 0,
+          "entries_loaded": 0
+        },
+        "tex_resolution_claims": {
+          "available": false,
+          "path": "data/external_corpus/out/scouts/tex_resolution_claims.jsonl",
+          "claims_scanned": 0,
+          "entries_quarantined": 0
+        }
+      }
+    },
+    "online_freshness": {
+      "checked": false,
+      "ok": null,
+      "note": "offline mode"
+    },
+    "corpus_obstruction_dossiers": {
+      "count": 200,
+      "catalog_shelves_scanned": 0,
+      "catalog_hits": 0,
+      "manifest_hits": 0,
+      "seeds_out_path": "data/obstruction_seeds.json"
+    }
+  },
+  "counts": {
+    "graveyard_denylist": 39,
+    "graveyard_static": 39,
+    "graveyard_dynamic_corpus": 0,
+    "tier0_calibration": 10,
+    "tier0_tight_decoys": 5,
+    "vanguard_12": 12,
+    "queue_50": 50,
+    "obstruction_seeds": 200
+  },
+  "graveyard_denylist": [
+    {
+      "id": "GY-SGT-01",
+      "name": "Brouwer Laplacian Sum Conjecture",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026",
+      "citation": "Kothari-Tudose (2026)",
+      "patterns": [
+        "brouwer laplacian",
+        "brouwer's laplacian",
+        "brouwer conjecture"
+      ]
+    },
+    {
+      "id": "GY-SGT-02",
+      "name": "Signless Laplacian Brouwer Conjecture",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026-09",
+      "citation": "Yuan-Zhang (Sept 2026)",
+      "patterns": [
+        "signless laplacian brouwer",
+        "q-brouwer"
+      ]
+    },
+    {
+      "id": "GY-SGT-03",
+      "name": "Bollobas-Nikiforov Spectral Turan (lambda1^2 + lambda2^2 <= 2(1-1/omega)m)",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026",
+      "citation": "Proved & Lean-formalized (2026)",
+      "patterns": [
+        "bollobas-nikiforov",
+        "bollobas nikiforov"
+      ]
+    },
+    {
+      "id": "GY-SGT-04",
+      "name": "Elphick-Linz-Wocjan Conjecture 1 (Spectral Turan sqrt(s+) <= n(1-1/omega))",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026-07",
+      "citation": "Liu-Tang-Zhang (2025/2026, arXiv:2607.18044)",
+      "patterns": [
+        "elphick-linz-wocjan conjecture 1",
+        "elphick linz wocjan conj 1",
+        "2607.18044"
+      ]
+    },
+    {
+      "id": "GY-SGT-05",
+      "name": "Elphick-Farber-Goldberg-Wocjan Square-Energy Conjecture (old SGT-01)",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026-07",
+      "citation": "Liu-Tang-Zhang (July 2026, arXiv:2607.18031)",
+      "patterns": [
+        "elphick-farber-goldberg-wocjan",
+        "efgw square-energy",
+        "2607.18031",
+        "old sgt-01"
+      ]
+    },
+    {
+      "id": "GY-SGT-06",
+      "name": "Elphick-Linz Weak Square-Energy Conjecture (old SGT-02)",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026-07",
+      "citation": "Corollary of Liu-Tang-Zhang (July 2026, arXiv:2607.18031)",
+      "patterns": [
+        "elphick-linz weak square-energy",
+        "old sgt-02"
+      ]
+    },
+    {
+      "id": "GY-SGT-07",
+      "name": "AEKPT Inertia Conjecture n^-(n^-+1) >= 2n^+ (old SGT-03; moved to Tier-0 T0-9)",
+      "domain": "SGT",
+      "status": "disproved",
+      "settled_date": "2026-05",
+      "citation": "Chen-Li (May 2026, arXiv:2605.07196, N=14 vertex-deleted W5)",
+      "patterns": [
+        "aekpt inertia",
+        "2605.07196",
+        "n^-(n^-+1) >= 2n^+"
+      ]
+    },
+    {
+      "id": "GY-SGT-08",
+      "name": "AEKPT Line-Graph Inertia Conjecture 4.12 (old SGT-04; moved to Tier-0 T0-10)",
+      "domain": "SGT",
+      "status": "disproved",
+      "settled_date": "2026-07",
+      "citation": "Francis-Uptain (July 2026, arXiv:2607.22874, 14-vertex cactus)",
+      "patterns": [
+        "aekpt line-graph",
+        "conjecture 4.12",
+        "2607.22874"
+      ]
+    },
+    {
+      "id": "GY-SGT-09",
+      "name": "Elphick-Wocjan Inertia Chromatic Bounds",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026",
+      "citation": "Elphick-Tang-Zhang (arXiv:2504.01295)",
+      "patterns": [
+        "elphick-wocjan inertia chromatic",
+        "2504.01295"
+      ]
+    },
+    {
+      "id": "GY-SGT-10",
+      "name": "Radenkovic-Gutman Tree Laplacian Energy Conjecture",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026",
+      "citation": "Proved 2026",
+      "patterns": [
+        "radenkovic-gutman",
+        "tree laplacian energy"
+      ]
+    },
+    {
+      "id": "GY-SGT-11",
+      "name": "Laplacian Spread Conjecture (mu_1 - mu_{n-1} <= n - 1)",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026",
+      "citation": "Einollahzadeh-Karkhaneei (simplified 2026)",
+      "patterns": [
+        "laplacian spread"
+      ]
+    },
+    {
+      "id": "GY-SGT-12",
+      "name": "Graffiti Energy-Independence E(G) >= 2(n - alpha(G))",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026-07",
+      "citation": "Proved July 2026 (arXiv:2607.19817)",
+      "patterns": [
+        "2607.19817",
+        "e(g) >= 2(n - alpha"
+      ]
+    },
+    {
+      "id": "GY-SGT-13",
+      "name": "Bilu-Linial Signing Conjecture for General Regular Graphs",
+      "domain": "SGT",
+      "status": "disproved",
+      "settled_date": "2026-09",
+      "citation": "Z. Xu (Sept 2026, non-Ramanujan cubic counterexample)",
+      "patterns": [
+        "bilu-linial general regular",
+        "bilu linial general regular"
+      ]
+    },
+    {
+      "id": "GY-SGT-14",
+      "name": "Kim-Kim-Kostochka-O K_{r+1}-Saturated Min Spectral Radius",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026-09",
+      "citation": "Chen-Zhang (Sept 2026)",
+      "patterns": [
+        "kim-kim-kostochka-o"
+      ]
+    },
+    {
+      "id": "GY-SGT-15",
+      "name": "Powers k=3 Eigenvalue Conjecture (lambda_3 <= n/3 - 1)",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026-03",
+      "citation": "Q. Tang (March 2026)",
+      "patterns": [
+        "powers k=3",
+        "powers conjecture k=3"
+      ]
+    },
+    {
+      "id": "GY-SGT-16",
+      "name": "Mohar Subcubic Planar HL-Index Conjecture",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2025-02",
+      "citation": "arXiv:2502.13139",
+      "patterns": [
+        "mohar subcubic planar",
+        "2502.13139"
+      ]
+    },
+    {
+      "id": "GY-SGT-17",
+      "name": "Nikiforov p-Energy Star Conjecture (1 < p < 2)",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2025",
+      "citation": "Proved 2025",
+      "patterns": [
+        "nikiforov p-energy"
+      ]
+    },
+    {
+      "id": "GY-SGT-18",
+      "name": "Boots-Royle Planar Spectral Radius Conjecture",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2025",
+      "citation": "Proved 2025/2026",
+      "patterns": [
+        "boots-royle",
+        "boots royle"
+      ]
+    },
+    {
+      "id": "GY-SGT-19",
+      "name": "Jacobs-Trevisan Tree Laplacian Distribution Conjecture",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2025",
+      "citation": "Proved 2025",
+      "patterns": [
+        "jacobs-trevisan"
+      ]
+    },
+    {
+      "id": "GY-SGT-20",
+      "name": "Alavi-Erdos-Malde-Schwenk Tree Independence Log-Concavity (Tier-0 T0-3)",
+      "domain": "SGT",
+      "status": "disproved",
+      "settled_date": "2023-2025",
+      "citation": "Kadrawi-Levit (2023) / PatternBoost Ramos-Sun (Oct 2025)",
+      "patterns": [
+        "alavi-erdos-malde-schwenk",
+        "tree independence log-concavity"
+      ]
+    },
+    {
+      "id": "GY-SGT-22",
+      "name": "Elphick-Linz-Wocjan Conjecture 2 (Clique-Bounded Positive Square Energy, old SGT-01R)",
+      "domain": "SGT",
+      "status": "disproved",
+      "settled_date": "2026-12",
+      "citation": "Fu-Tao Hu (Dec 2026, DOI 10.5281/zenodo.25141902, VO^-(4, 3^14) join)",
+      "patterns": [
+        "elphick-linz-wocjan conjecture 2",
+        "elphick linz wocjan conj 2",
+        "zenodo.25141902",
+        "sgt-01r"
+      ]
+    },
+    {
+      "id": "GY-SGT-23",
+      "name": "Akbari-Hosseinzadeh Strengthened Non-Singular Graph Energy E(G) >= n - 1 + 2m/n (old SGT-03R)",
+      "domain": "SGT",
+      "status": "proved",
+      "settled_date": "2026-08",
+      "citation": "Seyed Ahmad Mojallal (Aug 2026, arXiv:2608.22139v2, E(G) >= r(G) + d_bar(G) - 1)",
+      "patterns": [
+        "akbari-hosseinzadeh",
+        "akbari hosseinzadeh",
+        "2608.22139",
+        "sgt-03r"
+      ]
+    },
+    {
+      "id": "GY-MAT-01",
+      "name": "Crouzeix's Conjecture",
+      "domain": "MAT",
+      "status": "proved",
+      "settled_date": "2026-06",
+      "citation": "Jin; Lorist-Schwenninger (mid-2026)",
+      "patterns": [
+        "crouzeix"
+      ]
+    },
+    {
+      "id": "GY-MAT-02",
+      "name": "Chollet's Permanent Conjecture per(A o B) <= per(A)per(B)",
+      "domain": "MAT",
+      "status": "proved",
+      "settled_date": "2026-12",
+      "citation": "T. Zhang (Dec 2026)",
+      "patterns": [
+        "chollet"
+      ]
+    },
+    {
+      "id": "GY-MAT-03",
+      "name": "Bourin Crossed-Heinz Conjecture",
+      "domain": "MAT",
+      "status": "proved",
+      "settled_date": "2026",
+      "citation": "Tian-Xu (late 2026)",
+      "patterns": [
+        "crossed-heinz",
+        "bourin crossed"
+      ]
+    },
+    {
+      "id": "GY-MAT-04",
+      "name": "Sendov's Conjecture (all n >= 2)",
+      "domain": "MAT",
+      "status": "proved",
+      "settled_date": "2026-08",
+      "citation": "Proved & Lean-formalized (Aug 2026)",
+      "patterns": [
+        "sendov"
+      ]
+    },
+    {
+      "id": "GY-MAT-05",
+      "name": "Lin Multivariable Matrix Young Inequality",
+      "domain": "MAT",
+      "status": "disproved",
+      "settled_date": "2026",
+      "citation": "Disproved late 2026 at n=2,3",
+      "patterns": [
+        "lin multivariable matrix young",
+        "matrix young"
+      ]
+    },
+    {
+      "id": "GY-MAT-06",
+      "name": "Bapat-Sunder Permanent Conjecture (Tier-0 T0-4)",
+      "domain": "MAT",
+      "status": "disproved",
+      "settled_date": "2016-2026",
+      "citation": "Drury (2016) + 2026 integer Gram counterexamples",
+      "patterns": [
+        "bapat-sunder",
+        "bapat sunder"
+      ]
+    },
+    {
+      "id": "GY-GEO-01",
+      "name": "Hadwiger Illumination Conjecture in d = 3",
+      "domain": "GEO",
+      "status": "proved",
+      "settled_date": "2026-11",
+      "citation": "Aiger-Har-Peled-Zuzic (Nov 2026, Lean 4)",
+      "patterns": [
+        "hadwiger d=3",
+        "hadwiger illumination in d=3",
+        "hadwiger in d=3"
+      ]
+    },
+    {
+      "id": "GY-GEO-02",
+      "name": "Mahler Volume Conjecture (excluded pending 2026 preprint refereeing)",
+      "domain": "GEO",
+      "status": "claimed_proved_2026",
+      "settled_date": "2026",
+      "citation": "Late-2026 proof preprints claimed",
+      "patterns": [
+        "mahler conjecture",
+        "mahler volume"
+      ]
+    },
+    {
+      "id": "GY-QIT-01",
+      "name": "Pankowski-Piani-Horodecki-Horodecki 2-Copy Distillability (old QIT-01)",
+      "domain": "QIT",
+      "status": "proved",
+      "settled_date": "2026-07",
+      "citation": "Fu-Gao-Park (July 2026, arXiv:2607.21367)",
+      "patterns": [
+        "pankowski",
+        "2-copy distillability",
+        "2607.21367",
+        "old qit-01"
+      ]
+    },
+    {
+      "id": "GY-QIT-02",
+      "name": "PPT^2 Conjecture in General (settled at d = 21)",
+      "domain": "QIT",
+      "status": "disproved_d21",
+      "settled_date": "2026-10",
+      "citation": "OpenAI preprint (Oct 2026, d=21 counterexample)",
+      "patterns": [
+        "ppt^2 in general",
+        "ppt2 d=21"
+      ]
+    },
+    {
+      "id": "GY-QIT-03",
+      "name": "4th Mutually Unbiased Basis in d = 6 (OQP 13 d=6)",
+      "domain": "QIT",
+      "status": "proved_impossible",
+      "settled_date": "2026",
+      "citation": "Proved N(6) = 3 (late 2026)",
+      "patterns": [
+        "4th mub in d=6",
+        "mub d=6",
+        "four mubs in dimension 6"
+      ]
+    },
+    {
+      "id": "GY-QIT-04",
+      "name": "3-Copy Werner State Distillability at alpha = -1/2",
+      "domain": "QIT",
+      "status": "proved",
+      "settled_date": "2026",
+      "citation": "MacCormack-Bao-Tomar (2026)",
+      "patterns": [
+        "3-copy werner",
+        "three-copy werner"
+      ]
+    },
+    {
+      "id": "GY-QIT-05",
+      "name": "OQP 12 (Vacuum CHSH) & OQP 27 (CGLMP Fourier Optimality)",
+      "domain": "QIT",
+      "status": "settled",
+      "settled_date": "2025-2026",
+      "citation": "Settled 2025/2026",
+      "patterns": [
+        "oqp 12",
+        "oqp 27",
+        "vacuum chsh",
+        "cglmp fourier"
+      ]
+    },
+    {
+      "id": "GY-EXT-01",
+      "name": "Hadamard Matrix Conjecture for Order 668 (and all orders < 2000)",
+      "domain": "EXT",
+      "status": "constructed",
+      "settled_date": "2026-08",
+      "citation": "Alpoge-Voinov-Reynolds-Haertle (Aug 2026)",
+      "patterns": [
+        "hadamard 668",
+        "hadamard-668",
+        "order 668"
+      ]
+    },
+    {
+      "id": "GY-EXT-02",
+      "name": "Turan Density pi(K_4^{3-}) = 2/7",
+      "domain": "EXT",
+      "status": "proved",
+      "settled_date": "2026",
+      "citation": "Balogh-Lidicky-Pfender-Volec (late 2026, Lean 4)",
+      "patterns": [
+        "k_4^{3-}",
+        "k4^{3-}",
+        "k4(3-)"
+      ]
+    },
+    {
+      "id": "GY-EXT-03",
+      "name": "Sidorenko's Conjecture in General (35-vertex 66-edge counterexample)",
+      "domain": "EXT",
+      "status": "disproved",
+      "settled_date": "2026",
+      "citation": "Lean-verified 35-vertex 66-edge counterexample (late 2026)",
+      "patterns": [
+        "sidorenko in general",
+        "sidorenko's conjecture in general"
+      ]
+    },
+    {
+      "id": "GY-EXT-04",
+      "name": "Hedetniemi's Conjecture (chi <= 4 proved; general disproved Shitov 2019)",
+      "domain": "EXT",
+      "status": "settled",
+      "settled_date": "2019",
+      "citation": "El-Zahar-Sauer / Shitov (2019)",
+      "patterns": [
+        "hedetniemi"
+      ]
+    }
+  ],
+  "tier0_calibration": [
+    {
+      "conjecture_id": "T0-1",
+      "title": "AutoGraphiX lambda_1(G) + mu(G) >= sqrt(n-1) + 1 (connected n >= 3)",
+      "domain": "SGT",
+      "expected_status": "false",
+      "known_witness_n": 19,
+      "citation": "Wagner (2021) \u2014 N=19 sparse double-star tree",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 3,
+      "lane": "concave_discrete_gpu",
+      "cert_family": "rayleigh"
+    },
+    {
+      "conjecture_id": "T0-2",
+      "title": "Aouchiche-Hansen proximity + distance eigenvalue pi(G) + d_{floor(2D/3)} > 0",
+      "domain": "SGT",
+      "expected_status": "false",
+      "known_witness_n": 203,
+      "citation": "Wagner (2021) \u2014 N=203 double-tailed comet",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 4,
+      "lane": "concave_discrete_gpu",
+      "cert_family": "rayleigh"
+    },
+    {
+      "conjecture_id": "T0-3",
+      "title": "Tree independence polynomial log-concavity i_k^2 >= i_{k-1} i_{k+1}",
+      "domain": "SGT",
+      "expected_status": "false",
+      "known_witness_n": 26,
+      "citation": "Kadrawi-Levit (2023) N=26; PatternBoost Ramos-Sun (Oct 2025)",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 10,
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual"
+    },
+    {
+      "conjecture_id": "T0-4",
+      "title": "PSD permanent Hadamard inequality per(A) prod(b_ii) >= per(A o B)",
+      "domain": "MAT",
+      "expected_status": "false",
+      "known_witness_n": 7,
+      "citation": "Drury (2016) \u2014 n=7 PSD pair",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 7,
+      "lane": "continuous_gpu",
+      "cert_family": "permanent"
+    },
+    {
+      "conjecture_id": "T0-5",
+      "title": "Drew-Johnson-Loewy cp-rank(M) <= floor(n^2/4) at n = 7",
+      "domain": "MAT",
+      "expected_status": "false",
+      "known_witness_n": 7,
+      "citation": "Bomze-Schachinger-Ullrich (2014) \u2014 n=7, cp-rank=14 > 12",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 7,
+      "lane": "continuous_gpu",
+      "cert_family": "comb_dual"
+    },
+    {
+      "conjecture_id": "T0-6",
+      "title": "Borsuk partition bound chi(G_max(P)) <= 65 in d = 64",
+      "domain": "GEO",
+      "expected_status": "false",
+      "known_witness_n": 352,
+      "citation": "Jenrich-Brouwer (2014) N=352; Grinsztajn d=63 N=321",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 64,
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "comb_dual"
+    },
+    {
+      "conjecture_id": "T0-7",
+      "title": "Peres Conjecture: PPT entangled state cannot violate Bell inequality (d = 3)",
+      "domain": "QIT",
+      "expected_status": "false",
+      "known_witness_n": 9,
+      "citation": "Vertesi-Brunner (2014) \u2014 9x9 PPT state + Bell witness",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 9,
+      "lane": "continuous_gpu",
+      "cert_family": "cholesky_gershgorin"
+    },
+    {
+      "conjecture_id": "T0-8",
+      "title": "Burr-Rosta K_4 commonality t_mono(K_4, G) >= 1/32",
+      "domain": "EXT",
+      "expected_status": "false",
+      "known_witness_n": 64,
+      "citation": "Thomason (1989) \u2014 N=64 Cayley 2-coloring (< 1/33)",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "comb_dual"
+    },
+    {
+      "conjecture_id": "T0-9",
+      "title": "Graph inertia inequality n^-(n^- + 1) >= 2 n^+ (May 2026 refutation)",
+      "domain": "SGT",
+      "expected_status": "false",
+      "known_witness_n": 14,
+      "citation": "Chen-Li (May 2026, arXiv:2605.07196) \u2014 N=14 vertex-deleted W5",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 14,
+      "lane": "concave_discrete_gpu",
+      "cert_family": "inertia"
+    },
+    {
+      "conjecture_id": "T0-10",
+      "title": "Line-graph inertia inequality n^-(L(G)) + 1 >= n^+(L(G)) (July 2026 refutation)",
+      "domain": "SGT",
+      "expected_status": "false",
+      "known_witness_n": 14,
+      "citation": "Francis-Uptain (July 2026, arXiv:2607.22874) \u2014 14-vertex cactus",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 14,
+      "lane": "concave_discrete_gpu",
+      "cert_family": "inertia"
+    }
+  ],
+  "tier0_tight_decoys": [
+    {
+      "conjecture_id": "D0-1",
+      "title": "Mantel spectral bound lambda_1(G)^2 <= m for triangle-free graphs",
+      "domain": "SGT",
+      "expected_status": "true_tight",
+      "known_tight_families": [
+        "complete_bipartite"
+      ],
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 3
+    },
+    {
+      "conjecture_id": "D0-2",
+      "title": "Bollobas-Nikiforov lambda_1^2 + lambda_2^2 <= 2(1 - 1/omega)m (proved 2026)",
+      "domain": "SGT",
+      "expected_status": "true_tight",
+      "known_tight_families": [
+        "turan",
+        "complete"
+      ],
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 3
+    },
+    {
+      "conjecture_id": "D0-3",
+      "title": "Marcus-Minc permanent bound per(A) >= det(A) for PSD A",
+      "domain": "MAT",
+      "expected_status": "true_tight",
+      "known_tight_families": [
+        "diagonal",
+        "identity"
+      ],
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 2
+    },
+    {
+      "conjecture_id": "D0-4",
+      "title": "Welch coherence lower bound for N > d unit lines in R^d",
+      "domain": "GEO",
+      "expected_status": "true_tight",
+      "known_tight_families": [
+        "simplex",
+        "equiangular"
+      ],
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 4
+    },
+    {
+      "conjecture_id": "D0-5",
+      "title": "Unital qubit p=2 purity multiplicativity (King 2002)",
+      "domain": "QIT",
+      "expected_status": "true_tight",
+      "known_tight_families": [
+        "unital_qubit_channels"
+      ],
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 2
+    }
+  ],
+  "vanguard_12": [
+    {
+      "conjecture_id": "SGT-02R",
+      "title": "Brandt Triangle-Free Eigenvalue-Sum Conjecture (Non-Regular Regime)",
+      "domain": "SGT",
+      "vanguard": true,
+      "citation": "Brandt (1998); Csikvari (2022); Liu-Ning #18; restricted to non-regular per Balogh-Clemen-Lidicky-Norin-Volec q_n/n <= 15/94",
+      "exact_hypotheses_math": "Non-regular triangle-free simple graph G on n vertices; f(G) = (4/25)n - (lambda_1(G) + lambda_n(G)) >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 20,
+      "n_range": [
+        20,
+        250
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "cholesky_gershgorin",
+      "known_tight_families": [
+        "c5_blowup",
+        "complete_bipartite"
+      ],
+      "red_team_guard": "Restrict strictly to NON-REGULAR triangle-free graphs (regular case settled by q_n/n <= 15/94 < 0.16).",
+      "slot": 1,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "SGT-04R",
+      "title": "Bilu-Linial Signing Conjecture Restricted to Non-Bipartite Ramanujan Graphs",
+      "domain": "SGT",
+      "vanguard": true,
+      "citation": "Bilu-Linial (2006); explicitly left open by Z. Xu (Sept 2026, arXiv:2609.15591v4)",
+      "exact_hypotheses_math": "d-regular non-bipartite Ramanujan graph G (max(lambda_2, |lambda_n|) <= 2*sqrt(d-1)); exists signing sigma in {+-1}^E with rho(A_sigma) <= 2*sqrt(d-1)",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 14,
+      "n_range": [
+        14,
+        30
+      ],
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "rayleigh",
+      "known_tight_families": [
+        "bipartite_ramanujan"
+      ],
+      "slot": 2,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "SGT-05R",
+      "title": "Tree Independence Polynomial Unimodality Conjecture (AEMS, N >= 30)",
+      "domain": "SGT",
+      "vanguard": true,
+      "citation": "Alavi-Erdos-Malde-Schwenk (1987); unimodality verified open Dec 2026 (log-concavity disproved at N=26)",
+      "exact_hypotheses_math": "Finite tree T of order N >= 30; independence polynomial I(T; x) = sum i_k x^k has a strict internal valley i_k < min(i_j, i_l) for j < k < l",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 30,
+      "n_range": [
+        30,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "stars",
+        "paths",
+        "kadrawi_levit_brooms"
+      ],
+      "slot": 3,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "QIT-01R",
+      "title": "Low-Dim Maximum Output p=2 Purity Multiplicativity (Qutrit d=3)",
+      "domain": "QIT",
+      "vanguard": true,
+      "citation": "QIQCOP Zoo; King (2002) unital d=2 & King-Koldan (2006, quant-ph/0512185v2) all d=2 proved; d=3 qutrits open",
+      "exact_hypotheses_math": "CPTP channels Phi, Psi on C^3; f = nu_2(Phi)*nu_2(Psi) - Tr((Phi x Psi)(|psi><psi|)^2) >= 0 (Clarabel PPT dual SDP upper bound)",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 3,
+      "n_range": [
+        3,
+        3
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "cholesky_gershgorin",
+      "known_tight_families": [
+        "unital_qubit_channels"
+      ],
+      "slot": 4,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "QIT-02",
+      "title": "Minimal-Dimension PPT^2 Conjecture (4 <= d <= 20)",
+      "domain": "QIT",
+      "vanguard": true,
+      "citation": "Christandl-Muller-Hermes-Wolf (2019) d=3; OpenAI (Oct 2026) d=21; d in [4, 20] OPEN",
+      "exact_hypotheses_math": "Pair of CPTP PPT channels on C^d (4 <= d <= 20); composition Phi_2 o Phi_1 entanglement-breaking (refuted via CCNR ||R(J_12)/d||_1 > 1)",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 4,
+      "n_range": [
+        4,
+        20
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "realignment",
+      "known_tight_families": [
+        "entanglement_breaking_channels"
+      ],
+      "slot": 5,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "QIT-03",
+      "title": "4-Copy & 5-Copy Werner State Distillability Gap (OQP #2)",
+      "domain": "QIT",
+      "vanguard": true,
+      "citation": "OQP #2; Tomar (2026) closed 4-copy to alpha >= -79/160 and 5-copy to alpha >= -9/20",
+      "exact_hypotheses_math": "d=3 Werner state rho_W(3, alpha) with k=4, alpha in (-1/2, -79/160) or k=5, alpha in (-1/2, -9/20); <psi|(rho_W^{tensor k})^Gamma|psi> >= 0 over Schmidt-rank-2 |psi>",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 81,
+      "n_range": [
+        81,
+        243
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "ky_fan",
+      "known_tight_families": [
+        "product_states"
+      ],
+      "slot": 6,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "QIT-04",
+      "title": "Finite-Dim Real & Complex Grothendieck Constant Lower-Bound Records (K_G(3), K_G^C)",
+      "domain": "QIT",
+      "vanguard": true,
+      "citation": "Odin (2026) K_G^C > 1.355846318; K_G(3) > 1.4367",
+      "exact_hypotheses_math": "Integer game matrix M and unit vectors u_i, v_j in S^2 (or C^m) beating certified ratio c_rec",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 20,
+      "n_range": [
+        20,
+        100
+      ],
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "sign_matrices"
+      ],
+      "slot": 7,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "MAT-01",
+      "title": "Lieb Permanental Dominance Conjecture (Non-Abelian Subgroups n >= 8)",
+      "domain": "MAT",
+      "vanguard": true,
+      "citation": "Lieb (1966); subgroup dominance Lean-4 proved n <= 7 across all 11,300 subgroups of S_7 (2026), open n >= 8",
+      "exact_hypotheses_math": "Hermitian PSD A of order n >= 8, subgroup H <= S_n (AGL(1,8), PSL(2,7), ...), irrep chi; f(A) = per(A) - chi(1)^(-1) d_chi^H(A) >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 8,
+      "n_range": [
+        8,
+        16
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "permanent",
+      "known_tight_families": [
+        "diagonal",
+        "rank1"
+      ],
+      "slot": 8,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "MAT-02",
+      "title": "Marcus-de Oliveira Determinantal Conjecture (n = 4..10)",
+      "domain": "MAT",
+      "vanguard": true,
+      "citation": "Marcus (1973), de Oliveira (1982); open for non-Hermitian normal pairs n >= 4",
+      "exact_hypotheses_math": "Normal A = U D_alpha U^*, B = D_beta in C^{n x n} (n >= 4); det(A+B) in conv{prod_i (alpha_i + beta_{sigma(i)}) : sigma in S_n}",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 4,
+      "n_range": [
+        4,
+        10
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "hyperplane",
+      "known_tight_families": [
+        "hermitian_spectra",
+        "collinear_spectra"
+      ],
+      "slot": 9,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-01",
+      "title": "Turan Tetrahedron Conjecture pi(K_4^(3)) = 5/9 (Weighted Iterated Palette)",
+      "domain": "EXT",
+      "vanguard": true,
+      "citation": "Turan (1941); flag-algebra upper bound ~0.5616",
+      "exact_hypotheses_math": "K_4^(3)-free weighted k-part palette (p in Delta_k, E_3, E_{2,1}, R) satisfying 4 exact combinatorial axioms; f = 5/9 - d_iter >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 6,
+      "n_range": [
+        6,
+        60
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "turan_3partite",
+        "kostochka_family"
+      ],
+      "slot": 10,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-02",
+      "title": "Inducibility of P_4 (Weighted Iterated Step-Graphon vs 1173/5824)",
+      "domain": "EXT",
+      "vanguard": true,
+      "citation": "Even-Zohar-Linial (2015) lower bound 1173/5824 ~ 0.201408; Hirst/Vaughan upper ~0.2045",
+      "exact_hypotheses_math": "Weighted step-graphon (k, p in Delta_k, symmetric W in [0,1]^{k x k}, recursive set R) with binary external edges W_{rj} in {0,1} for all r in R (or R = empty); f = 1173/5824 - d_ind(P_4) >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 10,
+      "n_range": [
+        10,
+        40
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "c5_iterated"
+      ],
+      "red_team_guard": "Dividing by 1 - sum_{r in R} p_r^4 is exact iff every r in R has binary external links W_{rj} in {0,1} (for continuous W, enforce R = empty).",
+      "slot": 11,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "GEO-02",
+      "title": "Kissing Number Lower-Bound Record Hunt (d in {5, 6, 9, 10, 11, 12, 13})",
+      "domain": "GEO",
+      "vanguard": true,
+      "citation": "Cohn MIT table (Dec 2026); Ganzhinov (arXiv:2207.08266, d=10: 510); Bianchi et al. (arXiv:2606.10402, d=11: 604); Takhanov-Assylbekov-Yun (2026, d=12: 841); d=13: 1154",
+      "exact_hypotheses_math": "M = tau_best(d) + 1 unit vectors on S^{d-1} with max_{i<j} <x_i, x_j> <= 1/2",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 41,
+      "n_range": [
+        41,
+        1200
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "geom_int",
+      "known_tight_families": [
+        "root_system_D5",
+        "root_system_E6",
+        "leech_sloane_d9_306"
+      ],
+      "slot": 15,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    }
+  ],
+  "queue_50": [
+    {
+      "conjecture_id": "SGT-02R",
+      "title": "Brandt Triangle-Free Eigenvalue-Sum Conjecture (Non-Regular Regime)",
+      "domain": "SGT",
+      "vanguard": true,
+      "citation": "Brandt (1998); Csikvari (2022); Liu-Ning #18; restricted to non-regular per Balogh-Clemen-Lidicky-Norin-Volec q_n/n <= 15/94",
+      "exact_hypotheses_math": "Non-regular triangle-free simple graph G on n vertices; f(G) = (4/25)n - (lambda_1(G) + lambda_n(G)) >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 20,
+      "n_range": [
+        20,
+        250
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "cholesky_gershgorin",
+      "known_tight_families": [
+        "c5_blowup",
+        "complete_bipartite"
+      ],
+      "red_team_guard": "Restrict strictly to NON-REGULAR triangle-free graphs (regular case settled by q_n/n <= 15/94 < 0.16).",
+      "slot": 1,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "SGT-04R",
+      "title": "Bilu-Linial Signing Conjecture Restricted to Non-Bipartite Ramanujan Graphs",
+      "domain": "SGT",
+      "vanguard": true,
+      "citation": "Bilu-Linial (2006); explicitly left open by Z. Xu (Sept 2026, arXiv:2609.15591v4)",
+      "exact_hypotheses_math": "d-regular non-bipartite Ramanujan graph G (max(lambda_2, |lambda_n|) <= 2*sqrt(d-1)); exists signing sigma in {+-1}^E with rho(A_sigma) <= 2*sqrt(d-1)",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 14,
+      "n_range": [
+        14,
+        30
+      ],
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "rayleigh",
+      "known_tight_families": [
+        "bipartite_ramanujan"
+      ],
+      "slot": 2,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "SGT-05R",
+      "title": "Tree Independence Polynomial Unimodality Conjecture (AEMS, N >= 30)",
+      "domain": "SGT",
+      "vanguard": true,
+      "citation": "Alavi-Erdos-Malde-Schwenk (1987); unimodality verified open Dec 2026 (log-concavity disproved at N=26)",
+      "exact_hypotheses_math": "Finite tree T of order N >= 30; independence polynomial I(T; x) = sum i_k x^k has a strict internal valley i_k < min(i_j, i_l) for j < k < l",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 30,
+      "n_range": [
+        30,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "stars",
+        "paths",
+        "kadrawi_levit_brooms"
+      ],
+      "slot": 3,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "QIT-01R",
+      "title": "Low-Dim Maximum Output p=2 Purity Multiplicativity (Qutrit d=3)",
+      "domain": "QIT",
+      "vanguard": true,
+      "citation": "QIQCOP Zoo; King (2002) unital d=2 & King-Koldan (2006, quant-ph/0512185v2) all d=2 proved; d=3 qutrits open",
+      "exact_hypotheses_math": "CPTP channels Phi, Psi on C^3; f = nu_2(Phi)*nu_2(Psi) - Tr((Phi x Psi)(|psi><psi|)^2) >= 0 (Clarabel PPT dual SDP upper bound)",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 3,
+      "n_range": [
+        3,
+        3
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "cholesky_gershgorin",
+      "known_tight_families": [
+        "unital_qubit_channels"
+      ],
+      "slot": 4,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "QIT-02",
+      "title": "Minimal-Dimension PPT^2 Conjecture (4 <= d <= 20)",
+      "domain": "QIT",
+      "vanguard": true,
+      "citation": "Christandl-Muller-Hermes-Wolf (2019) d=3; OpenAI (Oct 2026) d=21; d in [4, 20] OPEN",
+      "exact_hypotheses_math": "Pair of CPTP PPT channels on C^d (4 <= d <= 20); composition Phi_2 o Phi_1 entanglement-breaking (refuted via CCNR ||R(J_12)/d||_1 > 1)",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 4,
+      "n_range": [
+        4,
+        20
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "realignment",
+      "known_tight_families": [
+        "entanglement_breaking_channels"
+      ],
+      "slot": 5,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "QIT-03",
+      "title": "4-Copy & 5-Copy Werner State Distillability Gap (OQP #2)",
+      "domain": "QIT",
+      "vanguard": true,
+      "citation": "OQP #2; Tomar (2026) closed 4-copy to alpha >= -79/160 and 5-copy to alpha >= -9/20",
+      "exact_hypotheses_math": "d=3 Werner state rho_W(3, alpha) with k=4, alpha in (-1/2, -79/160) or k=5, alpha in (-1/2, -9/20); <psi|(rho_W^{tensor k})^Gamma|psi> >= 0 over Schmidt-rank-2 |psi>",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 81,
+      "n_range": [
+        81,
+        243
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "ky_fan",
+      "known_tight_families": [
+        "product_states"
+      ],
+      "slot": 6,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "QIT-04",
+      "title": "Finite-Dim Real & Complex Grothendieck Constant Lower-Bound Records (K_G(3), K_G^C)",
+      "domain": "QIT",
+      "vanguard": true,
+      "citation": "Odin (2026) K_G^C > 1.355846318; K_G(3) > 1.4367",
+      "exact_hypotheses_math": "Integer game matrix M and unit vectors u_i, v_j in S^2 (or C^m) beating certified ratio c_rec",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 20,
+      "n_range": [
+        20,
+        100
+      ],
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "sign_matrices"
+      ],
+      "slot": 7,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "MAT-01",
+      "title": "Lieb Permanental Dominance Conjecture (Non-Abelian Subgroups n >= 8)",
+      "domain": "MAT",
+      "vanguard": true,
+      "citation": "Lieb (1966); subgroup dominance Lean-4 proved n <= 7 across all 11,300 subgroups of S_7 (2026), open n >= 8",
+      "exact_hypotheses_math": "Hermitian PSD A of order n >= 8, subgroup H <= S_n (AGL(1,8), PSL(2,7), ...), irrep chi; f(A) = per(A) - chi(1)^(-1) d_chi^H(A) >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 8,
+      "n_range": [
+        8,
+        16
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "permanent",
+      "known_tight_families": [
+        "diagonal",
+        "rank1"
+      ],
+      "slot": 8,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "MAT-02",
+      "title": "Marcus-de Oliveira Determinantal Conjecture (n = 4..10)",
+      "domain": "MAT",
+      "vanguard": true,
+      "citation": "Marcus (1973), de Oliveira (1982); open for non-Hermitian normal pairs n >= 4",
+      "exact_hypotheses_math": "Normal A = U D_alpha U^*, B = D_beta in C^{n x n} (n >= 4); det(A+B) in conv{prod_i (alpha_i + beta_{sigma(i)}) : sigma in S_n}",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 4,
+      "n_range": [
+        4,
+        10
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "hyperplane",
+      "known_tight_families": [
+        "hermitian_spectra",
+        "collinear_spectra"
+      ],
+      "slot": 9,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-01",
+      "title": "Turan Tetrahedron Conjecture pi(K_4^(3)) = 5/9 (Weighted Iterated Palette)",
+      "domain": "EXT",
+      "vanguard": true,
+      "citation": "Turan (1941); flag-algebra upper bound ~0.5616",
+      "exact_hypotheses_math": "K_4^(3)-free weighted k-part palette (p in Delta_k, E_3, E_{2,1}, R) satisfying 4 exact combinatorial axioms; f = 5/9 - d_iter >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 6,
+      "n_range": [
+        6,
+        60
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "turan_3partite",
+        "kostochka_family"
+      ],
+      "slot": 10,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-02",
+      "title": "Inducibility of P_4 (Weighted Iterated Step-Graphon vs 1173/5824)",
+      "domain": "EXT",
+      "vanguard": true,
+      "citation": "Even-Zohar-Linial (2015) lower bound 1173/5824 ~ 0.201408; Hirst/Vaughan upper ~0.2045",
+      "exact_hypotheses_math": "Weighted step-graphon (k, p in Delta_k, symmetric W in [0,1]^{k x k}, recursive set R) with binary external edges W_{rj} in {0,1} for all r in R (or R = empty); f = 1173/5824 - d_ind(P_4) >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 10,
+      "n_range": [
+        10,
+        40
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "c5_iterated"
+      ],
+      "red_team_guard": "Dividing by 1 - sum_{r in R} p_r^4 is exact iff every r in R has binary external links W_{rj} in {0,1} (for continuous W, enforce R = empty).",
+      "slot": 11,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "MAT-03",
+      "title": "Marcus Permanent-of-Permanents Block Conjecture",
+      "domain": "MAT",
+      "vanguard": false,
+      "citation": "Marcus (1965); open for dense complex PSD block matrices (n, p >= 3)",
+      "exact_hypotheses_math": "Hermitian PSD A = (A_{ij}) with p x p blocks (n, p >= 3); f(A) = per(A) - per((per(A_{ij}))) >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 9,
+      "n_range": [
+        9,
+        16
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "permanent",
+      "known_tight_families": [
+        "diagonal",
+        "rank1",
+        "block_tridiagonal"
+      ],
+      "slot": 12,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "MAT-04",
+      "title": "Drew-Johnson-Loewy Borderline CP-Rank Conjecture at n = 6 (p_6 <= 9)",
+      "domain": "MAT",
+      "vanguard": false,
+      "citation": "Drew-Johnson-Loewy (1994); current bracket 9 <= p_6 <= 15",
+      "exact_hypotheses_math": "6x6 completely positive M = V V^T (V >= 0) with cp-rank(M) >= 10",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 6,
+      "n_range": [
+        6,
+        6
+      ],
+      "lane": "exact_cpsat_sms_cpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "cp_rank_le_9"
+      ],
+      "slot": 13,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "GEO-01",
+      "title": "Borsuk Conjecture Below Record (d <= 62, target d = 56..62)",
+      "domain": "GEO",
+      "vanguard": false,
+      "citation": "Grinsztajn lowered record to d = 63 (N = 321); d <= 62 OPEN",
+      "exact_hypotheses_math": "Finite point set P in S^{d-1} (d <= 62) with chi(G_max(P)) >= d + 2",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 56,
+      "n_range": [
+        56,
+        62
+      ],
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "simplex",
+        "cross_polytope"
+      ],
+      "slot": 14,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "GEO-02",
+      "title": "Kissing Number Lower-Bound Record Hunt (d in {5, 6, 9, 10, 11, 12, 13})",
+      "domain": "GEO",
+      "vanguard": true,
+      "citation": "Cohn MIT table (Dec 2026); Ganzhinov (arXiv:2207.08266, d=10: 510); Bianchi et al. (arXiv:2606.10402, d=11: 604); Takhanov-Assylbekov-Yun (2026, d=12: 841); d=13: 1154",
+      "exact_hypotheses_math": "M = tau_best(d) + 1 unit vectors on S^{d-1} with max_{i<j} <x_i, x_j> <= 1/2",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 41,
+      "n_range": [
+        41,
+        1200
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "geom_int",
+      "known_tight_families": [
+        "root_system_D5",
+        "root_system_E6",
+        "leech_sloane_d9_306"
+      ],
+      "slot": 15,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "GEO-03",
+      "title": "Kalai 3^d Conjecture for Centrally Symmetric 5-Polytopes",
+      "domain": "GEO",
+      "vanguard": false,
+      "citation": "Kalai (1989); proved d <= 4; open for non-unconditional d = 5",
+      "exact_hypotheses_math": "Centrally symmetric 5-polytope P in R^5; f_total(P) - 243 >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 12,
+      "n_range": [
+        12,
+        36
+      ],
+      "lane": "exact_cpsat_sms_cpu",
+      "cert_family": "geom_int",
+      "known_tight_families": [
+        "hanner"
+      ],
+      "slot": 16,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "GEO-04",
+      "title": "Hadwiger Illumination Conjecture in d = 4 (I(K) <= 16) & Spherical 2-Distance Sets",
+      "domain": "GEO",
+      "vanguard": false,
+      "citation": "Minimal open dimension after Nov 2026 d = 3 proof",
+      "exact_hypotheses_math": "Convex 4-polytope K in R^4 with illumination number I(K) >= 17",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        80
+      ],
+      "lane": "exact_cpsat_sms_cpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "cube_4d",
+        "cross_4d"
+      ],
+      "slot": 17,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-03",
+      "title": "Tuza Triangle-Hitting Conjecture (tau(G) <= 2 nu(G), Delta >= 11)",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Tuza (1981); Delta <= 10 proved Oct 2026; upper bound 165/59 (Sept 2026)",
+      "exact_hypotheses_math": "Simple graph G with Delta(G) >= 11; f(G) = 2 nu(G) - tau(G) >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 20,
+      "n_range": [
+        20,
+        150
+      ],
+      "lane": "exact_cpsat_sms_cpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "complete_K4",
+        "complete_K5"
+      ],
+      "slot": 18,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-04",
+      "title": "Caccetta-Haggkvist Directed Girth Conjecture (delta^+ >= ceil(N/3))",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Caccetta-Haggkvist (1978); verified for delta^+ >= 0.3465 N",
+      "exact_hypotheses_math": "Simple oriented/directed graph D on N vertices with delta^+(D) >= ceil(N/3); Tr(A^3) >= 1",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 15,
+      "n_range": [
+        15,
+        200
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "circulant_digraph"
+      ],
+      "slot": 19,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-05",
+      "title": "Frankl Union-Closed Sets Conjecture (max_i freq(i) >= 1/2)",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Frankl (1979); Gilmer-improved lower bound ~0.38234",
+      "exact_hypotheses_math": "Finite union-closed family F != {empty}; max_x |{S in F : x in S}| / |F| >= 1/2",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 13,
+      "n_range": [
+        13,
+        64
+      ],
+      "lane": "exact_cpsat_sms_cpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "power_set"
+      ],
+      "slot": 20,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-06",
+      "title": "Reed Chromatic Conjecture chi(G) <= ceil((Delta + omega + 1)/2)",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Reed (1998)",
+      "exact_hypotheses_math": "Simple graph G; ceil((Delta(G) + omega(G) + 1)/2) - chi(G) >= 0",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 15,
+      "n_range": [
+        15,
+        120
+      ],
+      "lane": "exact_cpsat_sms_cpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "odd_cycle",
+        "complete"
+      ],
+      "slot": 21,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-07",
+      "title": "Erdos-Gyarfas Power-of-Two Cycle Conjecture (min-deg >= 3)",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Erdos-Gyarfas (1995); open N >= 41 general / N >= 49 cubic",
+      "exact_hypotheses_math": "Graph G with delta(G) >= 3 contains a cycle of length 2^k (k >= 2)",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 41,
+      "n_range": [
+        41,
+        120
+      ],
+      "lane": "exact_cpsat_sms_cpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "cubic_cages"
+      ],
+      "slot": 22,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-08",
+      "title": "Skew-Hadamard Matrix Existence at Order 276 (v = 69, Goethals-Seidel Lift)",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Smallest open skew-Hadamard order",
+      "exact_hypotheses_math": "4 circulant +-1 sequences of length 69 satisfying Goethals-Seidel skew-Hadamard autocorrelation",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 69,
+      "n_range": [
+        69,
+        69
+      ],
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "paley_skew"
+      ],
+      "slot": 23,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-09",
+      "title": "Weighing Matrix W(35, 25) Existence",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Smallest open sporadic weighing matrix",
+      "exact_hypotheses_math": "35x35 {-1,0,1} matrix W satisfying W W^T = 25 I_35",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 35,
+      "n_range": [
+        35,
+        35
+      ],
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "circulant_weighing"
+      ],
+      "slot": 24,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-10",
+      "title": "Ramsey R(5, 5) Lower-Bound Coloring at N = 43 (43 <= R(5,5) <= 46)",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Angeltveit-McKay / Exoo; open N = 43..45",
+      "exact_hypotheses_math": "Simple graph G on 43 vertices with omega(G) <= 4 and alpha(G) <= 4",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 43,
+      "n_range": [
+        43,
+        45
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "paley_41"
+      ],
+      "slot": 25,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-11",
+      "title": "Ramsey Multiplicity c(K_4) Upper-Bound Record Refinement",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Thomason / Even-Zohar-Linial / Moss-Noel bounds",
+      "exact_hypotheses_math": "Symmetric step-graphon / Cayley 2-coloring beating best known monochromatic K_4 density",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 32,
+      "n_range": [
+        32,
+        256
+      ],
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "thomason_64"
+      ],
+      "slot": 26,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-12",
+      "title": "Specific Bipartite Sidorenko Status for K_{5,5} \\ C_{10}",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Specific open Mobius-ladder bipartite case independent of 35-vtx general disproof",
+      "exact_hypotheses_math": "Graph/step-graphon G with homomorphism density t(K_{5,5}\\C_{10}, G) < t(K_2, G)^15",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "random_regular_constant"
+      ],
+      "slot": 27,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "GEO-05",
+      "title": "Spherical Riesz s-Energy Universal-Optimality Stress Tests (Non-Sharp Pairs)",
+      "domain": "GEO",
+      "vanguard": false,
+      "citation": "Cohn-Kumar (2007) universal optimality frontier for non-sharp (d, N)",
+      "exact_hypotheses_math": "N points on S^{d-1} beating known symmetric configuration across s in {1, 2, 4}",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 12,
+      "n_range": [
+        12,
+        128
+      ],
+      "lane": "continuous_gpu",
+      "cert_family": "geom_int",
+      "known_tight_families": [
+        "simplex",
+        "cross_polytope",
+        "root_system_E8"
+      ],
+      "slot": 28,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "EXT-13",
+      "title": "Binary Sidon Sets in F_2^t (t = 11..15) Lower-Bound Record",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "Redinbo / Czerwinski-Pott F_2^t Sidon bounds",
+      "exact_hypotheses_math": "Subset S of F_2^t with distinct pairwise XOR sums beating current record size",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 11,
+      "n_range": [
+        11,
+        15
+      ],
+      "lane": "exact_cpsat_sms_cpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [
+        "bch_sidon"
+      ],
+      "slot": 29,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "GEO-06",
+      "title": "General Spherical Code Lower-Bound Records K(d, alpha) (d = 9..16)",
+      "domain": "GEO",
+      "vanguard": false,
+      "citation": "Cohn spherical code tables (2024); PackingStar (arXiv:2511.13391v5, Sept 2026)",
+      "exact_hypotheses_math": "N > K_best(d, alpha) unit vectors on S^{d-1} with max_{i<j} <x_i, x_j> <= alpha (rational/algebraic cosine sets)",
+      "polarity_slack": "Existence-ZeroSlack",
+      "n_min_open": 9,
+      "n_range": [
+        9,
+        1200
+      ],
+      "lane": "symmetry_quotient_gpu",
+      "cert_family": "geom_int",
+      "known_tight_families": [
+        "simplex",
+        "cross_polytope",
+        "leech_sections"
+      ],
+      "slot": 30,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-01",
+      "title": "Reserve Open Spectral/Extremal Target #01",
+      "domain": "MAT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 31,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-02",
+      "title": "Reserve Open Spectral/Extremal Target #02",
+      "domain": "GEO",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 32,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-03",
+      "title": "Reserve Open Spectral/Extremal Target #03",
+      "domain": "QIT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 33,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-04",
+      "title": "Reserve Open Spectral/Extremal Target #04",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 34,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-05",
+      "title": "Reserve Open Spectral/Extremal Target #05",
+      "domain": "SGT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 35,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-06",
+      "title": "Reserve Open Spectral/Extremal Target #06",
+      "domain": "MAT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 36,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-07",
+      "title": "Reserve Open Spectral/Extremal Target #07",
+      "domain": "GEO",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 37,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-08",
+      "title": "Reserve Open Spectral/Extremal Target #08",
+      "domain": "QIT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 38,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-09",
+      "title": "Reserve Open Spectral/Extremal Target #09",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 39,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-10",
+      "title": "Reserve Open Spectral/Extremal Target #10",
+      "domain": "SGT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 40,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-11",
+      "title": "Reserve Open Spectral/Extremal Target #11",
+      "domain": "MAT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 41,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-12",
+      "title": "Reserve Open Spectral/Extremal Target #12",
+      "domain": "GEO",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 42,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-13",
+      "title": "Reserve Open Spectral/Extremal Target #13",
+      "domain": "QIT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 43,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-14",
+      "title": "Reserve Open Spectral/Extremal Target #14",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 44,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-15",
+      "title": "Reserve Open Spectral/Extremal Target #15",
+      "domain": "SGT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 45,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-16",
+      "title": "Reserve Open Spectral/Extremal Target #16",
+      "domain": "MAT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 46,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-17",
+      "title": "Reserve Open Spectral/Extremal Target #17",
+      "domain": "GEO",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 47,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-18",
+      "title": "Reserve Open Spectral/Extremal Target #18",
+      "domain": "QIT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 48,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-19",
+      "title": "Reserve Open Spectral/Extremal Target #19",
+      "domain": "EXT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 49,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    },
+    {
+      "conjecture_id": "OPEN-FALLBACK-20",
+      "title": "Reserve Open Spectral/Extremal Target #20",
+      "domain": "SGT",
+      "vanguard": false,
+      "citation": "CounterexampleEngine reserve slot (populate from external math-canon corpus)",
+      "exact_hypotheses_math": "Pending formalization bind",
+      "polarity_slack": "Universal-Strict",
+      "n_min_open": 16,
+      "n_range": [
+        16,
+        128
+      ],
+      "lane": "concave_discrete_gpu",
+      "cert_family": "comb_dual",
+      "known_tight_families": [],
+      "slot": 50,
+      "status": "open",
+      "verified_open_date": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean-palomar-gate:
+    name: Pure-Init Lean 4.37.0 Tower, Golden Vectors & Negative Controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ELAN_NO_UPDATE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS.txt and LF hygiene
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          (cd artifacts && sha256sum -c golden_vectors.json.sha256)
+
+      - name: Install Lean 4.37.0 via elan
+        run: |
+          TOOLCHAIN=$(tr -d '\r\n' < lean/lean-toolchain)
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build 3-module Lean 4.37.0 tower & Challenge.lean
+        working-directory: lean
+        run: |
+          lean --version
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+
+      - name: Audit axioms (0 forbidden; 0 Classical.choice on E8MotifBridge & SnapGateSoundness)
+        working-directory: lean
+        run: |
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean | tee /tmp/axioms.out
+          python3 - <<'PY'
+          import re, sys
+          txt = open("/tmp/axioms.out", encoding="utf-8").read()
+          forbidden = {"sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"}
+          std = {"propext", "Classical.choice", "Quot.sound"}
+          no_choice_prefixes = ("E8MotifBridge.", "SnapGateSoundness.")
+          seen = 0
+          for m in re.finditer(r"'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", txt):
+              name = m.group(1)
+              axs = {a.strip() for a in (m.group(2) or "").split(",") if a.strip()}
+              seen += 1
+              assert not (axs & forbidden), f"Forbidden axiom in {name}: {axs}"
+              assert axs.issubset(std), f"Unexpected axiom in {name}: {axs}"
+              if name.startswith(no_choice_prefixes):
+                  assert "Classical.choice" not in axs, f"Classical.choice leaked into {name}: {axs}"
+                  assert axs.issubset({"propext"}), f"Unexpected axiom in {name}: {axs}"
+          assert seen >= 40, f"Expected >= 40 audited declarations, got {seen}"
+          print(f"Axiom audit PASS across {seen} declarations.")
+          PY
+
+      - name: Re-emit golden vectors and assert bit-exact git parity
+        working-directory: lean
+        run: |
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
+          git diff --exit-code ../artifacts/golden_vectors.json
+
+      - name: Verify all 8 lean/neg/neg_01..neg_08.lean & legacy negative controls fail closed
+        working-directory: lean
+        run: |
+          COUNT=0
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "FAIL: negative control unexpectedly passed: $f"
+              exit 1
+            fi
+            echo "PASS (rejected): $f"
+            COUNT=$((COUNT + 1))
+          done
+          test "$COUNT" -ge 8
+          for legacy in E8MotifBridge_Neg.lean SpectralCertLib_Neg.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$legacy"; then
+              echo "FAIL: legacy negative control unexpectedly passed: $legacy"
+              exit 1
+            fi
+            echo "PASS (rejected): $legacy"
+          done
+
+  python-cpu-parity-and-hygiene:
+    name: Fast CPU Ruff, Z3 5.5, Golden Vectors, AVX-512 Parity & Zero-PII
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+      CUDA_VISIBLE_DEVICES: "-1"
+      ELAN_NO_UPDATE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install lightweight CPU test dependencies (no 3 GiB pytorch-cu134)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-cache-dir "numpy>=2.2" "z3-solver>=4.14" "pytest>=8.3" "ruff>=0.11"
+
+      - name: Run ruff lint
+        run: ruff check .
+
+      - name: Run golden-vector, Z3, Palomar integrity, parity & Zero-PII suite
+        env:
+          PYTHONPATH: src:.
+        run: pytest -v tests/test_lean_palomar_and_golden_vectors.py

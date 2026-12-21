@@ -1,0 +1,38 @@
+{
+  "title": "CounterexampleEngine: Silicon-Accelerated Counterexample Discovery and Pure-Init Lean 4.37.0 Disproof Certification",
+  "version": "1.0.0",
+  "description": "Silicon-accelerated counterexample discovery and formal disproof certification engine for universal quantitative mathematical conjectures. Combines Ada sm_89 NVRTC bit-packed Tabu kernels and GPU manifold relaxation (PyTorch), AVX-512 single-ZMM bitset graph primitives with bit-exact Python fallback, arbitrary-precision Flint/Arb witness snapping, and a unified 3-module Pure-Init Lean 4.37.0 soundness tower (80 public theorems: 50 SpectralCertLib, 15 zero-Classical.choice E8MotifBridge, and 15 zero-Classical.choice SnapGateSoundness) replayed across 5/5 independent Palomar kernels (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron), paired with 8 individual kernel-failing negative controls (lean/neg/neg_01..neg_08.lean), 20 Lean-to-Python/Flint/Z3 differential golden vectors (artifacts/golden_vectors.json), and blind Tier-0 + tight-decoy calibration (8/10 certified disproofs, 0/5 decoy phantoms). AI assistance disclosure: Gemini 4 Neon xHigh assisted with formalization structuring, hardware parity harnesses, and verification scaffolding; all mathematics, proofs, verification suites, and hardware runs are independently machine-checked and human-reviewed. Affiliation Disclaimer: This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "counterexample-discovery",
+    "Lean 4",
+    "formal verification",
+    "Palomar",
+    "CUDA",
+    "NVRTC",
+    "AVX-512",
+    "Z3",
+    "spectral graph theory",
+    "mathematical optimization"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/CounterexampleEngine",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

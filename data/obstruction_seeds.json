@@ -1,0 +1,2807 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T13:54:04+00:00",
+  "count": 200,
+  "seeds": [
+    {
+      "id": "aip-01-goodhart-proxy-reward-hacking",
+      "title": "Goodhart Overoptimization Law: Proxy Reward Maximization Collapses True Utility",
+      "shelf": "ai-papers-rag",
+      "obstruction_family": "goodhart_verifier_hacking",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:2210.10760",
+        "arxiv:2102.03896"
+      ],
+      "witness_summary": "Exact analytical Goodhart overoptimization model shows monotonic proxy optimization flips true reward negative past critical KL divergence d_crit.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "aip-02-verifier-hacking-underspecified-rubric",
+      "title": "Verifier-Hacking Obstruction: Satisfying Finite Unit Tests While Failing Universal Specification",
+      "shelf": "ai-papers-rag",
+      "obstruction_family": "goodhart_verifier_hacking",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:2409.12822",
+        "arxiv:2210.10760"
+      ],
+      "witness_summary": "Exact Lagrange/product perturbation p(x) = x^2 + prod_{i=1}^4 (x - i) scores 4/4 (100%) on test suite {1,2,3,4} while failing every unseen x != 1..4.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "aip-03-simpson-paradox-eval-aggregation",
+      "title": "Simpson's Paradox Benchmark Reversal Under Stratified Mixture Shifts",
+      "shelf": "ai-papers-rag",
+      "obstruction_family": "eval_aggregation_paradox",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:simpsons-paradox",
+        "arxiv:2307.03109"
+      ],
+      "witness_summary": "Exact contingency table proves pooled leaderboard accuracy can strictly invert true model dominance across every individual difficulty stratum.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "aip-04-ece-zero-constant-predictor",
+      "title": "Zero Expected Calibration Error (ECE = 0) Achieved by a Completely Useless Constant Predictor",
+      "shelf": "ai-papers-rag",
+      "obstruction_family": "eval_metric_blindspot",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1706.04599",
+        "proofwiki:brier-score"
+      ],
+      "witness_summary": "Direct metric computation proves ECE is NOT a proper scoring rule: a zero-skill constant predictor beats an 80%-accurate model on ECE (0.0 vs 0.1).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "aip-05-pass-at-k-selection-bias-trap",
+      "title": "Pass@k Biased Empirical Estimator vs Unbiased Hypergeometric Estimator Collapse",
+      "shelf": "ai-papers-rag",
+      "obstruction_family": "eval_metric_blindspot",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:2107.03374",
+        "proofwiki:hypergeometric-distribution"
+      ],
+      "witness_summary": "Exact comparison at n=10, c=1, k=5 proves naive plug-in 1-(1-p_hat)^k suffers > 9 percentage points bias compared to Chen et al.'s unbiased hypergeometric estimator.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "aip-06-softmax-attention-rank1-collapse",
+      "title": "Pure Self-Attention Exponential Rank-1 Collapse Without Residual & MLP Branches",
+      "shelf": "ai-papers-rag",
+      "obstruction_family": "neural_rank_collapse",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:2103.03404",
+        "proofwiki:markov-chain"
+      ],
+      "witness_summary": "Direct 8-layer simulation of pure self-attention confirms token diameter collapses below 1e-6 (rank-1 consensus), validating Dong-Cordonnier-Loukas (2021).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "aip-07-retrieval-contamination-precision-mirage",
+      "title": "RAG / Benchmark Data Contamination Mirage: Near-Duplicate Leak Inflates Recall@1 Without Generalization",
+      "shelf": "ai-papers-rag",
+      "obstruction_family": "eval_metric_blindspot",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:2309.08632",
+        "proofwiki:cosine-similarity"
+      ],
+      "witness_summary": "Exact mixture decomposition proves even 30% near-duplicate test leakage doubles reported retrieval Recall@1 while masking complete failure on unseen holdouts.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-01-weak-rlwe-root1-ring",
+      "title": "Weak Ring-LWE Attack via Evaluation at Root 1 in Non-Cyclotomic Rings Z_q[x]/(x^n - 1)",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "lattice_crypto_ring_weakness",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1405.5123",
+        "proofwiki:ring-learning-with-errors"
+      ],
+      "witness_summary": "Evaluating RLWE samples at alpha=1 in Z_q[x]/(x^n-1) reduces n-dim RLWE to a 1D small-noise congruence, recovering s(1) mod q immediately.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-02-lwe-zero-noise-linear-break",
+      "title": "Zero-Noise LWE Instant Polynomial-Time Key Recovery via Modular Gaussian Elimination",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "lattice_crypto_noise_collapse",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:learning-with-errors",
+        "doi:10.1145/1568318.1568324"
+      ],
+      "witness_summary": "Exact modular Gaussian elimination recovers a 4-dimensional secret key mod 101 in 100% of zero-noise LWE instances.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-03-ntru-overstretched-subfield-attack",
+      "title": "Overstretched NTRU Subfield Norm-Projection Attack (Albrecht-Bai-Ducas 2016)",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "lattice_crypto_ring_weakness",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1602.07529",
+        "proofwiki:ntru"
+      ],
+      "witness_summary": "Explicit relative norm computation from cyclotomic degree 4 to degree 2 proves NTRU key relation descends to a half-dimension subfield lattice.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-04-frozen-heart-weak-fiat-shamir",
+      "title": "Frozen-Heart Weak Fiat-Shamir Forgery When Public Input or Commitment Is Omitted",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_fiat_shamir_soundness_break",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:2204.01763",
+        "proofwiki:fiat-shamir-heuristic"
+      ],
+      "witness_summary": "Executable Schnorr forgery constructs a valid verifying proof (R, z) for arbitrary public key y without knowing discrete log x when R is excluded from H.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-05-r1cs-missing-boolean-constraint",
+      "title": "Under-Constrained R1CS Multiplexer Exploit via Missing Boolean Gate b*(b-1)=0",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_underconstrained_circuit",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "cwe:cwe-345",
+        "arxiv:2204.01763"
+      ],
+      "witness_summary": "SMT solver synthesizes a non-boolean selector witness b violating multiplexer soundness whenever b*(b-1)=0 is omitted from R1CS.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-06-circom-iszero-underconstrained",
+      "title": "Circom IsZero Under-Constrained Template Forgery Missing Complement Constraint",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_underconstrained_circuit",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "cwe:cwe-345",
+        "github:iden3/circomlib"
+      ],
+      "witness_summary": "Z3 confirms inp*out==0 alone admits forged witness (inp=0, out=0), whereas adding out == 1 - inp*inv locks out==1 iff inp==0.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-07-zk-field-wraparound-comparator",
+      "title": "ZK Prime-Field Wraparound Underflow Exploit in Unchecked Less-Than Comparators",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_field_wraparound_exploit",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "cwe:cwe-191",
+        "github:iden3/circomlib"
+      ],
+      "witness_summary": "Modular field subtraction without range checks wraps 5 - 10 mod 251 into 246, allowing an attacker to inflate balance by withdrawing more than owned.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-08-plonk-missing-copy-constraint",
+      "title": "PLONK Soundness Collapse via Omitted Wire Permutation (Copy) Constraint",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_underconstrained_circuit",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1909.08161",
+        "cwe:cwe-345"
+      ],
+      "witness_summary": "SMT verifies that omitting the PLONK sigma-permutation wiring between Gate 1 output and Gate 2 input allows forging any final output c2.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-09-groth16-proof-malleability",
+      "title": "Groth16 Proof Malleability Breaking Proof-Hash Replay Protection",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_malleability_exploit",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1007/978-3-662-49896-5_11",
+        "cwe:cwe-345"
+      ],
+      "witness_summary": "Algebraic check confirms (r*A, r^{-1}*B, C) and (A, B + s*delta, C + s*A) pass Groth16 verification without witness knowledge, enabling replay attacks.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-10-li-micciancio-ckks-key-recovery",
+      "title": "Li-Micciancio (2021) CKKS Approximate-FHE IND-CPA^D Exact Key Recovery Attack",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "fhe_ind_cpad_key_recovery",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:2012.01264",
+        "doi:10.1007/978-3-030-77870-5_1"
+      ],
+      "witness_summary": "Executable CKKS attack recovers the exact RLWE secret key s in one decryption query from the unrounded approximate output m' = b - a*s mod q.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-11-tfhe-lwe-decryption-failure-tail",
+      "title": "LWE / TFHE Gaussian Decryption Failure Tail Leak & Reaction Attack Boundary",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "fhe_decryption_failure_tail",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "doi:10.1007/978-3-030-34578-5_2",
+        "nist:fips-203"
+      ],
+      "witness_summary": "Exact complementary error function evaluation shows cutting modulus-to-noise ratio from 60 to 20 spikes decryption failure by > 43 orders of magnitude.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-12-bfv-noise-budget-overflow",
+      "title": "BFV / BGV Homomorphic Multiplication Noise Overflow Corrupting Decrypted Plaintext",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "fhe_decryption_failure_tail",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1203.6054",
+        "proofwiki:homomorphic-encryption"
+      ],
+      "witness_summary": "Direct BFV noise-growth check shows multiplicative noise amplification crosses the Delta/2 rounding boundary at depth 3, flipping decrypted plaintext.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-13-schwartz-zippel-small-field-break",
+      "title": "Schwartz-Zippel Identity Test Total Soundness Collapse Over Small Finite Fields (d >= q)",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_small_field_soundness",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:schwartz-zippel-lemma",
+        "doi:10.1145/322217.322225"
+      ],
+      "witness_summary": "Frobenius polynomial x^7 - x is formally nonzero yet evaluates to 0 on every element of F_7, demonstrating 100% soundness failure when challenges stay in F_q.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-14-fri-small-field-proximity-collapse",
+      "title": "FRI Low-Degree Test Folding Collision & Soundness Bound Tightness",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_small_field_soundness",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "arxiv:1803.00856",
+        "arxiv:2005.13487"
+      ],
+      "witness_summary": "Explicit RS folding witness shows a degree-5 polynomial outside RS[F_17, deg<4] collapses to exact degree-1 under a specific FRI folding challenge alpha.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-15-sumcheck-soundness-tightness",
+      "title": "Sumcheck Protocol Exact d/|F| Per-Round Soundness Tightness Witness",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_small_field_soundness",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:sum-check-protocol",
+        "doi:10.1145/146585.146605"
+      ],
+      "witness_summary": "Constructive cheating sumcheck prover hits exact 2/11 = d/|F| acceptance rate on a false claim, proving the Lund-Fortnow-Karloff-Nisan bound has zero slack.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-16-schnorr-ecdsa-nonce-reuse",
+      "title": "Schnorr & ECDSA Nonce Reuse Instant Private-Key Extraction",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "signature_nonce_reuse_break",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "rfc:6979",
+        "proofwiki:schnorr-signature"
+      ],
+      "witness_summary": "Executable key-extraction witness recovers exact Schnorr private key x from any two signatures sharing the same ephemeral nonce k.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-17-arora-ge-binary-error-lwe",
+      "title": "Arora-Ge Algebraic Linearization Break of Binary-Error LWE",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "lattice_crypto_noise_collapse",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1007/978-3-642-22006-7_34",
+        "proofwiki:learning-with-errors"
+      ],
+      "witness_summary": "Executable Arora-Ge linearization recovers the exact secret key s in Z_101^2 from 6 binary-error LWE samples via degree-2 monomial linearization.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-18-sis-beta-ge-q-trivial-collision",
+      "title": "Short Integer Solution (SIS) Instant Trivial-Collision Collapse When beta >= q",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "lattice_crypto_parameter_trap",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:short-integer-solution-problem",
+        "doi:10.1145/237814.237838"
+      ],
+      "witness_summary": "Parameter-boundary check confirms SIS collision resistance collapses completely at beta >= q because q*e_1 lies in every q-ary lattice.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-19-kzg-toxic-waste-tau-forgery",
+      "title": "KZG Polynomial Commitment Arbitrary Evaluation Forgery Under Leaked Toxic Waste tau",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_trusted_setup_compromise",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1007/978-3-642-17373-8_11",
+        "cwe:cwe-345"
+      ],
+      "witness_summary": "Executable KZG forgery opens commitment C = [p(tau)]_1 to a false value y_fake != p(z) when trapdoor tau is leaked, breaking evaluation binding.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "czk-20-r1cs-zero-division-unconstrained",
+      "title": "R1CS Unconstrained Zero-Division Witness Allowing Arbitrary Value Injection",
+      "shelf": "crypto-zk-lattices-rag",
+      "obstruction_family": "zk_underconstrained_circuit",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "cwe:cwe-369",
+        "cwe:cwe-345"
+      ],
+      "witness_summary": "SMT solver proves den * q == num without non-zero divisor guard den * den_inv == 1 admits arbitrary forged quotient when den = num = 0.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-01-best-d10-nonlattice-packing",
+      "title": "Best (1980) 10D Non-Lattice Sphere Packing P_10c Beating Every Known 10D Lattice",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "lattice_packing_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1109/TIT.1980.1056269",
+        "proofwiki:sphere-packing"
+      ],
+      "witness_summary": "Explicit 40-codeword nonlinear Best (10,40,4) code has min Hamming distance 4, yielding non-lattice 10D sphere packing strictly denser than Lambda_10.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-02-d9-nonlattice-kissing-306",
+      "title": "9D Non-Lattice Kissing Number 306 Strictly Exceeding Maximum 9D Lattice Kissing 272",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "lattice_packing_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:kissing-number-problem",
+        "doi:10.4153/CJM-1971-081-3"
+      ],
+      "witness_summary": "Explicit 306-vector kissing configuration in R^9 verified with pairwise angle >= 60 degrees, refuting lattice optimality for kissing numbers at d=9.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-03-e8-universal-optimality-sharp",
+      "title": "E_8 Root Lattice Zero-Slack Packing & Kissing Barrier in R^8 (Viazovska 2016)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sharp_packing_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "arxiv:1603.04246",
+        "proofwiki:e8-lattice"
+      ],
+      "witness_summary": "Exact enumeration of all 240 E_8 minimal vectors confirms zero-slack optimality in R^8 (Viazovska 2016; Cohn-Kumar-Miller-Radchenko-Viazovska 2022).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-04-leech-lambda24-kissing-196560",
+      "title": "Leech Lattice Lambda_24 Sharp Optimality and 196560 Kissing Shell in R^24",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sharp_packing_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "arxiv:1603.06518",
+        "proofwiki:leech-lattice"
+      ],
+      "witness_summary": "Exact Golay-code shell decomposition confirms Lambda_24's 196560 kissing vectors and zero-slack Cohn-Kumar-Miller-Radchenko-Viazovska density pi^12/12!.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-05-d4-kissing-24-exact",
+      "title": "D_4 Checkerboard Lattice Exact 4D Kissing Number 24 (Musin 2008)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sharp_packing_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "doi:10.4007/annals.2008.168.1",
+        "proofwiki:kissing-number-problem"
+      ],
+      "witness_summary": "24 roots of D_4 (vertices of the 24-cell) achieve exact 4D kissing number 24, exposing the strict gap between standard Delsarte LP (25) and Musin's extension.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-06-borsuk-kahn-kalai-disproof",
+      "title": "Kahn-Kalai (1993) Exponential Counterexample to Borsuk's Conjecture",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "discrete_geometry_disproof",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "proofwiki:borsuks-conjecture",
+        "doi:10.1090/S0273-0979-1993-00398-7"
+      ],
+      "witness_summary": "Exact Frankl-Wilson binomial inequality verifies Kahn-Kalai's disproof of Borsuk's conjecture with super-polynomial growth 1.2^{sqrt(d)}.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-07-borsuk-bondarenko-d65-jenrich-d64",
+      "title": "Bondarenko (d=65) and Jenrich-Brouwer (d=64) Small-Dimension Borsuk Disproofs",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "discrete_geometry_disproof",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "arxiv:1305.2584",
+        "arxiv:1308.6656"
+      ],
+      "witness_summary": "Exact strongly regular graph eigenvalue multiplicity check proves Bondarenko's 416-point 2-distance embedding in R^65 (and Jenrich-Brouwer's 352-point cut in R^64) disproves Borsuk.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-08-five-points-s2-non-universal",
+      "title": "Five Points on S^2: Failure of Universal Optimality Across Riesz Potentials (s* = 15.048)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "riesz_energy_crossover",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1001.3702",
+        "doi:10.1090/S0894-0347-06-00546-7"
+      ],
+      "witness_summary": "Exact Riesz 1/r^s energy evaluation proves no single 5-point configuration on S^2 is universally optimal: TBP wins at s=1,14,15 while square pyramid wins at s=16,20.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-09-spherical-2distance-delsarte-gap",
+      "title": "Spherical Two-Distance Set Maximum Cardinality Ceiling vs Delsarte Harmonic Bound",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sharp_packing_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "arxiv:1203.2498",
+        "doi:10.1007/BF02187790"
+      ],
+      "witness_summary": "Exact spherical 2-distance witnesses show d(d+3)/2 is tight in d=2 (pentagon, 5) yet unattained in d=3 (max is 6, strictly below 9).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-10-lll-exponential-worst-case",
+      "title": "LLL Basis Reduction Exponential Worst-Case Gap ||b_1|| / lambda_1 >= c * 2^{n/4}",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "lattice_reduction_pathology",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:lll-lattice-basis-reduction-algorithm",
+        "doi:10.1007/BF01457454"
+      ],
+      "witness_summary": "Constructive 24D LLL-reduced basis (delta=3/4) passes every size-reduction and Lovasz check with ||b_1||=1 while Minkowski forces lambda_1 < 0.092 (gap > 10.9x).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-11-babai-nearest-plane-skewed",
+      "title": "Babai Nearest-Plane CVP Failure on Skewed Unreduced Lattice Bases",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "lattice_reduction_pathology",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1007/BF02579403",
+        "proofwiki:closest-vector-problem"
+      ],
+      "witness_summary": "Unimodular skewed basis of Z^2 makes Babai's coordinate rounding miss the closest lattice point by > 100x (50.0 vs 0.49).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-12-hermite-constant-zn-loss",
+      "title": "Exponential Packing Density Loss of Orthogonal Cubic Lattice Z^n vs Optimal Lattices",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "lattice_packing_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:hermite-constant",
+        "proofwiki:leech-lattice"
+      ],
+      "witness_summary": "Cubic lattice Z^24 has center density 2^{-24} compared to Leech lattice Lambda_24's center density 1, a 16.7-million-fold packing loss.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-13-mahler-volume-hanner-nonuniqueness",
+      "title": "Mahler Conjecture Zero-Slack Non-Uniqueness: Cube and Cross-Polytope Tie at 4^d / d!",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "convex_geometry_extremal",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:mahler-volume",
+        "arxiv:1705.00297"
+      ],
+      "witness_summary": "Exact volume product verifies cube, cross-polytope, and all Hanner polytopes tie at Mahler bound 4^d/d! while Euclidean ball maximizes at omega_d^2.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-14-kalai-3d-hanner-tight",
+      "title": "Kalai's 3^d Conjecture Zero-Slack Boundary Across All Hanner Polytopes",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "convex_geometry_extremal",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "doi:10.1007/BF02187725",
+        "proofwiki:hypercube"
+      ],
+      "witness_summary": "Exact f-vector summation confirms cube, cross-polytope, and non-isomorphic Hanner polytopes all saturate Kalai's 3^d lower bound with zero slack.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-15-hadwiger-cube-2d-tight",
+      "title": "Hadwiger Covering / Illumination Conjecture 2^d Zero-Slack Barrier on the d-Cube",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "convex_geometry_extremal",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:hadwiger-conjecture-combinatorial-geometry",
+        "mathlib:mathlib.analysis.convex.basic"
+      ],
+      "witness_summary": "Any strictly smaller translate of [-1,1]^d has L_inf diameter 2*lambda < 2, so it covers at most 1 of the 2^d vertices, forcing >= 2^d copies.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-16-helly-d-plus-1-tight",
+      "title": "Helly's Theorem Sharpness Barrier: d-Wise Intersection Without Global Intersection",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "convex_geometry_extremal",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:hellys-theorem",
+        "mathlib:mathlib.analysis.convex.basic"
+      ],
+      "witness_summary": "SMT-verified family of d+1=4 closed half-spaces in R^3 where every 3 intersect yet all 4 are jointly UNSAT, proving d+1 cannot be reduced to d.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-17-caratheodory-d-plus-1-tight",
+      "title": "Caratheodory's Theorem d+1 Sparsity Barrier on the Standard Simplex Barycenter",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "convex_geometry_extremal",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:caratheodorys-theorem-convex-hull",
+        "mathlib:mathlib.analysis.convex.basic"
+      ],
+      "witness_summary": "SMT verification proves the barycenter of the regular 3-simplex cannot lie in the convex hull of any 3 of its 4 vertices.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-18-hesse-complex-sylvester-gallai",
+      "title": "Hesse Configuration (9_4, 12_3): Counterexample to Sylvester-Gallai Over C^2",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "incidence_geometry_counterexample",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:sylvester-gallai-theorem",
+        "doi:10.1007/BF02187735"
+      ],
+      "witness_summary": "Exact symbolic determinant verification over Q(omega) proves all 36 pairs among the 9 Hesse points lie on a collinear triple, yielding zero ordinary lines.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-19-minkowski-open-cube-2d-tight",
+      "title": "Minkowski's Convex Body Theorem 2^d Volume Zero-Slack Boundary on (-1, 1)^d",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "lattice_packing_obstruction",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:minkowskis-theorem",
+        "mathlib:mathlib.analysis.convex.basic"
+      ],
+      "witness_summary": "Open cube (-1,1)^d achieves exact volume 2^d while excluding every nonzero integer lattice vector, proving Minkowski's strict > 2^d threshold cannot be weakened.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-20-jung-simplex-circumradius-tight",
+      "title": "Jung's Theorem Circumradius Zero-Slack Barrier on the Regular d-Simplex",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "convex_geometry_extremal",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:jungs-theorem",
+        "mathlib:mathlib.geometry.euclidean.basic"
+      ],
+      "witness_summary": "Standard simplex scaled by 1/sqrt(2) has diameter 1 and exact minimum enclosing ball radius sqrt(d/(2(d+1))), approaching 1/sqrt(2) > 1/2 as d -> inf.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-21-voronoi-facet-exponential-blowup",
+      "title": "Voronoi Cell Facet Explosion: 2(2^d - 1) Minkowski Ceiling on A_d* vs 2d on Z^d",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "lattice_cvp_complexity_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:voronoi-cell",
+        "arxiv:1002.1642"
+      ],
+      "witness_summary": "Exact verification on A_3* (BCC truncated octahedron, 14 facets) and A_d* proves Voronoi-cell CVP requires 2(2^d - 1) relevant vectors.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-22-welch-etf-gerzon-barrier",
+      "title": "Welch Coherence Lower Bound and Gerzon Equiangular Tight Frame (ETF) Ceiling",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "grassmannian_welch_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:welch-bounds",
+        "doi:10.1109/TIT.1974.1055219"
+      ],
+      "witness_summary": "6 equiangular lines in R^3 achieve exact Welch coherence 1/sqrt(5) while saturating Gerzon's dim(Sym^2 R^3)=6 upper bound, blocking any 7-line real ETF.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-23-lattice-quantizer-nsm-barrier",
+      "title": "Scalar Cubic Quantizer NSM Suboptimality Gap vs Hexagonal A_2, D_4, and Zador Bound",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "quantizer_nsm_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1109/TIT.1982.1056484",
+        "proofwiki:voronoi-cell"
+      ],
+      "witness_summary": "Exact second-moment integrals prove scalar Z^n quantization loses > 0.17 dB at d=2 (A_2) and up to 1.53 dB asymptotically against Zador's 1/(2*pi*e).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-24-barnes-wall-bw16-beats-e8-sq",
+      "title": "Barnes-Wall Lattice BW_16 Dominating Direct Sum E_8 (+) E_8 by 16x Density and 9x Kissing",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "lattice_packing_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:e8-lattice",
+        "proofwiki:barnes-wall-lattice"
+      ],
+      "witness_summary": "Direct sum of two universally optimal E_8 lattices loses 16x packing density and 9x kissing number to the entangled Reed-Muller lattice BW_16.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "geo-25-spherical-3design-crosspolytope-tight",
+      "title": "Spherical t-Design Delsarte Cardinality Lower Bound Tightness on the Cross-Polytope",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sharp_packing_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:spherical-design",
+        "doi:10.1007/BF00147949"
+      ],
+      "witness_summary": "Cross-polytope {+-e_i} integrates all degree <= 3 spherical polynomials exactly with minimal 2d nodes, yet breaks sharply at degree 4.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-01-d0-1-mantel-spectral-decoy",
+      "title": "D0-1 Tight Decoy: Mantel Spectral Bound lambda_1(G)^2 <= m Saturated on Complete Bipartite Graphs",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "tight_decoy_attractor",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:mantels-theorem",
+        "mathlib:mathlib.combinatorics.simplegraph.bipartite"
+      ],
+      "witness_summary": "D0-1 decoy mirror: K_{a,b} hits exact zero slack on lambda_1(G)^2 <= m for every (a,b), creating a false-positive attractor for spectral search.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-02-d0-2-bollobas-nikiforov-decoy",
+      "title": "D0-2 Tight Decoy & GY-SGT-03 Settled Theorem: Bollobas-Nikiforov Spectral Turan",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "tight_decoy_attractor",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "arxiv:2101.05229",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "D0-2 decoy / GY-SGT-03 settled theorem: Turan graphs and disjoint unions of cliques saturate Bollobas-Nikiforov with zero slack.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-03-d0-3-marcus-minc-permanent-decoy",
+      "title": "D0-3 Tight Decoy: Marcus-Minc PSD Permanent Bound per(A) >= det(A) via Mathlib4",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "tight_decoy_attractor",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:permanent",
+        "mathlib:mathlib.linearalgebra.matrix.permanent"
+      ],
+      "witness_summary": "D0-3 tight decoy verified against live Mathlib4 DAG (Matrix.permanent_diagonal, Matrix.PosSemidef) proving zero slack on diagonal PSD matrices.",
+      "verify_runner": "lean4_dag",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-04-d0-4-welch-coherence-decoy",
+      "title": "D0-4 Tight Decoy: Welch Frame Coherence Bound Saturated by Regular Simplex ETF",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "tight_decoy_attractor",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:welch-bounds",
+        "mathlib:mathlib.analysis.innerproductspace.basic"
+      ],
+      "witness_summary": "D0-4 tight decoy: regular tetrahedron in R^3 (4 lines) hits exact Welch bound 1/3, backed by Mathlib4 inner-product axioms.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-05-d0-5-king-unital-qubit-decoy",
+      "title": "D0-5 Tight Decoy: King (2002) Unital Qubit Channel p=2 Purity Multiplicativity",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "tight_decoy_attractor",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "doi:10.1063/1.1500791",
+        "proofwiki:depolarizing-channel"
+      ],
+      "witness_summary": "D0-5 tight decoy: unlike high-dimensional random channels (Hastings/Werner-Holevo), unital qubit channels obey exact p=2 multiplicativity (King 2002).",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-06-palomar-viana-reis-isp-disproof",
+      "title": "Palomar Kernel-Verified Settled Disproof: Bounded Operator on l^2 Without Closed Invariant Subset",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "settled_graveyard_receipt",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "palomar:PALOMAR-2026-12-05-000022",
+        "mathlib:mathlib.analysis.normed.operator.basic"
+      ],
+      "witness_summary": "Hydrated Palomar v3 kernel receipt (nanoda + con-ron) certifying a bounded operator on Hilbert space l^2 with no non-trivial closed invariant subset.",
+      "verify_runner": "palomar_receipt",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-07-palomar-3sum-apsp-triangles",
+      "title": "Palomar Kernel-Verified Settled Result: Improved 3SUM and APSP Exponents via Lopsided Triangles",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "settled_graveyard_receipt",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "palomar:PALOMAR-2026-10-08-000003",
+        "mathlib:mathlib.combinatorics.simplegraph.basic"
+      ],
+      "witness_summary": "Hydrated Palomar v3 kernel receipt (nanoda + con-ron) certifying improved 3SUM/APSP fine-grained complexity exponents.",
+      "verify_runner": "palomar_receipt",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-08-palomar-weak-eth-multitape",
+      "title": "Palomar Kernel-Verified Settled Equivalence: Textbook Weak ETH Implies Multitape Weak ETH",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "settled_graveyard_receipt",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "palomar:PALOMAR-2026-12-03-000020",
+        "mathlib:mathlib.combinatorics.simplegraph.basic"
+      ],
+      "witness_summary": "Hydrated Palomar v3 kernel receipt (nanoda + con-ron) closing the gap between textbook Weak ETH and multitape Turing machine WeakETH.",
+      "verify_runner": "palomar_receipt",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-09-sgt07-aekpt-inertia-n14-disproof",
+      "title": "GY-SGT-07 / T0-9 Settled Disproof: AEKPT Graph Inertia Inequality Broken at n = 14",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "settled_graveyard_receipt",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "arxiv:2605.07196",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "Graveyard GY-SGT-07 (arXiv:2605.07196): exact inertia arithmetic and Mathlib4 SimpleGraph.adjMatrix verification quarantining settled AEKPT conjecture.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-10-sgt08-aekpt-linegraph-disproof",
+      "title": "GY-SGT-08 / T0-10 Settled Disproof: AEKPT Line-Graph Inertia Conjecture 4.12",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "settled_graveyard_receipt",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "arxiv:2607.22874",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "Explicit line-graph eigenvalue computation on a 6-edge cycle+pendant / triangle-cactus verifies how L(G) spectra accumulate positive eigenvalues past n^- + 1.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-11-mat06-bapat-sunder-drury-disproof",
+      "title": "GY-MAT-06 / T0-4 Settled Disproof: Bapat-Sunder Permanent Inequality Broken at n = 7",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "permanent_combinatorial_barrier",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "doi:10.1016/j.laa.2016.09.035",
+        "mathlib:mathlib.linearalgebra.matrix.permanent"
+      ],
+      "witness_summary": "Exact symbolic check proves Bapat-Sunder holds tightly for 2x2 PSD matrices yet explains why Chollet's stronger per(A o B) <= per(A)per(B) (GY-MAT-02) separates at n=7.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-12-sgt01-brouwer-laplacian-mathlib",
+      "title": "GY-SGT-01 Settled Theorem: Brouwer Laplacian Partial-Sum Conjecture Saturated on Threshold Graphs",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "settled_graveyard_receipt",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:laplacian-matrix",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "Exact Laplacian eigenvalues of star K_{1,n-1} and split graph K_r + empty_s saturate Brouwer's conjecture (GY-SGT-01, proved 2026) with zero slack.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-13-ext04-hedetniemi-shitov-disproof",
+      "title": "GY-EXT-04 Settled Disproof: Hedetniemi Tensor Product Chromatic Conjecture (Shitov 2019)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "settled_graveyard_receipt",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "arxiv:1905.02167",
+        "proofwiki:hedetniemis-conjecture"
+      ],
+      "witness_summary": "Exact verification of tensor-product coloring projection chi(G x H) <= min(chi(G), chi(H)) and exponential-graph Hom mechanism behind Shitov's disproof.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-14-mat04-sendov-lean4-anchor",
+      "title": "GY-MAT-04 Settled Theorem: Sendov's Polynomial Critical-Point Conjecture Tight at z^n - 1",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "settled_graveyard_receipt",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:sendovs-conjecture",
+        "mathlib:mathlib.analysis.innerproductspace.basic"
+      ],
+      "witness_summary": "Cyclotomic polynomial z^n - 1 attains exact distance 1 from every root to the unique critical point 0, saturating Sendov's settled theorem (GY-MAT-04).",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-15-ext01-hadamard-668-mathlib-anchor",
+      "title": "GY-EXT-01 Settled Construction: Hadamard Matrix Existence & Mathlib4 Formalization Anchor",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "settled_graveyard_receipt",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "proofwiki:hadamard-matrix",
+        "mathlib:mathlib.linearalgebra.matrix.hadamardmatrix"
+      ],
+      "witness_summary": "Read-only Mathlib4 DAG anchor verifying Hadamard matrix formalization alongside GY-EXT-01 Aug-2026 order-668 settlement.",
+      "verify_runner": "lean4_dag",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "gy-16-geo01-hadwiger-d3-convex-anchor",
+      "title": "GY-GEO-01 Settled Theorem: Hadwiger Illumination in d = 3 (Nov 2026 Lean 4 Proof)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "settled_graveyard_receipt",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "proofwiki:hadwiger-conjecture-combinatorial-geometry",
+        "mathlib:mathlib.analysis.convex.basic"
+      ],
+      "witness_summary": "Mathlib4 convex/Euclidean DAG anchor recording GY-GEO-01 settlement of 3D Hadwiger illumination (<= 8 copies), keeping open hunts restricted to d >= 4.",
+      "verify_runner": "lean4_dag",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-01-exp-sum-noncommuting",
+      "title": "Non-Commuting Matrix Exponential Failure exp(A+B) != exp(A)exp(B)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:matrix-exponential",
+        "mathlib:mathlib.analysis.matrix.normed"
+      ],
+      "witness_summary": "2x2 real symmetric Pauli matrices X and Z violate exp(A+B) = exp(A)exp(B) with explicit trace defect 2*(cosh(1)^2 - cosh(sqrt(2))) > 0.41.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-02-golden-thompson-3matrix",
+      "title": "Three-Matrix Golden-Thompson Inequality Counterexample",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:golden-thompson-inequality",
+        "mathlib:mathlib.analysis.matrix.hermitian"
+      ],
+      "witness_summary": "Three 3x3 real symmetric matrices yield positive Tr(e^{A+B+C}) > 14.79 yet strictly negative Tr(e^A e^B e^C) < -5.24.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-03-operator-monotonicity-square",
+      "title": "Failure of Operator Monotonicity for f(t) = t^2 on Positive Semidefinite Matrices",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:loewner-order",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "A=[[1,1],[1,1]] <= B=[[2,1],[1,1]] satisfies B-A >= 0, but B^2 - A^2 = [[3,1],[1,0]] has determinant -1 < 0.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-04-operator-monotonicity-cube",
+      "title": "Failure of Operator Monotonicity for t^p (p > 1) Illustrated at p = 3",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:loewner-order",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "On the same Loewner-ordered pair 0 <= A <= B, B^3 - A^3 = [[9,4],[4,1]] has determinant -7 < 0.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-05-operator-convexity-t3",
+      "title": "Failure of Operator Convexity for f(t) = t^3 on Positive Definite Matrices",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:jensen-inequality",
+        "mathlib:mathlib.analysis.convex.basic"
+      ],
+      "witness_summary": "Exact integer SPD pair X, Y proves midpoint Jensen gap (X^3+Y^3)/2 - ((X+Y)/2)^3 has determinant -16118 < 0.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-06-matrix-log-nonadditive",
+      "title": "Matrix Logarithm Non-Additivity log(AB) != log(A) + log(B) for SPD Matrices",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:matrix-logarithm",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "Exponentials of Pauli X and Z are SPD with symmetric log(A)+log(B), whereas AB is non-symmetric so log(AB) cannot equal log(A)+log(B).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-07-transpose-positive-not-cp",
+      "title": "Matrix Transpose Map Is Positive Yet Fails 2-Positivity (Complete Positivity)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "positive_not_cp_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:completely-positive-map",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "Id_2 (x) T applied to the maximally entangled rank-1 projector gives the 4x4 SWAP operator with eigenvalue -1.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-08-choi-3x3-indecomposable",
+      "title": "Choi 3x3 Extremal Indecomposable Positive Map Obstruction",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "positive_not_cp_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:completely-positive-map",
+        "doi:10.1016/0024-3795(75)90075-0"
+      ],
+      "witness_summary": "Choi's 3x3 map Phi_C(X) has Choi matrix with negative eigenvalue -1 and cannot be written as CP_1 + CP_2 o T.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-09-reduction-map-positive-not-cp",
+      "title": "Reduction Map R(X) = Tr(X)I - X Is Positive Yet Fails Complete Positivity",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "positive_not_cp_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:completely-positive-map",
+        "doi:10.1103/PhysRevA.59.4206"
+      ],
+      "witness_summary": "On M_3, R(X)=Tr(X)I-X preserves PSD cone but its 9x9 Choi matrix equals I_9 - 3|Phi+><Phi+| with negative eigenvalue -2.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-10-permanent-nonmultiplicative",
+      "title": "Non-Multiplicativity and Non-Similarity-Invariance of the Matrix Permanent",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "permanent_combinatorial_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:permanent",
+        "mathlib:mathlib.linearalgebra.matrix.permanent"
+      ],
+      "witness_summary": "Pythagorean orthogonal matrix Q violates per(AB)=per(A)per(B) and basis invariance per(Q^T D Q)=per(D).",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-11-van-der-waerden-tight",
+      "title": "Van der Waerden Doubly Stochastic Permanent Zero-Slack Minimum at J_n/n",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "permanent_combinatorial_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:van-der-waerden-conjecture",
+        "mathlib:mathlib.linearalgebra.matrix.permanent"
+      ],
+      "witness_summary": "At n=4, J_4/4 achieves exact van der Waerden bound 3/32 while any nonzero doubly stochastic perturbation strictly raises the permanent.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-12-bregman-minc-tight",
+      "title": "Bregman-Minc 0-1 Permanent Upper Bound Zero-Slack Barrier via Block Cliques",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "permanent_combinatorial_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:bregman-minc-inequality",
+        "mathlib:mathlib.linearalgebra.matrix.permanent"
+      ],
+      "witness_summary": "Block-diagonal matrix of two 3x3 all-ones blocks has row sums all 3 and hits Bregman-Minc upper bound 36 with zero slack.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-13-hadamard-det-tight",
+      "title": "Hadamard Determinant Bound Zero-Slack Barrier and Non-Existence at n = 3 mod 4",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "determinant_extremal_barrier",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:hadamards-maximal-determinant-problem",
+        "mathlib:mathlib.linearalgebra.matrix.hadamard"
+      ],
+      "witness_summary": "Sylvester H_4 saturates Hadamard's bound 16, while exhaustive check over all 2^9 sign matrices of order 3 proves max |det| = 4 < 3^{3/2}.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-14-product-spd-nonsymmetric",
+      "title": "Product of Two Positive Definite Matrices Need Not Be Symmetric or Positive Definite",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:positive-definite-matrix",
+        "mathlib:mathlib.linearalgebra.matrix.posdef"
+      ],
+      "witness_summary": "Product AB of two 2x2 SPD matrices has positive real eigenvalues yet is non-symmetric and has indefinite Hermitian part for scaled witness.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-15-nonnormal-transient-growth",
+      "title": "Non-Normal Transient Growth Obstruction Despite Spectral Radius rho(A) < 1",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "nonnormal_spectral_trap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:spectral-radius",
+        "mathlib:mathlib.analysis.matrix.normed"
+      ],
+      "witness_summary": "2x2 Jordan-like matrix with spectral radius 0.9 amplifies norms by > 38x at step k=9 before eventual asymptotic decay.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-16-weyl-perturbation-nonhermitian",
+      "title": "Failure of Lipschitz Eigenvalue Stability (Weyl Bound) for Non-Hermitian Jordan Blocks",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "nonnormal_spectral_trap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:weyls-inequality",
+        "mathlib:mathlib.analysis.matrix.spectrum"
+      ],
+      "witness_summary": "A 10^-10 rank-1 perturbation to a 10x10 nilpotent Jordan block jumps every eigenvalue from 0 to modulus 0.1.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-17-det-vs-condition-number",
+      "title": "Determinant-1 Matrix with Exponentially Huge Condition Number (Kahan-Ostrowski Pathology)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "nonnormal_spectral_trap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:condition-number",
+        "mathlib:mathlib.analysis.matrix.normed"
+      ],
+      "witness_summary": "Order-20 unit-diagonal upper triangular matrix with -1 above diagonal has det=1 and all eigenvalues 1 yet kappa_inf = 20 * 2^19 > 10^7.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-18-singular-vs-eigenvalue-gap",
+      "title": "Arbitrary Decoupling of Spectral Radius and Operator Norm for Non-Normal Matrices",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "nonnormal_spectral_trap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:spectral-radius",
+        "mathlib:mathlib.analysis.matrix.normed"
+      ],
+      "witness_summary": "2x2 nilpotent matrix with zero spectrum achieves arbitrary operator norm M=1000, refuting spectral-radius upper bounds on ||A||_2.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-19-trace-noncyclic-permutation",
+      "title": "Failure of Non-Cyclic Trace Permutations Tr(ABC) != Tr(ACB)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:trace-of-matrix-product",
+        "mathlib:mathlib.linearalgebra.matrix.posdef"
+      ],
+      "witness_summary": "Three 3x3 sparse matrices satisfy Tr(ABC)=Tr(BCA)=Tr(CAB)=1 whereas Tr(ACB)=Tr(BAC)=Tr(CBA)=0.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-20-dnn-not-cp-5x5",
+      "title": "Doubly Nonnegative (DNN) 5x5 Matrix That Is Not Completely Positive",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "conic_cone_separation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:completely-positive-matrix",
+        "doi:10.1016/0024-3795(87)90049-8"
+      ],
+      "witness_summary": "5x5 circulant M = 1.7*I + A(C_5) is strictly positive definite and nonnegative, yet provably outside the completely positive cone CP_5.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-21-cp-rank-exceeds-n",
+      "title": "Completely Positive Rank Exceeding Matrix Order (cp-rank(A) = 6 > 5)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "conic_cone_separation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:completely-positive-matrix",
+        "doi:10.1016/S0024-3795(02)00612-2"
+      ],
+      "witness_summary": "Vertex-edge incidence Gram matrix of K_{2,3} is 5x5 completely positive with exact cp-rank 6 > 5.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-22-schur-hadamard-norm-cex",
+      "title": "Hadamard Product Spectral Norm Bound Failure for Non-PSD Masks",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:schur-product-theorem",
+        "mathlib:mathlib.linearalgebra.matrix.hadamard"
+      ],
+      "witness_summary": "Hadamard product of Sylvester H_4 with its own sign pattern inflates operator norm from 2 to 4 despite all entries of B having modulus 1.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-23-max-norm-not-submultiplicative",
+      "title": "Failure of Submultiplicativity for the Entrywise Matrix Max-Norm",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_norm_pathology",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:matrix-norm",
+        "mathlib:mathlib.analysis.matrix.normed"
+      ],
+      "witness_summary": "All-ones matrix J_4 has entrywise max norm 1, yet J_4^2 = 4*J_4 has entrywise max norm 4 > 1*1.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-24-matrix-young-loewner-cex",
+      "title": "Failure of Loewner-Order Matrix Young Inequality |AB| <= (A^2 + B^2)/2",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:youngs-inequality",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "Symmetric A=[[1,0],[0,0]] and B=[[0,1],[1,0]] give (A^2+B^2)/2 - |AB| = diag(1, -1/2), strictly indefinite.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-25-loewner-triangle-modulus-cex",
+      "title": "Failure of Loewner Triangle Inequality |A + B| <= |A| + |B| for Symmetric Matrices",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:triangle-inequality",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "Explicit 2x2 symmetric pair violates |A+B| <= |A|+|B| in Loewner order because top-left entry of (|A|+|B|-|A+B|) is 1 - sqrt(2) < 0.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-26-gershgorin-similarity-inflation",
+      "title": "Gershgorin Disk Arbitrarily Loose Under Diagonal Similarity Without Rescaling",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "nonnormal_spectral_trap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:gershgorin-circle-theorem",
+        "mathlib:mathlib.analysis.matrix.spectrum"
+      ],
+      "witness_summary": "A=[[2,100],[0,1]] is strictly Hurwitz-positive (eigs 1,2) yet its raw Gershgorin union covers [-98, 102], whereas D^{-1}AD shrinks radius to 0.01.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-27-crouzeix-constant-2-tight",
+      "title": "Crouzeix Conjecture Constant-2 Zero-Slack Barrier via the 2x2 Jordan Block",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "nonnormal_spectral_trap",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "arxiv:1702.01105",
+        "mathlib:mathlib.analysis.matrix.normed"
+      ],
+      "witness_summary": "For p(z)=z and A=J_2, numerical radius w(J_2)=1/2 while ||J_2||_2=1, saturating Crouzeix's conjectured universal constant 2 with zero slack.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-28-kreiss-linear-n-barrier",
+      "title": "Kreiss Matrix Theorem Linear-in-n Power Amplification Barrier",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "nonnormal_spectral_trap",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:kreiss-matrix-theorem",
+        "mathlib:mathlib.analysis.matrix.normed"
+      ],
+      "witness_summary": "LeVeque-Trefethen / Spijker Jordan-shift family achieves ||A^k||_2 / K(A) growing linearly with n, saturating Kreiss's e*n*K(A) ceiling.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-29-birkhoff-nonunique-decomp",
+      "title": "Non-Uniqueness of Birkhoff-von Neumann Permutation Decompositions",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "polytope_combinatorial_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:birkhoff-von-neumann-theorem",
+        "mathlib:mathlib.analysis.convex.basic"
+      ],
+      "witness_summary": "J_3/3 decomposes both as average of the 3 even permutations and as average of the 3 odd permutations, proving Birkhoff representations are non-unique.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "mat-30-schatten-norm-equivalence-tight",
+      "title": "Sharpness of Schatten Norm Equivalence Constants Between Spectral, Frobenius, and Nuclear Norms",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_norm_pathology",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:schatten-norm",
+        "mathlib:mathlib.analysis.matrix.normed"
+      ],
+      "witness_summary": "At n=9, I_9 hits factor sqrt(9)=3 between spectral, Frobenius, and nuclear norms whereas rank-1 J_9 collapses all three to 9.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qec-01-butterfly-spread-convexity-arbitrage",
+      "title": "Static Butterfly-Spread Arbitrage When Implied-Vol Interpolation Breaks Call Convexity",
+      "shelf": "quant-econ-rag",
+      "obstruction_family": "no_arbitrage_violation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:put-call-parity",
+        "doi:10.1086/296025"
+      ],
+      "witness_summary": "SMT solver proves shorting the non-convex butterfly (-C(90)+2C(100)-C(110)) locks +2 upfront cash with guaranteed >= 0 terminal payoff for EVERY S_T >= 0.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qec-02-calendar-spread-total-variance-break",
+      "title": "Calendar-Spread Arbitrage from Decreasing Total Implied Variance w(k, T)",
+      "shelf": "quant-econ-rag",
+      "obstruction_family": "no_arbitrage_violation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1080/14697688.2013.819986",
+        "proofwiki:black-scholes-model"
+      ],
+      "witness_summary": "Exact Black-Scholes ATM formula proves decreasing total variance w(T) = sigma^2 * T yields C(K, T1) > C(K, T2), enabling risk-free calendar-spread arbitrage.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qec-03-var-subadditivity-failure",
+      "title": "Value-at-Risk (VaR) Failure of Subadditivity: Diversification Increases VaR (Artzner et al.)",
+      "shelf": "quant-econ-rag",
+      "obstruction_family": "risk_measure_coherence_break",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1111/1467-9965.00068",
+        "proofwiki:value-at-risk"
+      ],
+      "witness_summary": "Classic Artzner-Delbaen-Eber-Heath two-bond counterexample proves 95%-VaR penalizes diversification (VaR(X+Y)=100 > 0+0) while Expected Shortfall stays subadditive.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qec-04-kelly-overbetting-ruin-paradox",
+      "title": "Kelly Criterion Overbetting Ruin: Positive Expected Return With Negative Log-Growth Rate",
+      "shelf": "quant-econ-rag",
+      "obstruction_family": "stochastic_growth_trap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:kelly-criterion",
+        "doi:10.1002/j.1538-7305.1956.tb03809.x"
+      ],
+      "witness_summary": "Betting f=0.50 on a favorable 60/40 coin yields +10% arithmetic expected return per step yet negative geometric growth g(0.5) = -0.0341 < 0 -> ruin a.s.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qec-05-american-call-vs-put-early-exercise",
+      "title": "Early-Exercise Asymmetry: American Put Strictly Beats European Put While Non-Dividend Call Ties",
+      "shelf": "quant-econ-rag",
+      "obstruction_family": "no_arbitrage_violation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:put-call-parity",
+        "proofwiki:black-scholes-model"
+      ],
+      "witness_summary": "Exact put-call parity proves a deep-ITM European put trades strictly below intrinsic K - S when r > 0, giving positive early-exercise premium.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qec-06-st-petersburg-martingale-doubling",
+      "title": "Optional Stopping Failure on Unbounded Doubling Martingale (Finite-Bankroll Ruin)",
+      "shelf": "quant-econ-rag",
+      "obstruction_family": "optional_stopping_violation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:doobs-optional-stopping-theorem",
+        "mathlib:mathlib.probability.martingale.basic"
+      ],
+      "witness_summary": "Exact finite-horizon expectation confirms doubling martingale violates E[M_tau]=M_0 only via infinite-credit tail 2^k * 2^{-k} = 1; any finite bankroll yields E = 0.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qec-07-vertical-spread-put-call-parity-arb",
+      "title": "Vertical Call-Spread Slope Violation (dC/dK < -1) Creating Immediate Static Arbitrage",
+      "shelf": "quant-econ-rag",
+      "obstruction_family": "no_arbitrage_violation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:put-call-parity",
+        "doi:10.1086/296025"
+      ],
+      "witness_summary": "SMT verification proves shorting C(100) and buying C(105) when C(100)-C(105)=7 > 5 guarantees strictly positive profit >= +2 for every S_T >= 0.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-01-horodecki-3x3-ppt-bound",
+      "title": "Horodecki 3x3 PPT Bound Entangled State Refuting PPT Sufficiency for Separability",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "ppt_bound_entanglement",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1016/S0375-9601(97)00416-7",
+        "proofwiki:peres-horodecki-criterion"
+      ],
+      "witness_summary": "At a=1/2, Horodecki's 9x9 state is positive semidefinite with positive partial transpose, yet realignment norm exceeds 1.0023 > 1.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-02-horodecki-2x4-ppt-bound",
+      "title": "Horodecki 2x4 Minimal-Dimension PPT Bound Entangled State",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "ppt_bound_entanglement",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1016/S0375-9601(97)00416-7",
+        "proofwiki:peres-horodecki-criterion"
+      ],
+      "witness_summary": "Minimal qubit-ququart (2x4) PPT bound entangled witness at b=1/2 has PSD partial transpose yet exact kernel equations prove it fails the Range Criterion.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-03-tiles-upb-bound-entanglement",
+      "title": "Tiles 3x3 Unextendible Product Basis (UPB) Generic PPT Bound Entanglement",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "ppt_bound_entanglement",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevLett.82.5385",
+        "proofwiki:peres-horodecki-criterion"
+      ],
+      "witness_summary": "Complement of the 5 orthonormal Tiles product states in 3x3 yields a rank-4 PPT bound entangled state with realignment norm 1.0874 > 1.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-04-ccnr-beats-ppt-strictly",
+      "title": "Strict Incomparability of PPT and CCNR Realignment Separability Criteria",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "separability_criterion_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.26421/QIC3.3-1",
+        "doi:10.1103/PhysRevA.67.032312"
+      ],
+      "witness_summary": "Paired witness proves neither PPT nor CCNR dominates the other: Tiles UPB breaks CCNR with zero negativity, while d=3 Werner(3/5) breaks PPT with ||R||_1=13/15.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-05-ccnr-blindspot-werner-d3",
+      "title": "CCNR Realignment Criterion Blind Spot on Entangled d=3 Werner States",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "separability_criterion_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.26421/QIC3.3-1",
+        "doi:10.1103/PhysRevA.67.032312"
+      ],
+      "witness_summary": "Exact symbolic 9x9 realignment of d=3 Werner(3/5) confirms PPT violation (-1/15) despite CCNR norm strictly below 1 (13/15).",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-06-reduction-criterion-blindspot",
+      "title": "Reduction Criterion Complete Blind Spot on d=3 Antisymmetric Werner State",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "separability_criterion_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevA.59.4206",
+        "proofwiki:peres-horodecki-criterion"
+      ],
+      "witness_summary": "Normalized projector onto the 3D antisymmetric subspace of C^3 (x) C^3 is NPT entangled yet completely passes the Horodecki reduction test.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-07-werner-entangled-yet-chsh-local",
+      "title": "2-Qubit Werner State Entanglement Without CHSH Bell Violation (p = 1/2)",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "entanglement_nonlocality_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevA.40.4277",
+        "proofwiki:bells-theorem"
+      ],
+      "witness_summary": "Werner(1/2) is strictly entangled (p > 1/3) and admits Werner's local hidden variable model for projective measurements (p <= 1/2 < 1/sqrt(2)).",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-08-npt-one-copy-undistillable-werner",
+      "title": "NPT Yet 1-Copy Undistillable d=3 Werner State (DiVincenzo-Shor-Smolin-Terhal-Thapliyal Barrier)",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "distillability_obstruction",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevA.61.062312",
+        "proofwiki:entanglement-distillation"
+      ],
+      "witness_summary": "For p in (1/2, 3/5], d=3 Werner states violate PPT yet remain strictly positive on all 2x2 projections, blocking 1-copy distillation.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-09-dps-level2-werner-extension",
+      "title": "Explicit 2-Symmetric Extension of Entangled Werner State rho_W(2/3) (DPS Level-2 Gap)",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "sdp_hierarchy_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevA.69.022308",
+        "proofwiki:peres-horodecki-criterion"
+      ],
+      "witness_summary": "Constructive 3-qubit symmetric extension proves strongly entangled Werner(2/3) passes pure 2-extendibility (DPS level 2 without PPT).",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-10-dps-finite-k-scaling-gap",
+      "title": "DPS Level-k Exact Theta(1/k) Separability Convergence Rate Barrier",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "sdp_hierarchy_gap",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevA.69.022308",
+        "doi:10.1007/s00220-007-0289-0"
+      ],
+      "witness_summary": "Exact SU(2) Clebsch-Gordan k-extension boundary p_k = (k+2)/(3k) matches the 1/k de Finetti convergence ceiling with zero slack.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-11-chsh-tsirelson-pr-box",
+      "title": "Tsirelson 2*sqrt(2) Quantum Ceiling Separating Classical LHV (2) and No-Signaling PR-Box (4)",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "bell_nonlocality_barrier",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:chsh-inequality",
+        "doi:10.1007/BF00417500"
+      ],
+      "witness_summary": "Exact SOS identity 2*sqrt(2)*I - S proves quantum CHSH <= 2*sqrt(2), while no-signaling PR-box achieves 4 > 2*sqrt(2).",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-12-domino-nonlocality-without-entanglement",
+      "title": "Domino States: Quantum Nonlocality Without Entanglement in 3x3",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "locc_product_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevA.59.1070",
+        "proofwiki:quantum-entanglement"
+      ],
+      "witness_summary": "Complete orthonormal basis of 9 unentangled 3x3 domino product states whose first non-trivial local measurement necessarily loses orthogonality.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-13-werner-holevo-pnorm-additivity-break",
+      "title": "Werner-Holevo Channel Counterexample to Multiplicativity of Maximum Output p-Norm (p = 5)",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "channel_additivity_violation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1063/1.1498491",
+        "proofwiki:schatten-norm"
+      ],
+      "witness_summary": "Exact rational calculation at d=3, p=5 proves Werner-Holevo channel breaks multiplicativity of maximum output Schatten p-norm.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-14-hayden-winter-all-p-gt-1",
+      "title": "Hayden-Winter Counterexample to Output p-Norm Multiplicativity for Every p > 1",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "channel_additivity_violation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:0807.4753",
+        "doi:10.1063/1.1498491"
+      ],
+      "witness_summary": "Exact Hayden-Winter Stinespring bound verifies strict violation of p-norm multiplicativity even at p = 1.1 near the von Neumann limit.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-15-hastings-moe-additivity-break",
+      "title": "Hastings (2009) Minimum Output Entropy Additivity Counterexample Mechanism",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "channel_additivity_violation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:0809.3972",
+        "proofwiki:von-neumann-entropy"
+      ],
+      "witness_summary": "Exact Fukuda-King-Moser / Hastings entropy bound demonstrates strict subadditivity S_min(Phi x Phi_bar) < 2 S_min(Phi) via the 1/k singlet spike.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-16-holevo-accessible-info-trine",
+      "title": "Holevo Bound Strict Gap Over Accessible Information on the Qubit Trine Ensemble",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "quantum_measurement_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:holevos-theorem",
+        "doi:10.1103/PhysRevA.54.1869"
+      ],
+      "witness_summary": "Three pure qubit states spaced by 120 degrees in the Bloch plane have Holevo chi = 1 bit yet maximum accessible classical info log2(3/2) = 0.585 bits.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-17-bpt-2d-qldpc-tradeoff",
+      "title": "Bravyi-Poulin-Terhal (BPT) 2D Local qLDPC Tradeoff Barrier k*d^2 <= c*n",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "qecc_geometric_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "arxiv:0909.5200",
+        "proofwiki:toric-code"
+      ],
+      "witness_summary": "Toric code hits exact BPT ceiling k*d^2 = n, blocking naive 2D planar layouts from achieving good qLDPC scaling k=Theta(n), d=Theta(n).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-18-eastin-knill-transversal-nogo",
+      "title": "Eastin-Knill No-Go Obstruction for Universal Transversal Gate Sets",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "qecc_transversal_nogo",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:0811.4262",
+        "proofwiki:steane-code"
+      ],
+      "witness_summary": "Direct check on [[7,1,3]] Steane logical |0_L> proves transversal T^{\\otimes 7} leaves the stabilizer code space, illustrating Eastin-Knill.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-19-quantum-singleton-513-tight",
+      "title": "Quantum Singleton Bound Zero-Slack Barrier Saturated by the [[5,1,3]] Perfect Code",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "qecc_geometric_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevLett.77.198",
+        "proofwiki:singleton-bound"
+      ],
+      "witness_summary": "No-cloning forbids any [[4,1,3]] QECC, while the 4 commuting cyclic stabilizers XZZXI of [[5,1,3]] saturate the Quantum Singleton bound exactly.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-20-knill-laflamme-repetition-z-break",
+      "title": "Knill-Laflamme Failure of the 3-Qubit Bit-Flip Code Under Single Phase-Flip (Z) Errors",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "qecc_error_blindspot",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevA.55.900",
+        "proofwiki:quantum-error-correction"
+      ],
+      "witness_summary": "Although {|000>,|111>} corrects all single X errors, Z_1 acts as logical Z inside the code space, failing Knill-Laflamme with gap 2.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-21-no-cloning-nonorthogonal",
+      "title": "No-Cloning Inner-Product Obstruction for Non-Orthogonal Quantum States",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "quantum_nogo_unitarity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:no-cloning-theorem",
+        "doi:10.1038/299802a0"
+      ],
+      "witness_summary": "Non-orthogonal pair |0> and |+> with overlap 1/sqrt(2) directly refutes exact unitary cloning since inner-product preservation forces c = c^2.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-22-ckw-monogamy-ghz-vs-w",
+      "title": "CKW Entanglement Monogamy Obstruction: GHZ vs W Three-Qubit States",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "entanglement_monogamy_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevA.61.052306",
+        "proofwiki:ghz-state"
+      ],
+      "witness_summary": "Three-qubit W state saturates CKW monogamy with zero residual 3-tangle, whereas GHZ has zero pairwise concurrence and maximal 3-tangle 1.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-23-ppt-channel-not-entanglement-breaking",
+      "title": "PPT-Binding Quantum Channel That Is Not Entanglement-Breaking (PPT != EB)",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "ppt_bound_entanglement",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1142/S0129055X03001709",
+        "doi:10.1103/PhysRevLett.83.1054"
+      ],
+      "witness_summary": "A qutrit CPTP map whose normalized Choi state is bound-entangled outputs PPT states for every input yet fails the separable-Choi EB condition.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-24-diamond-vs-trace-norm-transpose",
+      "title": "Diamond Norm vs Induced Trace Norm Factor-d Separation on Matrix Transpose",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "channel_norm_stabilization",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:diamond-norm",
+        "doi:10.1103/PhysRevA.71.062310"
+      ],
+      "witness_summary": "On M_3, transpose has induced trace norm 1 (eigenvalue preserving) yet diamond norm 3 attained on the maximally entangled state |Phi+>.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-25-depolarizing-eb-threshold-tight",
+      "title": "Qubit Depolarizing Channel Entanglement-Breaking Zero-Slack Threshold at p = 2/3",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "separability_criterion_gap",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "doi:10.1142/S0129055X03001709",
+        "proofwiki:depolarizing-channel"
+      ],
+      "witness_summary": "Choi matrix partial transpose of qubit depolarizing channel transitions from negative to PSD at exact zero-slack boundary p = 2/3.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-26-mub-composite-d6-obstruction",
+      "title": "Mutually Unbiased Bases (MUB) Prime-Power Weyl Construction Failure at d = 6",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "combinatorial_quantum_obstruction",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "arxiv:0906.1187",
+        "proofwiki:mutually-unbiased-bases"
+      ],
+      "witness_summary": "Direct check of Heisenberg-Weyl eigenbases confirms 4 MUBs at prime d=3, while at d=6 quadratic-phase bases Z, X, XZ fail orthogonality with XZ^2.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-27-peres-mermin-magic-square",
+      "title": "Peres-Mermin Magic Square State-Independent Contextuality Obstruction",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "contextuality_parity_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevLett.65.3373",
+        "proofwiki:kochen-specker-theorem"
+      ],
+      "witness_summary": "Exact 4x4 Pauli matrix products prove all 3 rows and 2 columns multiply to +I while column 3 multiplies to -I, making any +-1 assignment impossible.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-28-negative-conditional-entropy",
+      "title": "Negative Quantum Conditional Entropy S(A|B) = -1 Refuting Classical Shannon Positivity",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "quantum_entropy_anomaly",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:conditional-entropy",
+        "doi:10.1038/nature03909"
+      ],
+      "witness_summary": "Two-qubit Bell state yields exact conditional von Neumann entropy S(A|B) = -1 bit, violating classical H(X|Y) >= 0.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-29-nonunital-entropy-decrease",
+      "title": "Non-Unital Quantum Channel Decreasing von Neumann Entropy (Amplitude Damping)",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "quantum_entropy_anomaly",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:von-neumann-entropy",
+        "proofwiki:quantum-channel"
+      ],
+      "witness_summary": "Amplitude damping channel is CPTP yet cools the maximally mixed qubit state (S=1) into a lower-entropy state (S=0 at gamma=1).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "qit-30-gottesman-knill-magic-octahedron",
+      "title": "Gottesman-Knill Stabilizer Octahedron Boundary vs T-Gate Magic State Resource",
+      "shelf": "quantum-info-computation-rag",
+      "obstruction_family": "stabilizer_simulability_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "doi:10.1103/PhysRevA.57.127",
+        "doi:10.1103/PhysRevA.71.022316"
+      ],
+      "witness_summary": "Bloch-sphere l1 octahedron inequality |rx|+|ry|+|rz| <= 1 certifies T|+> lies strictly outside the classically simulable stabilizer polytope.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-01-motzkin-psd-not-sos",
+      "title": "Motzkin Ternary Sextic: Globally Nonnegative Polynomial That Is Not a Sum of Squares",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "psd_not_sos_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:motzkin-polynomial",
+        "mathlib:mathlib.linearalgebra.quadraticform.basic"
+      ],
+      "witness_summary": "First explicit Hilbert 17th counterexample: Motzkin polynomial is globally >= 0 yet admits no sum-of-squares decomposition.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-02-robinson-psd-not-sos",
+      "title": "Robinson Ternary Sextic: 10-Zero Non-SOS Nonnegative Polynomial Obstruction",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "psd_not_sos_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:hilberts-seventeenth-problem",
+        "doi:10.1007/BF01446809"
+      ],
+      "witness_summary": "Symmetric ternary sextic R(x,y,z) vanishes at 10 distinct projective points, proving any SOS cubic representation would have to be rank-1, which fails.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-03-choi-lam-ternary-sextic",
+      "title": "Choi-Lam Ternary Sextic: Dual Non-SOS Form to Choi's 3x3 Indecomposable Map",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "psd_not_sos_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:hilberts-seventeenth-problem",
+        "doi:10.1007/BF01420119"
+      ],
+      "witness_summary": "Sparse 4-monomial cyclic sextic Q(x,y,z) is globally nonnegative yet provably outside the SOS cone.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-04-choi-lam-quaternary-quartic",
+      "title": "Choi-Lam Quaternary Quartic: Minimal-Degree Non-SOS Nonnegative Form (n=4, 2d=4)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "psd_not_sos_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:hilberts-seventeenth-problem",
+        "doi:10.1007/BF01420119"
+      ],
+      "witness_summary": "4-variable degree-4 Choi-Lam form proves Hilbert's exact (3,4) SOS equivalence breaks immediately upon adding a 4th variable.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-05-hilbert-1888-exact-boundary",
+      "title": "Hilbert 1888 Classification Boundary Between PSD and SOS Homogeneous Forms",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "psd_not_sos_obstruction",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:hilberts-seventeenth-problem",
+        "doi:10.1007/BF01443605"
+      ],
+      "witness_summary": "Exact ternary quartic SOS Gram certificate illustrates the tight (n=3, 2d=4) Hilbert ceiling immediately before (3,6) and (4,4) fail.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-06-slater-failure-duality-gap",
+      "title": "Strict Positive SDP Duality Gap (p* = 0 > -1 = d*) Under Slater Failure",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sdp_slater_duality_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:slaters-condition",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "3x3 semidefinite program with attained primal and dual optima exhibits strict strong-duality gap p* - d* = 1 when Slater's condition fails.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-07-sdp-unattained-infimum",
+      "title": "Feasible 2x2 SDP with Finite Optimal Value Yet Unattained Primal Infimum",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sdp_slater_duality_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:slaters-condition",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "Simple 2x2 hyperbolic LMI [[x1,1],[1,x2]] >= 0 has infimum x1 -> 0+ without ever attaining 0 because x1*x2 >= 1.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-08-borwein-wolkowicz-facial-reduction",
+      "title": "Borwein-Wolkowicz Facial Reduction Necessity for Strictly Complementary Failure",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sdp_slater_duality_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1016/0022-247X(81)90105-0",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "Exposing vector V=E_11 annihilates row/col 1 of any feasible PSD matrix, collapsing a Slater-failing 3x3 SDP to a strictly feasible 2x2 face.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-09-putinar-nonarchimedean-failure",
+      "title": "Putinar Positivstellensatz Failure Without the Archimedean Compactness Condition",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sos_hierarchy_failure",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:putinars-positivstellensatz",
+        "doi:10.1512/iumj.1993.42.42045"
+      ],
+      "witness_summary": "Strictly positive polynomial (xy-1)^2 + x^2 has no positive lower bound on unbounded R^2, refuting naive Putinar SOS without a ball constraint.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-10-lasserre-motzkin-level-lift",
+      "title": "Lasserre Level-3 SOS Breakdown on Motzkin vs Exact Level-4 Artin Multiplier Lift",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sos_hierarchy_failure",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:hilberts-seventeenth-problem",
+        "doi:10.1137/S1052623400366802"
+      ],
+      "witness_summary": "Exact 3-square identity (x^2+y^2)M(x,y) = x^2y^2(x^2+y^2-2)^2 + y^2(x^2-1)^2 + x^2(y^2-1)^2 resolves Motzkin's level-3 SOS collapse.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-11-horn-5x5-copositive-matrix",
+      "title": "Horn 5x5 Copositive Matrix Outside the PSD + Entrywise-Nonnegative Cone",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "conic_cone_separation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:copositive-matrix",
+        "doi:10.1007/s10107-003-0387-5"
+      ],
+      "witness_summary": "Exact Parrilo cubic SOS identity certifies H_5 is copositive while dual DNN witness M = 1.7*I + A(C_5) gives <H_5, M> = -1.5 < 0.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-12-dsos-sdsos-inner-gap",
+      "title": "DSOS / SDSOS (Factor-Width-2) Strict Inner-Approximation Gap Inside the 3x3 PSD Cone",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "conic_cone_separation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1706.02586",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "3x3 rank-1 PSD matrix fails scaled diagonal dominance (SDSOS), proved by a dual matrix whose all 2x2 principal minors are PSD yet <C, M> = -3 < 0.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-13-elliptope-nonpolyhedral",
+      "title": "3D Elliptope (Correlation Spectrahedron) Non-Polyhedrality Obstruction",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "conic_cone_separation",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:spectrahedron",
+        "mathlib:mathlib.analysis.convex.basic"
+      ],
+      "witness_summary": "3D elliptope contains a 1-parameter curve of rank-1 extreme points (cos t, cos 2t, cos t), ruling out exact representation by any finite linear program.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-14-psd-rank-vs-nonnegative-rank",
+      "title": "Strict Separation Between PSD Rank (2) and Nonnegative Rank (4) via Sperner's Theorem",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "extension_complexity_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1111.0837",
+        "arxiv:1407.4095"
+      ],
+      "witness_summary": "Minimal 4x4 Euclidean-distance-like matrix achieves PSD rank 2 while zero-pattern combinatorics via Sperner's theorem force nonnegative rank 4.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-15-conic-farkas-nonclosed",
+      "title": "Failure of the Conic Farkas Lemma When Linear Images of the PSD Cone Are Non-Closed",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sdp_slater_duality_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:farkas-lemma",
+        "mathlib:mathlib.analysis.convex.cone.basic"
+      ],
+      "witness_summary": "Projection (X_11, X_12) of 2x2 PSD cone is not closed: (0,1) is infeasible, yet every y with L*(y) >= 0 forces y_2 = 0 so <y, (0,1)> = 0.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-16-polya-schmudgen-degree-blowup",
+      "title": "Polya / Schmudgen Positivstellensatz Omega(1/eps) Degree Blowup Near Boundary",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sos_hierarchy_failure",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:polyas-theorem",
+        "doi:10.1006/jsco.2001.0457"
+      ],
+      "witness_summary": "Strictly positive quadratic form (x-y)^2 + 0.01*(x^2+y^2) on the simplex requires Polya multiplier degree N >= 200 to eliminate negative coefficients.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-17-nc-sos-anticommutator-indefinite",
+      "title": "Non-Commutative SOS Obstruction: Anticommutator XY + YX Indefinite for PSD X, Y",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "matrix_operator_noncommutativity",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1137/090760155",
+        "mathlib:mathlib.analysis.matrix.posdef"
+      ],
+      "witness_summary": "Product rule of commutative SOS fails for matrices: XY + YX can have negative eigenvalues even when X >= 0 and Y >= 0.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-18-curto-fialkow-flat-extension-failure",
+      "title": "PSD Truncated Hankel Moment Matrix Without Any Representing Measure (Curto-Fialkow)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "sos_hierarchy_failure",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1090/memo/0568",
+        "proofwiki:hamburger-moment-problem"
+      ],
+      "witness_summary": "3x3 PSD Hankel matrix with m_2=0 and m_4=1 fails Curto-Fialkow flat extension because m_2=0 forces support {0}, contradicting m_4=1.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-19-goemans-williamson-c5-gap",
+      "title": "Goemans-Williamson Max-Cut SDP Exact Integrality Gap on the 5-Cycle C_5",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "sdp_integrality_gap",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "doi:10.1145/227683.227684",
+        "proofwiki:maximum-cut-problem"
+      ],
+      "witness_summary": "Embedding C_5 vertices as a 2D regular pentagram at angle 4*pi/5 yields SDP value 4.5225 > 4 = OPT(C_5), proving strict SDP integrality gap.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-20-goemans-williamson-0878-sharpness",
+      "title": "Sharpness of the Goemans-Williamson alpha_GW = 0.878567 Constant (Feige-Schechtman)",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "sdp_integrality_gap",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "doi:10.1007/s004930200001",
+        "doi:10.1145/227683.227684"
+      ],
+      "witness_summary": "Feige-Schechtman spherical distance graph matches the exact Goemans-Williamson rounding constant 0.878567, precluding tighter analysis of the basic SDP.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-21-lovasz-theta-c5-sandwich-gap",
+      "title": "Lovasz Theta SDP Strict Sandwich Separation alpha(C_5) < theta(C_5) < chi(C_5_bar)",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "sdp_integrality_gap",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:lovasz-number",
+        "doi:10.1109/TIT.1979.1055985"
+      ],
+      "witness_summary": "Explicit 3D orthonormal umbrella representation on C_5 hits exact Shannon capacity sqrt(5), demonstrating strict SDP gap over alpha=2.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-22-sparsest-cut-k23-pentagonal-gap",
+      "title": "Metric LP vs Cut-Cone Integrality Gap on K_{2,3} via the Pentagonal Inequality",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "metric_embedding_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:sparsest-cut",
+        "doi:10.1007/978-3-642-04295-9"
+      ],
+      "witness_summary": "5-vertex K_{2,3} metric violates the cut-cone pentagonal inequality sum b_i b_j d_ij <= 0 with value +2, blocking exact Sparsest Cut metric LP.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-23-grigoriev-knapsack-sos-lower-bound",
+      "title": "Grigoriev Sum-of-Squares Degree Lower Bound on Infeasible Boolean Knapsack",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "sos_degree_lower_bound",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1007/s00037-001-8192-0",
+        "proofwiki:knapsack-problem"
+      ],
+      "witness_summary": "Exact 4x4 PSD moment matrix fools degree-2 SOS on the trivially infeasible Boolean equation x1+x2+x3 = 3/2 (base case of Grigoriev's Omega(n) bound).",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-24-schoenebeck-3xor-sos-barrier",
+      "title": "Grigoriev-Schoenebeck 3-XOR Sum-of-Squares Linear-Degree Lower Bound Mechanism",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "sos_degree_lower_bound",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1109/FOCS.2008.74",
+        "doi:10.1016/S0304-3975(00)00157-2"
+      ],
+      "witness_summary": "Tseitin odd-charge XOR instance on K_4 is globally UNSAT yet fools degree-2 SOS via uniform local parity pseudo-expectation.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-25-vertex-cover-lp-gap-2",
+      "title": "Vertex Cover Standard LP Relaxation Tight Integrality Gap of 2 - 2/n",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "lp_integrality_gap",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:vertex-cover-problem",
+        "doi:10.1007/978-3-662-04565-7"
+      ],
+      "witness_summary": "Complete graph K_10 has integral vertex cover 9 yet fractional edge-LP optimum 5, saturating the Nemhauser-Trotter half-integral barrier.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-26-max-cut-edge-lp-gap-2",
+      "title": "Max-Cut Standard Edge-LP (and Triangle-Inequality Metric LP) Gap of 2 on K_n",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "lp_integrality_gap",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:maximum-cut-problem",
+        "doi:10.1007/978-3-642-04295-9"
+      ],
+      "witness_summary": "On K_n, basic edge LP gives gap 2 - 2/n (y_e=1), and even adding all O(n^3) odd-cycle triangle cuts leaves gap 4/3 via y_e = 2/3.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-27-mis-edge-lp-unbounded-gap",
+      "title": "Maximum Independent Set Edge-LP Unbounded n/2 Integrality Gap on Cliques",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "lp_integrality_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:independent-set",
+        "doi:10.1007/978-3-662-04565-7"
+      ],
+      "witness_summary": "Although MIS and Vertex Cover are complementary (n - VC = MIS), their standard edge LP gaps diverge completely: 2 for VC vs n/2 for MIS.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-28-sherali-adams-vc-clique-barrier",
+      "title": "Sherali-Adams Level-r Lift-and-Project Persistent Fractionality on K_n Vertex Cover",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "lp_hierarchy_lower_bound",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "doi:10.1137/0403036",
+        "proofwiki:vertex-cover-problem"
+      ],
+      "witness_summary": "Exact local inclusion-exclusion distributions prove Sherali-Adams requires level n-1 on K_n to eliminate fractional Vertex Cover solutions.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-29-planted-clique-lovasz-theta-barrier",
+      "title": "Planted Clique Degree-2 SOS / Lovasz Theta sqrt(n) Barrier on Paley Pseudorandom Graphs",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "sos_degree_lower_bound",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1604.03084",
+        "proofwiki:lovasz-number"
+      ],
+      "witness_summary": "Deterministic pseudorandom Paley graph P(29) exhibits exact clique number 4 while Lovasz theta = sqrt(29) > 5.38, illustrating the sqrt(n) planted-clique barrier.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sdp-30-chvatal-hard-knapsack-bb",
+      "title": "Chvatal Exponential Branch-and-Bound Obstruction on Odd-RHS Parity Knapsack",
+      "shelf": "algorithms-modeling-cs-rag",
+      "obstruction_family": "lp_integrality_gap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "doi:10.1287/moor.5.1.1",
+        "proofwiki:knapsack-problem"
+      ],
+      "witness_summary": "Zero-gap parity knapsack sum 2*x_i = 9 is integer-infeasible yet fools LP-based branch-and-bound until at least 5 variables are fixed.",
+      "verify_runner": "z3",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-01-paley17-ramsey-tight",
+      "title": "Paley Graph P(17) Exact Tightness Barrier for R(4,4) = 18",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:ramsey-number",
+        "mathlib:mathlib.combinatorics.simplegraph.clique"
+      ],
+      "witness_summary": "Quadratic-residue Cayley graph on F_17 has 17 vertices, degree 8, and neither a K_4 clique nor a 4-independent set.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-02-turan-k4-free-extremal",
+      "title": "Turan Graph T(n,3) Exact Zero-Slack Barrier for K_4-Free Edge and Spectral Density",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:turan-theorem",
+        "mathlib:mathlib.combinatorics.simplegraph.clique"
+      ],
+      "witness_summary": "T(9,3) has 27 edges = (1-1/3)*81/2 and spectral radius 6 = (2/3)*9 while remaining K_4-free.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-03-mantel-non-bipartite-blowup",
+      "title": "Balanced C_5 Blowup Saturation Trap for Non-Bipartite Triangle-Free Spectral Bounds",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:mantels-theorem",
+        "arxiv:2101.05229"
+      ],
+      "witness_summary": "Blowing up C_5 by factor k produces a 2k-regular triangle-free graph with edge density 2/5 and lambda_1+lambda_n = (3-sqrt(5))n/5.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-04-kneser-kg72-lovasz-chromatic",
+      "title": "Kneser Graph KG(7,2) Chromatic-Clique Separation and Hoffman Bound Slack",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:chromatic-number",
+        "mathlib:mathlib.combinatorics.simplegraph.clique"
+      ],
+      "witness_summary": "KG(7,2) has omega=3 and spectral Hoffman lower bound 3.5, failing to reach true chromatic number chi = 7 - 2*2 + 2 = 5.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-05-petersen-snark-nonhamiltonian",
+      "title": "Petersen Graph KG(5,2): Minimal 3-Regular Bridgeless Non-Hamiltonian & Class-2 Snark",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:tait-conjecture",
+        "proofwiki:vizings-theorem"
+      ],
+      "witness_summary": "The 10-vertex Petersen graph KG(5,2) has girth 5, zero bridges, no Hamiltonian cycle, and chromatic index chi'=4.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-06-hoffman-singleton-moore-barrier",
+      "title": "Hoffman-Singleton (50,7)-Moore Graph Spectral Gap and Girth-5 Extremality",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:moore-graph",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "Rationality of Moore-graph eigenvalue multiplicities forbids diameter-2 girth-5 graphs for every degree d not in {2, 3, 7, 57}.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-07-ramanujan-alon-boppana-barrier",
+      "title": "Alon-Boppana Spectral Gap Barrier 2*sqrt(d-1) for Infinite d-Regular Families",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1304.4132",
+        "proofwiki:ramanujan-graph"
+      ],
+      "witness_summary": "Universal cover tree T_d has spectral radius 2*sqrt(d-1), blocking any infinite d-regular expander from beating the Ramanujan threshold.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-08-cayley-non-ab-cheeger-gap",
+      "title": "Cheeger Inequality Quadratic Sharpness: Cycle C_n vs Hypercube Q_d Separation",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:cheeger-constant",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "On even cycles C_n, lambda_2 = 1-cos(2pi/n) ~ 2pi^2/n^2 = Theta(h^2), whereas on Q_d, lambda_2 = 2/d = 2*h.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-09-cospectral-nonisomorphic-saltire",
+      "title": "Minimal Cospectral Non-Isomorphic Pair: K_{1,4} vs C_4 U K_1 (Saltire Pair)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_isomorphism_blindspot",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:adjacency-matrix",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "The 5-vertex star K_{1,4} (connected, max deg 4) and C_4 U K_1 (disconnected, max deg 2) have identical adjacency spectrum {2,0,0,0,-2}.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-10-cospectral-connected-trees",
+      "title": "Minimal Cospectral Non-Isomorphic Trees (n = 8, Schwenk Obstruction)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_isomorphism_blindspot",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:tree-graph-theory",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "At n=8, two non-isomorphic trees share identical adjacency spectrum (charpoly x^8 - 7x^6 + 9x^4), initiating Schwenk's almost-all-trees cospectrality.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-11-brouwer-laplacian-tight-star-clique",
+      "title": "Brouwer Laplacian Eigenvalue Sum Zero-Slack Saturation on Threshold/Split Graphs",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:laplacian-matrix",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "Split/threshold graphs formed by joining a clique K_r to an independent set bar(K_s) saturate Brouwer's Laplacian sum inequality with exact equality.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-12-tuza-k4-tight-ratio2",
+      "title": "Tuza Triangle-Hitting Ratio-2 Zero-Slack Tightness on K_4, K_5, and Disjoint Unions",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:clique-graph-theory",
+        "mathlib:mathlib.combinatorics.simplegraph.clique"
+      ],
+      "witness_summary": "On K_4 (nu=1, tau=2) and K_5 (nu=2, tau=4), removing any fewer than 2*nu edges leaves an intact triangle.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-13-caccetta-haggkvist-circulant-tight",
+      "title": "Caccetta-Haggkvist Directed Girth Tightness on Blown-Up Directed 3-Cycle and 4-Cycle",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:directed-graph",
+        "mathlib:mathlib.combinatorics.simplegraph.basic"
+      ],
+      "witness_summary": "Recursive blowup of a directed 4-cycle attains min out-degree (n-1)/3 - O(1) without any directed 3-cycle, showing delta^+ >= n/3 is sharp.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-14-sidorenko-k55-c10-pseudorandom-barrier",
+      "title": "Sidorenko Hypothesis Sharpness: Why Bipartiteness Cannot Be Dropped (C_5 Failure on K_{m,m})",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1007.4754",
+        "mathlib:mathlib.combinatorics.simplegraph.bipartite"
+      ],
+      "witness_summary": "Any non-bipartite H has zero homomorphism density into complete bipartite K_{m,m} (edge density 1/2), catastrophically violating Sidorenko's t(H,G) >= p^{e(H)}.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-15-flag-algebra-sdp-k4-3-saturation",
+      "title": "Flag-Algebra SDP Non-Uniqueness Trap for Turan Tetrahedron Density pi(K_4^(3)) >= 5/9",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "flag_algebra_sdp_trap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:0912.3133",
+        "proofwiki:turan-theorem"
+      ],
+      "witness_summary": "Turán's iterated 3-partite construction achieves density (2/9 + 1/3)/(1 - 1/9) = 5/9 with zero K_4^(3), defeating unique-stability flag-algebra rounding.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-16-burr-rosta-thomason-k4-commonality",
+      "title": "Thomason's Refutation of Burr-Rosta K_4 Commonality (Monochromatic Density < 1/32)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "proofwiki:ramsey-number",
+        "mathlib:mathlib.combinatorics.simplegraph.clique"
+      ],
+      "witness_summary": "Thomason's Cayley 2-coloring on F_2^{2m} reduces monochromatic K_4 density strictly below the random benchmark 2 * (1/2)^6 = 1/32.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-17-bollobas-nikiforov-turan-tight",
+      "title": "Bollobas-Nikiforov Spectral Turan Equality Locus on Complete Multipartite Graphs",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "arxiv:2101.05229",
+        "proofwiki:turan-theorem"
+      ],
+      "witness_summary": "On every balanced complete r-partite graph (e.g. K_{3,3,3}), lambda_2 = 0 and lambda_1^2 = 2(1-1/r)m, saturating Bollobas-Nikiforov with zero slack.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-18-hoffman-inertia-vs-chromatic-gap",
+      "title": "Lovasz Theta vs Independence and Clique-Cover Sandwich Gap on C_5",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:lovasz-number",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "The pentagon C_5 strictly separates independence number 2, Lovasz theta sqrt(5), and clique cover number 3.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-19-aekpt-inertia-w5-refutation",
+      "title": "Graph Inertia Imbalance Obstruction: High Positive-to-Negative Eigenvalue Ratio on Cliques & Wheel Blowups",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_inertia_obstruction",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "arxiv:2605.07196",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "While bipartite graphs enforce n^+=n^-, non-bipartite complement/line-graph structures flip inertia drastically, refuting n^-(n^-+1) >= 2n^+.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-20-autographix-double-star-refutation",
+      "title": "Wagner's N=19 Double-Star Tree Counterexample to AutoGraphiX lambda_1 + mu >= sqrt(n-1) + 1",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "arxiv:2104.14516",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "On an N=19 tree with matching number mu=2 (unbalanced double star S(a,b)), lambda_1 + 2 drops strictly below sqrt(18) + 1 ~ 5.2426.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-21-tree-independence-logconcavity-failure",
+      "title": "Kadrawi-Levit N=26 Tree Counterexample to Independence Polynomial Log-Concavity",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "combinatorial_polynomial_obstruction",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "arxiv:2305.13426",
+        "proofwiki:tree-graph-theory"
+      ],
+      "witness_summary": "Joining a central root to 4 copies of K_{1,5} plus 1 leaf (or star-of-stars on n=26) yields an independence polynomial failing log-concavity.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-22-reed-chromatic-odd-hole-tight",
+      "title": "Reed Chromatic Conjecture Zero-Slack Tightness on Odd Cycles and Odd-Cycle Blowups",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:chromatic-number",
+        "mathlib:mathlib.combinatorics.simplegraph.clique"
+      ],
+      "witness_summary": "On balanced blowups C_5[r] (Delta=2r, omega=2r, wait: omega=2r? No, C_5[r] has omega=2r for clique blowup or omega=2 for independent-set blowup!), C_5[r] has Delta=2r, omega=2r? No, independent-set blowup has omega=2, Delta=2r, chi=ceil(5r/2)=2r+ceil(r/2)!",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-23-vizing-petersen-class2-overfull",
+      "title": "Overfull Subgraph Obstruction to Class-1 Edge Coloring (Vizing Delta+1 Tightness)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "proofwiki:vizings-theorem",
+        "mathlib:mathlib.combinatorics.simplegraph.basic"
+      ],
+      "witness_summary": "An odd-order graph with more than Delta * floor(n/2) edges cannot be partitioned into Delta matchings, forcing Class-2 edge-chromatic number Delta+1.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-24-brooks-theorem-odd-cycle-clique-barrier",
+      "title": "Sharpness of Brooks' Theorem: Complete Graphs and Odd Cycles as Exact Delta+1 Obstructions",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:brooks-theorem",
+        "mathlib:mathlib.combinatorics.simplegraph.basic"
+      ],
+      "witness_summary": "Greedy vertex coloring achieves Delta+1 universally, and Brooks' reduction to Delta fails precisely on cliques K_{d+1} and odd cycles C_{2k+1}.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-25-szemeredi-regularity-tower-lower-bound",
+      "title": "Gowers Tower-Type Lower Bound Obstruction for Szemeredi Regularity Partitions",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "asymptotic_tower_obstruction",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1311.3575",
+        "proofwiki:szemeredi-regularity-lemma"
+      ],
+      "witness_summary": "Even for modest epsilon = 1/4, Szemeredi's mean-square energy increment can take Omega(epsilon^{-2}) refinement steps, each exponentially multiplying parts into a tower.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-26-keller-turan-supersaturation-clique-jump",
+      "title": "Frankl-Rodl Hypergraph Non-Jumping Obstruction (Breaking Erdos's Jumping Constant Conjecture)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "proofwiki:turan-theorem",
+        "arxiv:0912.3133"
+      ],
+      "witness_summary": "While graph Turan densities jump across every value in [0, 1), 3-graph density 1 - 1/l^2 (e.g. 8/9 for l=3) is a non-jump threshold.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-27-bilu-linial-signing-nonbipartite-barrier",
+      "title": "Signed 2-Lift Spectral Barrier: Adversarial Signing Blowup vs Bilu-Linial Ramanujan Bounds",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "arxiv:1304.4132",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "Random or unbalanced signings of K_4 exceed the Ramanujan spectral radius 2*sqrt(2), while balanced C_4-negative signing hits exact sqrt(5).",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-28-alon-spencer-ramsey-r3k-triangle-free",
+      "title": "Clebsch Graph SRG(16,5,0,2): Maximal Triangle-Free 5-Regular Non-Bipartite Extremal Graph",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:mantels-theorem",
+        "proofwiki:ramsey-number"
+      ],
+      "witness_summary": "The folded 5-cube (Clebsch graph) on 16 vertices is triangle-free yet has chi=4 and matches the Ramsey R(3,6) > 16 barrier.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-29-shrikhande-vs-rook-srg-isomorphism",
+      "title": "Shrikhande Graph vs 4x4 Rook's Graph: Identical SRG(16,6,2,2) Spectrum & 2-WL Indistinguishability",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_isomorphism_blindspot",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:strongly-regular-graph",
+        "arxiv:1810.00826"
+      ],
+      "witness_summary": "Shrikhande and the 4x4 Rook graph are both SRG(16,6,2,2) indistinguishable by spectrum or 2-WL GNNs, yet Shrikhande is K_4-free while Rook has 8 K_4s.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-30-hedetniemi-shitov-product-counterexample",
+      "title": "Hedetniemi Tensor-Product Coloring Obstruction: Exponential Graph Bridge vs Chi <= 3 Tightness",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "combinatorial_product_obstruction",
+      "polarity_slack": "Settled-Disproof",
+      "counterexample_to": [
+        "arxiv:1905.02167",
+        "proofwiki:chromatic-number"
+      ],
+      "witness_summary": "The categorical exponential graph K_c^G always admits an explicit c-coloring of G x K_c^G via evaluation (v,f)->f(v), giving Shitov's Hedetniemi refutation architecture.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-31-frankl-union-closed-power-set-tight",
+      "title": "Frankl Union-Closed Sets Tightness at 1/2 and Gilmer Entropy Barrier (3-sqrt(5))/2",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "entropy_bound_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "arxiv:2211.09055",
+        "proofwiki:power-set"
+      ],
+      "witness_summary": "The full power set hits exact frequency 1/2 on every element, while the 2-sample binary-entropy inequality caps out at (3-sqrt(5))/2.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-32-erdos-gyarfas-petersen-min-deg-barrier",
+      "title": "Erdos-Gyarfas Power-of-Two Cycle Hypothesis Sharpness (delta >= 2 Fails & 2-Regular Obstructions)",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Existence-ZeroSlack",
+      "counterexample_to": [
+        "proofwiki:cycle-graph",
+        "mathlib:mathlib.combinatorics.simplegraph.basic"
+      ],
+      "witness_summary": "Minimum degree 2 admits arbitrarily large graphs avoiding all cycles of length 2^k, and high-girth cubic graphs (e.g. Heawood, Tutte-Coxeter) avoid C_4 completely.",
+      "verify_runner": "python_assert",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-33-turan-k4-3-minus-density-2-7",
+      "title": "Frankl-Furedi 6-Vertex Iterated Blowup Achieving Hypergraph Turan Density pi(K_4^(3)-) = 2/7",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "flag_algebra_sdp_trap",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:turan-theorem",
+        "arxiv:0912.3133"
+      ],
+      "witness_summary": "Iterating the 6-vertex 10-triple K_4^(3)-free template (10*6/6^3 = 5/18) inside each part solves d = 5/18 + d/36 => d = 2/7.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-34-inducibility-p4-iterated-c5-barrier",
+      "title": "Inducibility of P_4: Iterated C_5 Step-Graphon Barrier & Binary-External-Edge Guard",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "flag_algebra_sdp_trap",
+      "polarity_slack": "Universal-Strict",
+      "counterexample_to": [
+        "arxiv:1310.7536",
+        "proofwiki:induced-subgraph"
+      ],
+      "witness_summary": "The 5-cycle iterated blowup gives exact P_4 inducibility 6/31; dividing by 1-sum(p_r^4) is valid ONLY if external links from recursive parts are binary {0,1}.",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    },
+    {
+      "id": "sgt-35-graph-energy-mcclain-nikiforov-barrier",
+      "title": "Koolen-Moulton Graph Energy Upper Bound Saturation on Strongly Regular Conference Graphs",
+      "shelf": "math-canon-rag",
+      "obstruction_family": "spectral_extremal_barrier",
+      "polarity_slack": "Tight-Decoy",
+      "counterexample_to": [
+        "proofwiki:adjacency-matrix",
+        "mathlib:mathlib.combinatorics.simplegraph.adjmatrix"
+      ],
+      "witness_summary": "For Paley P(q) with q = 1 mod 4, exact graph energy is (q-1)/2 * (1 + sqrt(q)), asymptotically saturating the Koolen-Moulton bound (n/2)(1+sqrt(n)).",
+      "verify_runner": "sympy",
+      "verified_ms": 0.0
+    }
+  ]
+}

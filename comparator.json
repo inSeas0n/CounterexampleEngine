@@ -1,0 +1,65 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "CounterexampleCert",
+  "theorem_names": [
+    "S.collatz_wielandt_sound",
+    "S.cholesky_gershgorin_sos_sound",
+    "S.eig_pos_of_pd",
+    "S.rayleigh_lower_sound",
+    "S.rayleigh_eig_lower_sound",
+    "S.gram_psd_sound",
+    "E8MotifBridge.cauchy_schwarz_pair",
+    "E8MotifBridge.cauchy_schwarz_list",
+    "E8MotifBridge.diagProd_nonneg_of_nonneg",
+    "E8MotifBridge.checkAllNatPairs_sound",
+    "SnapGateSoundness.ldlt2_psd_sound",
+    "SnapGateSoundness.ldlt2_pd_sound",
+    "SnapGateSoundness.checkLDLT2_sound",
+    "SnapGateSoundness.ldlt_weighted_sos_nonneg",
+    "SnapGateSoundness.schur_step_psd_sound",
+    "SnapGateSoundness.checkRecLDLTPsd_sound",
+    "SnapGateSoundness.lipschitz_snap_margin_sound",
+    "SnapGateSoundness.scaled_lipschitz_snap_sound",
+    "SnapGateSoundness.decoy_quarantine_zero_phantom",
+    "SnapGateSoundness.decoy_batch_zero_phantoms"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "1ecc56a168fd64f547fca43d30aa69e584e03e1a30da07bb1453c04c7f1863f3",
+  "file_sha256": {
+    "lean/Challenge.lean": "9f98f6072d81ff7db355ebe032985a3f0bc24ac252cef0634bbddf5c93debd86",
+    "lean/CounterexampleCert.lean": "feffabd001b8677f7f96c0a7adf3b209e72582df7db013c9e32d9cb2fb5e5119",
+    "lean/SpectralCertLib.lean": "5fff678a13e93305b7ecb36bc33a66fad515c9de45ad43719c8dcf4a3187739b",
+    "lean/E8MotifBridge.lean": "1bdc0dd12a65a95f830181e3c227bdcb4b86821305ca3c0b18c6c914dc9428d5",
+    "lean/SnapGateSoundness.lean": "14e69f6dd66dcd80263af749f5a165d3f5545e164f59f885ecbd02d5ecc644b8",
+    "lean/VerifyAxioms.lean": "21b56b7f06e783eeac5b8839360fb15d9ace425ab86d32a999357a899bb198ba",
+    "lean/EmitGoldenVectors.lean": "67a2a145757b45f92cd0386c0ba75d58174f45f44e56b0c63507c059fdd094bf",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "881babbb16a0d23f884a86e443377bb80d3679a216e84cf58ef2c4fdd06e0965",
+    "lean/lake-manifest.json": "5cbf54cf102b3da99cbba01a23a575ba7cb4a78c6d9828a5eb359e85347c4dc2"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 20,
+    "note": "Unified 3-module Pure-Init Lean 4.37.0 tower (80 total theorems: 50 SpectralCertLib <= {propext, Classical.choice, Quot.sound}, 15 E8MotifBridge <= {propext} with 0 Classical.choice, 15 SnapGateSoundness <= {propext} with 0 Classical.choice; 0 Mathlib, 0 sorryAx, 0 native_decide, 0 Lean.ofReduceBool, 0 grind); 20 headline theorems replay cleanly across 5/5 independent kernels (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).",
+    "verify_command": "agy-verify publish-audit --repo CounterexampleEngine --site-root \"\" --paranoid --palomar-ready --pretty"
+  }
+}

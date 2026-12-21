@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 418" width="900" height="418" role="img" aria-labelledby="ce-hero-dark-t ce-hero-dark-d">
+  <title id="ce-hero-dark-t">CounterexampleEngine v1.0.0 — Silicon Counterexample Discovery &amp; Lean 4.37.0 Tower</title>
+  <desc id="ce-hero-dark-d">RTX sm_89 NVRTC &amp; AVX-512 Discovery · 80 Pure-Init Lean 4.37.0 Theorems · Palomar 5/5 KERNEL_PARANOID</desc>
+  <defs>
+    <linearGradient id="ce-hero-dark-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4C96FF"/>
+      <stop offset="20%" stop-color="#A8A7FF"/>
+      <stop offset="44%" stop-color="#FF62A1"/>
+      <stop offset="58%" stop-color="#FF595E"/>
+      <stop offset="76%" stop-color="#FFD22E"/>
+      <stop offset="90%" stop-color="#1CD173"/>
+      <stop offset="100%" stop-color="#79C7FF"/>
+    </linearGradient>
+    <clipPath id="ce-hero-dark-card-clip">
+      <rect x="8" y="8" width="884" height="402" rx="20"/>
+    </clipPath>
+    <radialGradient id="ce-hero-dark-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#4C96FF" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#4C96FF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#4C96FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ce-hero-dark-emb-bg" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#17243B"/>
+      <stop offset="58%" stop-color="#0D1624"/>
+      <stop offset="100%" stop-color="#070B12"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="884" height="402" rx="20" fill="#141619" stroke="#2C313C" stroke-width="1.2"/>
+  <g clip-path="url(#ce-hero-dark-card-clip)">
+    <rect x="8" y="8" width="884" height="402" fill="url(#ce-hero-dark-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#ce-hero-dark-crown)"/>
+  </g>
+  <g>
+    <circle cx="104.0" cy="112.0" r="66.0" fill="url(#ce-hero-dark-emb-bg)" stroke="#2E4E80" stroke-width="2.5"/>
+    <polygon points="104,68 142,90 142,134 104,156 66,134 66,90" fill="none" stroke="#4C96FF" stroke-width="2.2" opacity="0.9"/>
+    <line x1="104" y1="68" x2="104" y2="156" stroke="#8D8BFF" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85"/>
+    <line x1="66" y1="90" x2="142" y2="134" stroke="#1CD173" stroke-width="2.3" stroke-linecap="round"/>
+    <line x1="142" y1="90" x2="66" y2="134" stroke="#79C7FF" stroke-width="2.0" stroke-linecap="round"/>
+    <circle cx="104" cy="112" r="11" fill="#1CD173" fill-opacity="0.22"/>
+    <circle cx="104" cy="112" r="6.5" fill="#1CD173" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="104" cy="68" r="5.2" fill="#4C96FF" stroke="#E0EEFF" stroke-width="1.4"/>
+    <circle cx="142" cy="90" r="5.2" fill="#8D8BFF" stroke="#ECEBFF" stroke-width="1.4"/>
+    <circle cx="142" cy="134" r="5.2" fill="#FFD22E" stroke="#FFF4C2" stroke-width="1.4"/>
+    <circle cx="104" cy="156" r="5.2" fill="#79C7FF" stroke="#D8F6FF" stroke-width="1.4"/>
+    <circle cx="66" cy="134" r="5.2" fill="#FF62A1" stroke="#FFD6EB" stroke-width="1.4"/>
+    <circle cx="66" cy="90" r="5.2" fill="#1CD173" stroke="#D8FFF0" stroke-width="1.4"/>
+  </g>
+  <g transform="translate(208.0,50.0)">
+    <path d="M 0 -8.0 A 8.0 8.0 0 0 1 8.0 0" fill="none" stroke="#4285F4" stroke-width="3.4"/>
+    <path d="M 8.0 0 A 8.0 8.0 0 0 1 0 8.0" fill="none" stroke="#EA4335" stroke-width="3.4"/>
+    <path d="M 0 8.0 A 8.0 8.0 0 0 1 -8.0 0" fill="none" stroke="#FBBC04" stroke-width="3.4"/>
+    <path d="M -8.0 0 A 8.0 8.0 0 0 1 0 -8.0" fill="none" stroke="#34A853" stroke-width="3.4"/>
+    <circle cx="0" cy="0" r="3.7" fill="#141619"/>
+  </g>
+  <text x="226" y="55.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.6" font-weight="700" letter-spacing="0.35" fill="#8EBCFF">PILLAR II SILICON · PURE-INIT LEAN 4.37.0 · v1.0.0 · MIT</text>
+  <text x="198" y="106" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="31.0" font-weight="800" letter-spacing="-0.6" fill="#F0F2F5">CounterexampleEngine v1.0.0</text>
+  <text x="198" y="137" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.0" font-weight="500" fill="#C7CDD6">RTX sm_89 NVRTC + Ryzen AVX-512 Counterexample Discovery</text>
+  <text x="198" y="170" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.0" font-weight="500" fill="#C7CDD6">3-Module Pure-Init Lean 4.37.0 Tower · Palomar 5/5 Verified</text>
+  <g transform="translate(32.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#2E4E80" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#4C96FF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">80 Pure-Init Thms</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#8EBCFF">50 Spectral + 15 E8 + 15 SnapGate</text>
+  </g>
+  <g transform="translate(458.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#245E46" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#1CD173"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">Palomar 5/5 Pass</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#6FE8B0">KERNEL_PARANOID · 0 sorry · 8 Negs</text>
+  </g>
+  <g transform="translate(32.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#424087" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#8D8BFF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">8/10 Tier-0 · 0/5 Decoys</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#BCB9FF">RTX 4070 Ti SUPER sm_89 · 0 Phantoms</text>
+  </g>
+  <g transform="translate(458.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#6B561B" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#FFD22E"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">20 Golden Vectors</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#FFE074">Flint/Z3 + AVX-512 Bit-Exact (r = 1.0)</text>
+  </g>
+</svg>

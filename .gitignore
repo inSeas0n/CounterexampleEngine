@@ -1,0 +1,34 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ty_cache/
+
+# Runtime outputs, locks, checkpoints
+out/
+build/
+
+# Native build & CUDA/Lean binaries
+*.dll
+*.obj
+*.exp
+*.lib
+*.exe
+*.pdb
+*.cubin
+*.ptx
+*.olean
+lean/*.olean
+*.ilean
+*.trace
+.lake/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.tmp
