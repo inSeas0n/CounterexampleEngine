@@ -7,10 +7,11 @@
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25492833"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25492833-3085ff?style=flat-square" alt="Zenodo DOI 10.5281/zenodo.25492833"></a>
+  <a href="https://github.com/inSeas0n/CounterexampleEngine/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/CounterexampleEngine/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-30b89b?style=flat-square" alt="License: MIT"></a>
   <a href="lean/lean-toolchain"><img src="https://img.shields.io/badge/Lean-4.37.0_Pure--Init-7472fe?style=flat-square" alt="Lean 4.37.0 Pure-Init"></a>
   <a href="comparator.json"><img src="https://img.shields.io/badge/Palomar-5%2F5_KERNEL__PARANOID-0f9d58?style=flat-square" alt="Palomar 5/5"></a>
-  <a href="formalization.yaml"><img src="https://img.shields.io/badge/Theorems-80_Pure--Init-3085ff?style=flat-square" alt="80 Pure-Init Theorems"></a>
 </p>
 
 <!-- fleet:constellation:start -->
@@ -76,6 +77,7 @@ Optional environment overrides (all fail open gracefully when unset): `CE_LEAN_E
 ## Author, License & Affiliation Disclaimer
 
 - **Author:** Jordan D. Endres (`Independent Researcher`, `Madison, WI`, `jdendres93@gmail.com`, ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X), [`jordanendres.com`](https://jordanendres.com)).
+- **Archival DOIs:** Version `v1.0.0` [`10.5281/zenodo.25492833`](https://doi.org/10.5281/zenodo.25492833) · Concept [`10.5281/zenodo.25492832`](https://doi.org/10.5281/zenodo.25492832).
 - **License:** [MIT License](LICENSE).
 - **AI Assistance Disclosure:** Gemini 4 Neon xHigh assisted with formalization structuring, hardware parity harnesses, and verification scaffolding; all proofs, golden vectors, and empirical runs are independently machine-verified and human-reviewed.
 - **Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio. Any references to third-party hardware, toolchains, or models denote tools evaluated or executed; all trademarks belong to their respective owners.

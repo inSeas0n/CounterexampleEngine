@@ -1,6 +1,7 @@
 # CounterexampleEngine (v1.0.0) — Machine Discovery Card (llms.txt)
 # Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
 # Repo: https://github.com/inSeas0n/CounterexampleEngine | Site: https://jordanendres.com
+# Version DOI: https://doi.org/10.5281/zenodo.25492833 | Concept DOI: https://doi.org/10.5281/zenodo.25492832
 # Pillar: Pillar II (Silicon & Hardware-Accelerated Search) | License: MIT
 # Epistemic Tiers: LEAN_KERNEL, Z3_SMT, HARDWARE_PARITY, EMPIRICAL_BENCH
 # Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio.
