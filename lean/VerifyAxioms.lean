@@ -7,6 +7,7 @@
   ZERO Mathlib, ZERO sorryAx, ZERO native_decide, ZERO Lean.ofReduceBool, ZERO grind.
 -/
 import CounterexampleCert
+import NonVacuity
 
 -- Module 1: SpectralCertLib (Universal LOR Spectral Soundness + Structural Kernel Smoke Checks)
 #print axioms S.collatz_wielandt_sound
@@ -15,6 +16,9 @@ import CounterexampleCert
 #print axioms S.rayleigh_lower_sound
 #print axioms S.rayleigh_eig_lower_sound
 #print axioms S.gram_psd_sound
+#print axioms Check.dotL_nil_right
+#print axioms Check.normSqL_nonneg
+#print axioms Check.matVecL_length
 #print axioms Check.smoke_cw_k3
 #print axioms Check.smoke_rayleigh_k3
 #print axioms Check.smoke_cholesky_m2
@@ -53,3 +57,53 @@ import CounterexampleCert
 #print axioms SnapGateSoundness.decoy_quarantine_zero_phantom
 #print axioms SnapGateSoundness.checkAllDecoysQuarantined_sound
 #print axioms SnapGateSoundness.decoy_batch_zero_phantoms
+
+-- Module 4: NonVacuity (Concrete Non-Vacuity Inhabitants — CTCM-S1-02 / ESC-05, ZERO Classical.choice)
+#print axioms NonVacuity.nonvac_spectral_lor_inhabitant
+#print axioms NonVacuity.nonvac_e8_motif_inhabitant
+#print axioms NonVacuity.nonvac_snap_ldlt_and_margin_inhabitant
+#print axioms NonVacuity.nonvac_decoy_quarantine_inhabitant
+#print axioms NonVacuity.nonvac_qit04_kg3_record_inhabitant
+#print axioms NonVacuity.nonvac_qit04_kg4_record_inhabitant
+#print axioms NonVacuity.nonvac_qit04_kg6_record_inhabitant
+
+-- Module 5: Qit04Kg3RecordCert (QIT-04 K_G(3) >= 1.43722692 > 1.43670 PRA-2026 World Record)
+#print axioms Qit04Kg3RecordCert.l1Norm_zipAdd_le
+#print axioms Qit04Kg3RecordCert.l1Norm_negVec
+#print axioms Qit04Kg3RecordCert.locked_col_pos_exact
+#print axioms Qit04Kg3RecordCert.locked_col_neg_exact
+#print axioms Qit04Kg3RecordCert.int16_abs_safe
+#print axioms Qit04Kg3RecordCert.target_threshold_sound
+#print axioms Qit04Kg3RecordCert.ratio_transitivity
+#print axioms Qit04Kg3RecordCert.xOpt_valid
+#print axioms Qit04Kg3RecordCert.yOpt_valid
+#print axioms Qit04Kg3RecordCert.uVecs_norm_bound
+#print axioms Qit04Kg3RecordCert.vVecs_norm_bound
+#print axioms Qit04Kg3RecordCert.classical_witness_l1_exact
+#print axioms Qit04Kg3RecordCert.classical_witness_bilinear_exact
+#print axioms Qit04Kg3RecordCert.quantum_numerator_exact
+#print axioms Qit04Kg3RecordCert.kg3_exceeds_1437226
+#print axioms Qit04Kg3RecordCert.kg3_beats_pra2026_143670
+
+-- Module 6: Qit04Kg4RecordCert (QIT-04 Part II K_G(4) >= 1.48608952 > 1.48579 PRA-2026 World Record)
+#print axioms Qit04Kg4RecordCert.xOpt_valid
+#print axioms Qit04Kg4RecordCert.yOpt_valid
+#print axioms Qit04Kg4RecordCert.uVecs_norm_bound
+#print axioms Qit04Kg4RecordCert.vVecs_norm_bound
+#print axioms Qit04Kg4RecordCert.classical_witness_l1_exact
+#print axioms Qit04Kg4RecordCert.classical_witness_bilinear_exact
+#print axioms Qit04Kg4RecordCert.quantum_numerator_exact
+#print axioms Qit04Kg4RecordCert.kg4_exceeds_1486089
+#print axioms Qit04Kg4RecordCert.kg4_beats_pra2026_148579
+
+-- Module 7: Qit04Kg6RecordCert (QIT-04 Part V K_G(6..9) >= 1.50107571 > 3/2 > 1.49339 PRA-2026 World Record)
+#print axioms Qit04Kg6RecordCert.xOpt_valid
+#print axioms Qit04Kg6RecordCert.yOpt_valid
+#print axioms Qit04Kg6RecordCert.uVecs_norm_bound
+#print axioms Qit04Kg6RecordCert.vVecs_norm_bound
+#print axioms Qit04Kg6RecordCert.classical_witness_l1_exact
+#print axioms Qit04Kg6RecordCert.classical_witness_bilinear_exact
+#print axioms Qit04Kg6RecordCert.quantum_numerator_exact
+#print axioms Qit04Kg6RecordCert.kg6_exceeds_1501075
+#print axioms Qit04Kg6RecordCert.kg6_exceeds_three_halves
+#print axioms Qit04Kg6RecordCert.kg6_beats_pra2026_149339

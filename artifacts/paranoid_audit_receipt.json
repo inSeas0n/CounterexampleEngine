@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "lean_check_level": "KERNEL_PARANOID",
+  "paranoid": true,
+  "palomar_ready": true,
+  "check_git_hygiene": true,
+  "check_ux": true,
+  "kernels_passed": [
+    "con-leche",
+    "con-ron",
+    "lean-kernel-challenge",
+    "leanchecker-paranoid",
+    "nanoda_bin"
+  ],
+  "kernels_skipped": [
+    "lean4lean:incompatible_olean_header_v4.37.0"
+  ],
+  "site_root": "",
+  "include_staging": false,
+  "online": false,
+  "duration_ms": 4925,
+  "total_repos": 1,
+  "failed_repos": 0,
+  "repos": [
+    {
+      "repo": "CounterexampleEngine",
+      "staging": true,
+      "repo_verified": true,
+      "doi_synced": true,
+      "sha256_policy": "full",
+      "sha256_verified": true,
+      "sha256_count": 155,
+      "git_hygiene_checked": true,
+      "git_hygiene_clean": true,
+      "ux_checked": true,
+      "ux_clean": true,
+      "readme_bytes": 9992,
+      "readme_badges": 5,
+      "readme_max_para_words": 16,
+      "llms_txt_bytes": 2537,
+      "lean_lexical_clean": true,
+      "lean_total_files": 27,
+      "lean_pos_files": 11,
+      "lean_neg_files": 16,
+      "lean_pos_theorems": 233,
+      "comparator_hash": "31ab1df434fc2b8ed4b93d8d6210e04328d65f92107bc10935999583606b94c4",
+      "kernels_passed": [
+        "con-leche",
+        "con-ron",
+        "lean-kernel-challenge",
+        "leanchecker-paranoid",
+        "nanoda_bin"
+      ],
+      "kernels_skipped": [
+        "lean4lean:incompatible_olean_header_v4.37.0"
+      ],
+      "paranoid_checked_files": 1,
+      "paranoid_theorems_checked": 37,
+      "palomar_ready": true,
+      "trust_profile": {
+        "checking_class": "C3",
+        "artifact_boundary": "A",
+        "profile": "C3/A"
+      },
+      "tex_files": 0,
+      "tex_thm_envs": 0,
+      "version": "2.0.0",
+      "version_doi": "10.5281/zenodo.25492832",
+      "violations": []
+    }
+  ],
+  "site_violations": [],
+  "audit_scope": "clean_tracked_worktree_snapshot"
+}

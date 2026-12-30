@@ -1,0 +1,30 @@
+{
+  "schema_version": "qit04_kg4_record_certificate.v1",
+  "conjecture_id": "QIT-04-KG4",
+  "config": "h4_60x720_VEC_sc128_tau00",
+  "symmetry_group": "H_4 / {+-I} (order 7200; vertex stabilizer H_v order 120 on prefix_k=21)",
+  "shape": [
+    60,
+    720
+  ],
+  "beta_exact": 167916,
+  "pra2026_record": "1.48579",
+  "pra2026_source": "Designolle et al., Phys. Rev. A 113, 022401 (2026) / arXiv:2409.03739 Table 2 (60 x 360)",
+  "exact_55digit_kg4_lb_12": "1.486089529687",
+  "exact_55digit_kg4_lb_55": "1.486089529687417295119943649995989824344696051315753718",
+  "margin_over_pra2026": "0.000299529687",
+  "lean_exact_integer_cert": {
+    "scale": 10000000,
+    "u2_max": 100000001257800,
+    "v2_max": 100000010726225,
+    "n_int": 24953821308983698560,
+    "certified_lb_6": "1.486089",
+    "lean_module": "Qit04Kg4RecordCert"
+  },
+  "independent_certifiers": [
+    "avx512_int16_prefix21_9436_orbits",
+    "avx512_int32_prefix21_9436_orbits",
+    "standalone_zero_trust_python_140digit_decimal",
+    "lean4_37_pure_init_5kernel_palomar"
+  ]
+}

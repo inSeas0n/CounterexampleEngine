@@ -848,6 +848,32 @@ def smokeA3 : List (List Int) := [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
 def smokeM2 : List (List Int) := [[5, 2], [2, 5]]
 def smokeL2 : List (List Int) := [[20, 0], [8, 18]] -- S=10, S^2=100; L L^T = [[400,160],[160,388]]; E=[[100,40],[40,112]] strictly DD!
 
+private theorem int_mul_self_nonneg (x : Int) : 0 ≤ x * x := by
+  match x with
+  | Int.ofNat n => exact Int.natCast_nonneg (n * n)
+  | Int.negSucc n =>
+    have h : Int.negSucc n * Int.negSucc n = Int.ofNat ((n + 1) * (n + 1)) := rfl
+    rw [h]
+    exact Int.natCast_nonneg ((n + 1) * (n + 1))
+
+/-- Executable `Check.dotL` vanishes when its right operand is empty (zero axioms). -/
+theorem dotL_nil_right : ∀ xs : List Int, dotL xs [] = 0
+  | [] => rfl
+  | _ :: _ => rfl
+
+/-- Executable `Check.normSqL` is non-negative for every integer vector (zero axioms). -/
+theorem normSqL_nonneg : ∀ xs : List Int, 0 ≤ normSqL xs
+  | [] => Int.le_refl 0
+  | x :: xs => by
+    unfold normSqL
+    simp only [dotL]
+    exact Int.add_nonneg (int_mul_self_nonneg x) (normSqL_nonneg xs)
+
+/-- Executable `Check.matVecL` preserves matrix row count (zero axioms). -/
+theorem matVecL_length : ∀ (M : List (List Int)) (v : List Int), (matVecL M v).length = M.length
+  | [], _ => rfl
+  | _ :: rest, v => congrArg Nat.succ (matVecL_length rest v)
+
 theorem smoke_cw_k3 : checkCW smokeA3 [1, 1, 1] 21 10 = true := by decide
 theorem smoke_rayleigh_k3 : checkRayleighInt smokeA3 [1, 1, 1] 19 10 = true := by decide
 theorem smoke_cholesky_m2 : checkCholeskyDense 100 smokeM2 smokeL2 = true := by decide
@@ -861,6 +887,9 @@ end Check
 #print axioms S.rayleigh_lower_sound
 #print axioms S.rayleigh_eig_lower_sound
 #print axioms S.gram_psd_sound
+#print axioms Check.dotL_nil_right
+#print axioms Check.normSqL_nonneg
+#print axioms Check.matVecL_length
 #print axioms Check.smoke_cw_k3
 #print axioms Check.smoke_rayleigh_k3
 #print axioms Check.smoke_cholesky_m2

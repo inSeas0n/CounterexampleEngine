@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use this software, CUDA/AVX-512 kernels, or Pure-Init Lean 4.37.0 / Z3 formalizations, please cite this repository."
 title: "CounterexampleEngine: Silicon-Accelerated Counterexample Discovery and Pure-Init Lean 4.37.0 Disproof Certification"
 type: software
-version: "1.0.0"
-date-released: "2026-12-21"
-doi: "10.5281/zenodo.25492833"
+version: "2.0.0"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25492832"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25492833"
-    description: "Zenodo archival DOI for CounterexampleEngine v1.0.0"
-  - type: doi
     value: "10.5281/zenodo.25492832"
-    description: "Zenodo concept DOI representing all versions of CounterexampleEngine"
+    description: "Zenodo concept DOI representing all versions of CounterexampleEngine (v2.0.0 pre-mint branch)"
+  - type: doi
+    value: "10.5281/zenodo.25492833"
+    description: "Zenodo prior archival DOI for CounterexampleEngine v1.0.0"
 license: MIT
 repository-code: "https://github.com/inSeas0n/CounterexampleEngine"
 url: "https://github.com/inSeas0n/CounterexampleEngine"

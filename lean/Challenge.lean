@@ -163,7 +163,110 @@ example (vals : List Int) (tau : Int)
     ∀ v ∈ vals, 0 ≤ v + tau ∧ ¬ (v + tau < 0) :=
   SnapGateSoundness.decoy_batch_zero_phantoms vals tau hcheck htau
 
-/-! ## Strict `#guard_msgs` Axiom Pinning Across All 20 Headline Theorems -/
+/-! ## Module 4: `Qit04Kg3RecordCert` — Real 3D Grothendieck Constant World Record (`K_G(3) > 1.437226 > 1.43670`, 8 Headline Theorems) -/
+
+example (s t : List Int) :
+    Qit04Kg3RecordCert.l1Norm (Qit04Kg3RecordCert.zipAdd s t) ≤
+      Qit04Kg3RecordCert.l1Norm s + Qit04Kg3RecordCert.l1Norm t :=
+  Qit04Kg3RecordCert.l1Norm_zipAdd_le s t
+
+example (s t : Int) (R : Nat) (hs : (R : Int) ≤ s) (ht : t.natAbs ≤ R) :
+    ((s + t).natAbs : Int) = s + t :=
+  Qit04Kg3RecordCert.locked_col_pos_exact s t R hs ht
+
+example (s : Int) (h : s.natAbs ≤ 32766) : -32767 ≤ s ∧ s ≤ 32766 :=
+  Qit04Kg3RecordCert.int16_abs_safe s h
+
+example (N2 beta2 U2 V2 p1 d1 p0 d0 : Nat)
+    (hd0 : 0 < d0) (hp : p0 * d1 < p1 * d0)
+    (h1 : p1 * p1 * beta2 * U2 * V2 < N2 * (d1 * d1)) :
+    p0 * p0 * beta2 * U2 * V2 < N2 * (d0 * d0) :=
+  Qit04Kg3RecordCert.ratio_transitivity N2 beta2 U2 V2 p1 d1 p0 d0 hd0 hp h1
+
+example :
+    Qit04Kg3RecordCert.xOpt.length = 76 ∧
+    Qit04Kg3RecordCert.xOpt.all (fun x => decide (x = 1 ∨ x = -1)) = true :=
+  Qit04Kg3RecordCert.xOpt_valid
+
+example :
+    Qit04Kg3RecordCert.uVecs.length = 76 ∧
+    Qit04Kg3RecordCert.allSqNormLe Qit04Kg3RecordCert.uVecs Qit04Kg3RecordCert.u2Max = true :=
+  Qit04Kg3RecordCert.uVecs_norm_bound
+
+example :
+    1437226 * 1437226 * (Qit04Kg3RecordCert.betaExact * Qit04Kg3RecordCert.betaExact) *
+      Qit04Kg3RecordCert.u2Max * Qit04Kg3RecordCert.v2Max <
+    (Qit04Kg3RecordCert.nIntExpected.toNat * Qit04Kg3RecordCert.nIntExpected.toNat) *
+      (1000000 * 1000000) :=
+  Qit04Kg3RecordCert.kg3_exceeds_1437226
+
+example :
+    143670 * 143670 * (Qit04Kg3RecordCert.betaExact * Qit04Kg3RecordCert.betaExact) *
+      Qit04Kg3RecordCert.u2Max * Qit04Kg3RecordCert.v2Max <
+    (Qit04Kg3RecordCert.nIntExpected.toNat * Qit04Kg3RecordCert.nIntExpected.toNat) *
+      (100000 * 100000) :=
+  Qit04Kg3RecordCert.kg3_beats_pra2026_143670
+
+/-! ## Module 5: `Qit04Kg4RecordCert` — Real 4D Grothendieck Constant World Record (`K_G(4) > 1.486089 > 1.48579`, 4 Headline Theorems) -/
+
+example :
+    Qit04Kg4RecordCert.xOpt.length = 60 ∧
+    Qit04Kg4RecordCert.xOpt.all (fun x => decide (x = 1 ∨ x = -1)) = true :=
+  Qit04Kg4RecordCert.xOpt_valid
+
+example :
+    Qit04Kg4RecordCert.uVecs.length = 60 ∧
+    Qit04Kg4RecordCert.allSqNorm4Le Qit04Kg4RecordCert.uVecs Qit04Kg4RecordCert.u2Max = true :=
+  Qit04Kg4RecordCert.uVecs_norm_bound
+
+example :
+    1486089 * 1486089 * (Qit04Kg4RecordCert.betaExact * Qit04Kg4RecordCert.betaExact) *
+      Qit04Kg4RecordCert.u2Max * Qit04Kg4RecordCert.v2Max <
+    (Qit04Kg4RecordCert.nIntExpected.toNat * Qit04Kg4RecordCert.nIntExpected.toNat) *
+      (1000000 * 1000000) :=
+  Qit04Kg4RecordCert.kg4_exceeds_1486089
+
+example :
+    148579 * 148579 * (Qit04Kg4RecordCert.betaExact * Qit04Kg4RecordCert.betaExact) *
+      Qit04Kg4RecordCert.u2Max * Qit04Kg4RecordCert.v2Max <
+    (Qit04Kg4RecordCert.nIntExpected.toNat * Qit04Kg4RecordCert.nIntExpected.toNat) *
+      (100000 * 100000) :=
+  Qit04Kg4RecordCert.kg4_beats_pra2026_148579
+
+/-! ## Module 6: `Qit04Kg6RecordCert` — Real 6D–9D Grothendieck Constant World Record (`K_G(6..9) > 1.501075 > 3/2 > 1.49339`, 5 Headline Theorems) -/
+
+example :
+    Qit04Kg6RecordCert.xOpt.length = 63 ∧
+    Qit04Kg6RecordCert.xOpt.all (fun x => decide (x = 1 ∨ x = -1)) = true :=
+  Qit04Kg6RecordCert.xOpt_valid
+
+example :
+    Qit04Kg6RecordCert.uVecs.length = 63 ∧
+    Qit04Kg6RecordCert.allSqNorm6Le Qit04Kg6RecordCert.uVecs Qit04Kg6RecordCert.u2Max = true :=
+  Qit04Kg6RecordCert.uVecs_norm_bound
+
+example :
+    1501075 * 1501075 * (Qit04Kg6RecordCert.betaExact * Qit04Kg6RecordCert.betaExact) *
+      Qit04Kg6RecordCert.u2Max * Qit04Kg6RecordCert.v2Max <
+    (Qit04Kg6RecordCert.nIntExpected.toNat * Qit04Kg6RecordCert.nIntExpected.toNat) *
+      (1000000 * 1000000) :=
+  Qit04Kg6RecordCert.kg6_exceeds_1501075
+
+example :
+    3 * 3 * (Qit04Kg6RecordCert.betaExact * Qit04Kg6RecordCert.betaExact) *
+      Qit04Kg6RecordCert.u2Max * Qit04Kg6RecordCert.v2Max <
+    (Qit04Kg6RecordCert.nIntExpected.toNat * Qit04Kg6RecordCert.nIntExpected.toNat) *
+      (2 * 2) :=
+  Qit04Kg6RecordCert.kg6_exceeds_three_halves
+
+example :
+    149339 * 149339 * (Qit04Kg6RecordCert.betaExact * Qit04Kg6RecordCert.betaExact) *
+      Qit04Kg6RecordCert.u2Max * Qit04Kg6RecordCert.v2Max <
+    (Qit04Kg6RecordCert.nIntExpected.toNat * Qit04Kg6RecordCert.nIntExpected.toNat) *
+      (100000 * 100000) :=
+  Qit04Kg6RecordCert.kg6_beats_pra2026_149339
+
+/-! ## Strict `#guard_msgs` Axiom Pinning Across All 37 Headline Theorems -/
 
 /-- info: 'S.collatz_wielandt_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -244,5 +347,73 @@ example (vals : List Int) (tau : Int)
 /-- info: 'SnapGateSoundness.decoy_batch_zero_phantoms' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SnapGateSoundness.decoy_batch_zero_phantoms
+
+/-- info: 'Qit04Kg3RecordCert.l1Norm_zipAdd_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg3RecordCert.l1Norm_zipAdd_le
+
+/-- info: 'Qit04Kg3RecordCert.locked_col_pos_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg3RecordCert.locked_col_pos_exact
+
+/-- info: 'Qit04Kg3RecordCert.int16_abs_safe' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg3RecordCert.int16_abs_safe
+
+/-- info: 'Qit04Kg3RecordCert.ratio_transitivity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg3RecordCert.ratio_transitivity
+
+/-- info: 'Qit04Kg3RecordCert.xOpt_valid' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg3RecordCert.xOpt_valid
+
+/-- info: 'Qit04Kg3RecordCert.uVecs_norm_bound' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg3RecordCert.uVecs_norm_bound
+
+/-- info: 'Qit04Kg3RecordCert.kg3_exceeds_1437226' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg3RecordCert.kg3_exceeds_1437226
+
+/-- info: 'Qit04Kg3RecordCert.kg3_beats_pra2026_143670' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg3RecordCert.kg3_beats_pra2026_143670
+
+/-- info: 'Qit04Kg4RecordCert.xOpt_valid' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg4RecordCert.xOpt_valid
+
+/-- info: 'Qit04Kg4RecordCert.uVecs_norm_bound' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg4RecordCert.uVecs_norm_bound
+
+/-- info: 'Qit04Kg4RecordCert.kg4_exceeds_1486089' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg4RecordCert.kg4_exceeds_1486089
+
+/-- info: 'Qit04Kg4RecordCert.kg4_beats_pra2026_148579' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg4RecordCert.kg4_beats_pra2026_148579
+
+/-- info: 'Qit04Kg6RecordCert.xOpt_valid' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg6RecordCert.xOpt_valid
+
+/-- info: 'Qit04Kg6RecordCert.uVecs_norm_bound' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg6RecordCert.uVecs_norm_bound
+
+/-- info: 'Qit04Kg6RecordCert.kg6_exceeds_1501075' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg6RecordCert.kg6_exceeds_1501075
+
+/-- info: 'Qit04Kg6RecordCert.kg6_exceeds_three_halves' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg6RecordCert.kg6_exceeds_three_halves
+
+/-- info: 'Qit04Kg6RecordCert.kg6_beats_pra2026_149339' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg6RecordCert.kg6_beats_pra2026_149339
 
 end CounterexampleCert.Challenge

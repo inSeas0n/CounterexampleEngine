@@ -22,7 +22,24 @@
     "SnapGateSoundness.lipschitz_snap_margin_sound",
     "SnapGateSoundness.scaled_lipschitz_snap_sound",
     "SnapGateSoundness.decoy_quarantine_zero_phantom",
-    "SnapGateSoundness.decoy_batch_zero_phantoms"
+    "SnapGateSoundness.decoy_batch_zero_phantoms",
+    "Qit04Kg3RecordCert.l1Norm_zipAdd_le",
+    "Qit04Kg3RecordCert.locked_col_pos_exact",
+    "Qit04Kg3RecordCert.int16_abs_safe",
+    "Qit04Kg3RecordCert.ratio_transitivity",
+    "Qit04Kg3RecordCert.xOpt_valid",
+    "Qit04Kg3RecordCert.uVecs_norm_bound",
+    "Qit04Kg3RecordCert.kg3_exceeds_1437226",
+    "Qit04Kg3RecordCert.kg3_beats_pra2026_143670",
+    "Qit04Kg4RecordCert.xOpt_valid",
+    "Qit04Kg4RecordCert.uVecs_norm_bound",
+    "Qit04Kg4RecordCert.kg4_exceeds_1486089",
+    "Qit04Kg4RecordCert.kg4_beats_pra2026_148579",
+    "Qit04Kg6RecordCert.xOpt_valid",
+    "Qit04Kg6RecordCert.uVecs_norm_bound",
+    "Qit04Kg6RecordCert.kg6_exceeds_1501075",
+    "Qit04Kg6RecordCert.kg6_exceeds_three_halves",
+    "Qit04Kg6RecordCert.kg6_beats_pra2026_149339"
   ],
   "permitted_axioms": [
     "propext",
@@ -33,18 +50,22 @@
   "lake_dir": "lean",
   "lean_toolchain": "leanprover/lean4:v4.37.0",
   "challenge_file": "lean/Challenge.lean",
-  "comparator_hash": "1ecc56a168fd64f547fca43d30aa69e584e03e1a30da07bb1453c04c7f1863f3",
+  "comparator_hash": "31ab1df434fc2b8ed4b93d8d6210e04328d65f92107bc10935999583606b94c4",
   "file_sha256": {
-    "lean/Challenge.lean": "9f98f6072d81ff7db355ebe032985a3f0bc24ac252cef0634bbddf5c93debd86",
-    "lean/CounterexampleCert.lean": "feffabd001b8677f7f96c0a7adf3b209e72582df7db013c9e32d9cb2fb5e5119",
-    "lean/SpectralCertLib.lean": "5fff678a13e93305b7ecb36bc33a66fad515c9de45ad43719c8dcf4a3187739b",
+    "lean/Challenge.lean": "d58def3f7fde18408fdfc5bfc3f7c304958e40cbf786d272a7e108d68f6a23cc",
+    "lean/CounterexampleCert.lean": "7c09b469d3aaf19e4dd55480c845c8263eaaddbda3ddc5ebb8c8ae830da8ada5",
     "lean/E8MotifBridge.lean": "1bdc0dd12a65a95f830181e3c227bdcb4b86821305ca3c0b18c6c914dc9428d5",
-    "lean/SnapGateSoundness.lean": "14e69f6dd66dcd80263af749f5a165d3f5545e164f59f885ecbd02d5ecc644b8",
-    "lean/VerifyAxioms.lean": "21b56b7f06e783eeac5b8839360fb15d9ace425ab86d32a999357a899bb198ba",
     "lean/EmitGoldenVectors.lean": "67a2a145757b45f92cd0386c0ba75d58174f45f44e56b0c63507c059fdd094bf",
-    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
-    "lean/lakefile.toml": "881babbb16a0d23f884a86e443377bb80d3679a216e84cf58ef2c4fdd06e0965",
-    "lean/lake-manifest.json": "5cbf54cf102b3da99cbba01a23a575ba7cb4a78c6d9828a5eb359e85347c4dc2"
+    "lean/NonVacuity.lean": "f78b9ac07a8d17d995793814623ad36d3cafa6b9952473c627e03829a9ac0a5e",
+    "lean/Qit04Kg3RecordCert.lean": "e4aaf8369145d783f343a0bd0db0d656e048bdd3824ca33b961e0ad1dbfee92c",
+    "lean/Qit04Kg4RecordCert.lean": "ca62d63b1002003bac43757a30ff13fc3d826881c17565acf0767e830c815879",
+    "lean/Qit04Kg6RecordCert.lean": "71913d6a08f00a6271bf09eaa7bd9a8ba2803a0111c7cffc78bb86b825f966c4",
+    "lean/SnapGateSoundness.lean": "14e69f6dd66dcd80263af749f5a165d3f5545e164f59f885ecbd02d5ecc644b8",
+    "lean/SpectralCertLib.lean": "3bfefdb3a1139f889a96bfdd5d422596db16eb93af00d3f80aa9101ca0ed90ce",
+    "lean/VerifyAxioms.lean": "8c6e92d459037ec309c05f7028ac15f74f7f531b2215bd03230de18398a964d5",
+    "lean/lake-manifest.json": "5cbf54cf102b3da99cbba01a23a575ba7cb4a78c6d9828a5eb359e85347c4dc2",
+    "lean/lakefile.toml": "e9c15ca9b7316b62747d08d317d696d57381b68b7af7199c392b33c3dfe20943",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
   },
   "paranoid_kernel_receipt": {
     "lean_check_level": "KERNEL_PARANOID",
@@ -58,8 +79,8 @@
     "kernels_skipped": [
       "lean4lean:incompatible_olean_header_v4.37.0"
     ],
-    "paranoid_theorems_checked": 20,
-    "note": "Unified 3-module Pure-Init Lean 4.37.0 tower (80 total theorems: 50 SpectralCertLib <= {propext, Classical.choice, Quot.sound}, 15 E8MotifBridge <= {propext} with 0 Classical.choice, 15 SnapGateSoundness <= {propext} with 0 Classical.choice; 0 Mathlib, 0 sorryAx, 0 native_decide, 0 Lean.ofReduceBool, 0 grind); 20 headline theorems replay cleanly across 5/5 independent kernels (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).",
+    "paranoid_theorems_checked": 37,
+    "note": "Unified 6-module Pure-Init Lean 4.37.0 tower (194 public core theorems + 7 NonVacuity witnesses: 53 SpectralCertLib, 15 zero-Classical.choice E8MotifBridge, 15 zero-Classical.choice SnapGateSoundness, 30 Qit04Kg3RecordCert certifying K_G(3) >= 1.437226923371 > 1.43670 PRA 2026, 46 Qit04Kg4RecordCert certifying K_G(4) >= 1.486089529687 > 1.48579 PRA 2026, and 35 Qit04Kg6RecordCert certifying K_G(6..9) >= 1.501075710016 > 3/2 > 1.49339 PRA 2026 Table 2b with v_W^(6) <= 0.666188916 < 2/3; 0 Mathlib, 0 sorryAx, 0 native_decide, 0 Lean.ofReduceBool, 0 grind); 37 headline theorems replay cleanly across 5/5 independent kernels (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron) with C3/A Diffo parity.",
     "verify_command": "agy-verify publish-audit --repo CounterexampleEngine --site-root \"\" --paranoid --palomar-ready --pretty"
   }
 }

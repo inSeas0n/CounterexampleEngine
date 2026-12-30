@@ -376,16 +376,20 @@ def test_lean_tower_counts_and_palomar_metadata_integrity() -> None:
     c_spec = len(thm_re.findall((LEAN_DIR / "SpectralCertLib.lean").read_text(encoding="utf-8")))
     c_e8 = len(thm_re.findall((LEAN_DIR / "E8MotifBridge.lean").read_text(encoding="utf-8")))
     c_snap = len(thm_re.findall((LEAN_DIR / "SnapGateSoundness.lean").read_text(encoding="utf-8")))
-    assert c_spec == 50
+    assert c_spec == 53
     assert c_e8 == 15
     assert c_snap >= 10
-    assert c_spec + c_e8 + c_snap >= 75
+    assert c_spec + c_e8 + c_snap >= 78
 
     # Zero forbidden tokens in code (comments stripped) across all positive Lean source modules
     pos_files = [
         "SpectralCertLib.lean",
         "E8MotifBridge.lean",
         "SnapGateSoundness.lean",
+        "Qit04Kg3RecordCert.lean",
+        "Qit04Kg4RecordCert.lean",
+        "Qit04Kg6RecordCert.lean",
+        "NonVacuity.lean",
         "CounterexampleCert.lean",
         "Challenge.lean",
         "VerifyAxioms.lean",

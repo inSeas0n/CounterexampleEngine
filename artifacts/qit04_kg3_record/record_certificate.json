@@ -1,0 +1,108 @@
+{
+  "schema_version": "wave69.qit04_world_record_cert.v1",
+  "config": "ih_76_id_dm_x_241_sc192_tau00",
+  "shape": [
+    76,
+    241
+  ],
+  "beta_exact": 283936,
+  "max_col_l1": 5996,
+  "total_l1": 1037210,
+  "record_pra_2026": "1.43670",
+  "exact_55digit_kg3_lb_12": "1.437226923371",
+  "exact_55digit_kg3_lb_55": "1.437226923371628792825854525367555049869670766456841168",
+  "q_lo_55": "408080.46371444692555268963947138537146799",
+  "denom_hi_55": "283936.0000000000922838875699667598878709333333328242199",
+  "u_max_hi_55": "1.000000000000000130753989818793549851697073233416354209",
+  "v_max_hi_55": "1.000000000000000194262519429652412181036772421959522985",
+  "primary_i16_bnb": {
+    "exact_certified": true,
+    "orbits_certified": 688,
+    "orbits_total": 688,
+    "order_mode": "rev_farthest_s2",
+    "k_leaf": 4,
+    "beta_exact": 283936,
+    "nodes_visited": 8312082972,
+    "pruned_beta": 7897452920,
+    "pruned_lock": 199441655,
+    "exact_lock": 0,
+    "leaves_evaluated": 125803312,
+    "cert_wall_s": 50.859,
+    "tail_info": {
+      "tail_beta_0": 269280,
+      "tail_beta_5": 259932,
+      "tail_beta_10": 236186,
+      "tail_beta_20": 171548,
+      "blocks_cached": 234,
+      "elapsed_s": 1.897
+    }
+  },
+  "cold_start_i32_indep_bnb": {
+    "exact_certified": true,
+    "kernel": "int32_avx512",
+    "order_mode": "farthest_s2",
+    "k_leaf": 4,
+    "init_seed_minus1": 283935,
+    "rediscovered_exact_witness": true,
+    "beta_exact": 283936,
+    "orbits_certified": 688,
+    "nodes_visited": 22515048691,
+    "leaves_evaluated": 174254048,
+    "cert_wall_s": 284.34,
+    "tail_info": {
+      "tail_beta_0": 269280,
+      "tail_beta_5": 260634,
+      "tail_beta_10": 235614,
+      "tail_beta_20": 181102,
+      "blocks_cached": 234,
+      "elapsed_s": 2.022
+    }
+  },
+  "independent_2kernel_parity": true,
+  "third_zero_recursion_exhaustive_gray_bnb": {
+    "exact_certified": true,
+    "kernel": "int16_avx512",
+    "tail_beta_method": "zero_recursion_exhaustive_gray_le30_2blk",
+    "tail_beta_0": 269280,
+    "tail_beta_build_s": 3.73,
+    "init_seed_minus1": 283935,
+    "beta_exact": 283936,
+    "orbits_certified": 688,
+    "nodes_visited": 22177917486,
+    "cert_wall_s": 105.211
+  },
+  "group_and_orbit_audit": {
+    "group_order": 120,
+    "bijections_verified": 120,
+    "prefix_16_invariant": 120,
+    "forward_orbit_coverage": "32768/32768",
+    "standalone_verifier_pass": true
+  },
+  "lean4_certificate": {
+    "toolchain": "leanprover/lean4:v4.37.0",
+    "file": "lean/Qit04Kg3RecordCert.lean",
+    "flags": [
+      "-DwarningAsError=true",
+      "-Dwarn.sorry=true"
+    ],
+    "mathlib_imports": 0,
+    "sorry_axioms": 0,
+    "native_decide": 0,
+    "zero_axiom_theorems": [
+      "xOpt_valid",
+      "yOpt_valid",
+      "uVecs_norm_bound",
+      "vVecs_norm_bound",
+      "kg3_exceeds_1437226"
+    ],
+    "exact_int_scale": 10000000,
+    "exact_int_lb": "1.437226",
+    "pra2026_beat_theorem": "kg3_beats_pra2026_143670",
+    "compile_time_s": 11.964,
+    "negative_controls_rejected": [
+      "lean/neg/neg_01_overclaim_143723.lean",
+      "lean/neg/neg_02_corrupted_beta_283935.lean"
+    ]
+  },
+  "werner_visibility_3d_ub": "0.695784349"
+}

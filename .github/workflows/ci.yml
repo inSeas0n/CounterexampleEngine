@@ -28,7 +28,7 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Build 3-module Lean 4.37.0 tower & Challenge.lean
+      - name: Build 6-module Lean 4.37.0 tower & Challenge.lean
         working-directory: lean
         run: |
           lean --version
@@ -65,7 +65,7 @@ jobs:
           lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
           git diff --exit-code ../artifacts/golden_vectors.json
 
-      - name: Verify all 8 lean/neg/neg_01..neg_08.lean & legacy negative controls fail closed
+      - name: Verify all 14 lean/neg/neg_01..neg_14.lean & legacy negative controls fail closed
         working-directory: lean
         run: |
           COUNT=0
@@ -77,7 +77,7 @@ jobs:
             echo "PASS (rejected): $f"
             COUNT=$((COUNT + 1))
           done
-          test "$COUNT" -ge 8
+          test "$COUNT" -ge 14
           for legacy in E8MotifBridge_Neg.lean SpectralCertLib_Neg.lean; do
             if lake env lean -D warningAsError=true -D warn.sorry=true "$legacy"; then
               echo "FAIL: legacy negative control unexpectedly passed: $legacy"
@@ -111,7 +111,7 @@ jobs:
       - name: Run ruff lint
         run: ruff check .
 
-      - name: Run golden-vector, Z3, Palomar integrity, parity & Zero-PII suite
+      - name: Run golden-vector, QIT-04 standalone, C3/A Diffo, Z3, Palomar integrity & Zero-PII suite
         env:
           PYTHONPATH: src:.
-        run: pytest -v tests/test_lean_palomar_and_golden_vectors.py
+        run: pytest -v tests/test_lean_palomar_and_golden_vectors.py tests/test_diffo_golden_parity.py tests/test_qit04_kg3_record.py tests/test_qit04_kg4_record.py tests/test_qit04_kg6_record.py

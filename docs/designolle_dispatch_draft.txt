@@ -1,0 +1,35 @@
+Subject: Improved certified lower bounds K_G(3) >= 1.437226923371, K_G(4) >= 1.486089529687, and K_G(6..9) >= 1.501075710016 > 3/2
+
+Dear Dr. Designolle and colleagues,
+
+I am writing to share three independently certified improvements to the lower bounds on the real Grothendieck constants K_G(3), K_G(4), and K_G(6..9), improving on the rigorously certified bounds K_G(3) > 1.43670 (97 x 97), K_G(4) > 1.48579 (60 x 360), and K_G(5..9) > 1.49339 (65 x 385 via d=5 monotonicity) reported in Table 2b of your Physical Review A paper (Phys. Rev. A 113, 022401, 2026; arXiv:2409.03739v2).
+
+1. Real 3D Grothendieck Constant K_G(3) (witness ih_76_id_dm_x_241_sc192_tau00):
+- Bell matrix shape: 76 x 241 integer matrix M_int, invariant under the 120-element icosahedral group I_h (verified across all 120 signed permutations on both Alice and Bob settings).
+- Exact classical bound: beta_cl(M_int) = 283,936, achieved by explicit {+1, -1} witness vectors (x_opt, y_opt) and certified exhaustively across all 688 symmetry-reduced prefix-16 orbits by independent exact AVX-512 Branch-and-Bound certifiers (int16 and cold-start int32).
+- Certified lower bound on K_G(3): 1.437226923371 (+0.000526923371 above 1.43670), using exact 120-digit numerator arithmetic and 55-digit outward-rounded Decimal intervals (3D Werner state visibility upper bound v_W^(3) <= 0.695784349).
+- Formal machine-checked certificate: Pure-Init Lean 4.37.0 module Qit04Kg3RecordCert.lean (0 Mathlib, 0 sorryAx, 0 native_decide), replayed across 5 independent Lean kernels alongside failing kernel negative controls.
+
+2. Real 4D Grothendieck Constant K_G(4) (witness h4_60x720_VEC_sc128_tau00):
+- Bell matrix shape: 60 x 720 integer matrix M_int (600-cell vertices x union of 600-cell vertices, 120-cell vertices, and 600-cell edge midpoints), strictly invariant under the 7,200-element projective 600-cell symmetry group H_4 / {+-I} (verified across all 5 group generators and all 120 elements of the vertex stabilizer H_v).
+- Exact classical bound: beta_cl(M_int) = 167,916, achieved by explicit {+1, -1} witness vectors (x_opt, y_opt) and certified exhaustively across all 9,436 symmetry-reduced prefix-21 orbits (k_free = 39) by independent exact AVX-512 Branch-and-Bound certifiers (register-pinned int16 and independent int32 cross-check, plus inflated-target negative control).
+- Certified lower bound on K_G(4): 1.486089529687 (+0.000299529687 above 1.48579), using exact 140-digit numerator arithmetic and 55-digit outward-rounded Decimal intervals.
+- Formal machine-checked certificate: Pure-Init Lean 4.37.0 module Qit04Kg4RecordCert.lean (0 Mathlib, 0 sorryAx, 0 native_decide), replayed across 5 independent Lean kernels alongside two failing kernel negative controls.
+
+3. Real 6D–9D Grothendieck Constants K_G(6), K_G(7), K_G(8), K_G(9) > 3/2 (witness e6_468_rorth_sd50_21):
+- Bell matrix shape: 63 x 468 integer matrix M_int (27 Schlafli 2_21 lines + 36 E_6 root lines in R^6 on Alice; 468 E_6-invariant rays on Bob), strictly invariant under the 51,840-element projective Weyl group Aut(E_6)/{+-I} ~= W(E_6) (full Aut(E_6) order 103,680; vertex stabilizer order 1,920; verified across all 5 generators on both Alice and Bob settings).
+- Exact classical bound: beta_cl(M_int) = 68,862, achieved by explicit {+1, -1} witness vectors (x_opt, y_opt) and certified exhaustively across all 2,743 exact Aut(E_6)/{+-I} prefix-27 orbits (exact Orbit-Stabilizer cover sum == 2^26 = 67,108,864; k_free = 36) by two independent exact AVX-512 Branch-and-Bound certifiers (register-pinned int16: 357,853,307 nodes in 76.37s; independent int32: 358,664,414 nodes in 113.36s; both timed_out=False, best_orbit=-1) plus inflated-target negative control (target = 68,861 caught 68,862 in 19.91s).
+- Certified lower bound on K_G(6) (and by monotonicity K_G(7), K_G(8), K_G(9)): 1.501075710016 (+0.001075710016 strictly above the 3/2 = 1.50000 milestone and +0.007685710016 above 1.49339), using exact 140-digit numerator arithmetic and 55-digit outward-rounded Decimal intervals (6D Werner state visibility upper bound v_W^(6) <= 0.666188916 < 2/3).
+- Formal machine-checked certificate: Pure-Init Lean 4.37.0 module Qit04Kg6RecordCert.lean (0 Mathlib, 0 sorryAx, 0 native_decide, zero-axiom kg6_exceeds_three_halves and kg6_exceeds_1501075), replayed across 5 independent Lean kernels alongside two failing kernel negative controls.
+
+All witness data, zero-dependency standalone Python verifiers (scripts/qit04_kg{3,4,6}_record/verify_record_standalone.py), and Pure-Init Lean 4.37.0 certificates are openly archived under MIT license in CounterexampleEngine v2.0.0:
+- Repository: https://github.com/inSeas0n/CounterexampleEngine
+- Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25492832
+
+Please let me know if you would like any additional verification artifacts or details.
+
+Best regards,
+Jordan D. Endres
+Independent Researcher, Madison, WI
+ORCID: https://orcid.org/0009-0007-1081-324X
+https://jordanendres.com
