@@ -233,7 +233,33 @@ example :
       (100000 * 100000) :=
   Qit04Kg4RecordCert.kg4_beats_pra2026_148579
 
-/-! ## Module 6: `Qit04Kg6RecordCert` — Real 6D–9D Grothendieck Constant World Record (`K_G(6..9) > 1.501075 > 3/2 > 1.49339`, 5 Headline Theorems) -/
+/-! ## Module 6: `Qit04Kg5RecordCert` — Real 5D Grothendieck Constant World Record (`K_G(5) > 1.497696 > 1.49339`, 4 Headline Theorems) -/
+
+example :
+    Qit04Kg5RecordCert.xOpt.length = 65 ∧
+    Qit04Kg5RecordCert.xOpt.all (fun x => decide (x = 1 ∨ x = -1)) = true :=
+  Qit04Kg5RecordCert.xOpt_valid
+
+example :
+    Qit04Kg5RecordCert.uVecs.length = 65 ∧
+    Qit04Kg5RecordCert.allSqNorm5Le Qit04Kg5RecordCert.uVecs Qit04Kg5RecordCert.u2Max = true :=
+  Qit04Kg5RecordCert.uVecs_norm_bound
+
+example :
+    1497696 * 1497696 * (Qit04Kg5RecordCert.betaCertifiedUb * Qit04Kg5RecordCert.betaCertifiedUb) *
+      Qit04Kg5RecordCert.u2Max * Qit04Kg5RecordCert.v2Max <
+    (Qit04Kg5RecordCert.nIntExpected.toNat * Qit04Kg5RecordCert.nIntExpected.toNat) *
+      (1000000 * 1000000) :=
+  Qit04Kg5RecordCert.kg5_exceeds_1497696
+
+example :
+    149339 * 149339 * (Qit04Kg5RecordCert.betaCertifiedUb * Qit04Kg5RecordCert.betaCertifiedUb) *
+      Qit04Kg5RecordCert.u2Max * Qit04Kg5RecordCert.v2Max <
+    (Qit04Kg5RecordCert.nIntExpected.toNat * Qit04Kg5RecordCert.nIntExpected.toNat) *
+      (100000 * 100000) :=
+  Qit04Kg5RecordCert.kg5_beats_pra2026_149339
+
+/-! ## Module 7: `Qit04Kg6RecordCert` — Real 6D–9D Grothendieck Constant World Record (`K_G(6..9) > 1.501075 > 3/2 > 1.49339`, 5 Headline Theorems) -/
 
 example :
     Qit04Kg6RecordCert.xOpt.length = 63 ∧
@@ -266,7 +292,7 @@ example :
       (100000 * 100000) :=
   Qit04Kg6RecordCert.kg6_beats_pra2026_149339
 
-/-! ## Strict `#guard_msgs` Axiom Pinning Across All 37 Headline Theorems -/
+/-! ## Strict `#guard_msgs` Axiom Pinning Across All 41 Headline Theorems -/
 
 /-- info: 'S.collatz_wielandt_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -395,6 +421,22 @@ example :
 /-- info: 'Qit04Kg4RecordCert.kg4_beats_pra2026_148579' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Qit04Kg4RecordCert.kg4_beats_pra2026_148579
+
+/-- info: 'Qit04Kg5RecordCert.xOpt_valid' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg5RecordCert.xOpt_valid
+
+/-- info: 'Qit04Kg5RecordCert.uVecs_norm_bound' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg5RecordCert.uVecs_norm_bound
+
+/-- info: 'Qit04Kg5RecordCert.kg5_exceeds_1497696' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg5RecordCert.kg5_exceeds_1497696
+
+/-- info: 'Qit04Kg5RecordCert.kg5_beats_pra2026_149339' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Qit04Kg5RecordCert.kg5_beats_pra2026_149339
 
 /-- info: 'Qit04Kg6RecordCert.xOpt_valid' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in

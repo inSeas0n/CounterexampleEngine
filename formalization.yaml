@@ -2,17 +2,19 @@
 version: "v0.4"
 
 project:
-  name: "CounterexampleEngine v2.0.0: Silicon-Accelerated Counterexample Discovery, Triple QIT-04 K_G(3)/K_G(4)/K_G(6..9) World Records & Pure-Init Lean 4.37.0 Soundness Tower"
+  name: "CounterexampleEngine v2.1.0: Silicon-Accelerated Counterexample Discovery, Complete Unbroken d = 3..9 QIT-04 K_G(3..9) World Records & Pure-Init Lean 4.37.0 Soundness Tower"
   description: >-
-    Unified 6-module Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorryAx, 0 native_decide,
+    Unified 7-module Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorryAx, 0 native_decide,
     0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 grind) verification tower for CounterexampleEngine
-    v2.0.0 (194 public core theorems + 7 NonVacuity.lean witnesses: 53 in SpectralCertLib,
+    v2.1.0 (238 public core theorems + 8 NonVacuity.lean witnesses: 53 in SpectralCertLib,
     15 zero-Classical.choice in E8MotifBridge, 15 zero-Classical.choice in SnapGateSoundness,
     30 in Qit04Kg3RecordCert certifying K_G(3) >= 1.437226923371 > 1.43670, 46 in
-    Qit04Kg4RecordCert certifying K_G(4) >= 1.486089529687 > 1.48579, and 35 in
-    Qit04Kg6RecordCert certifying K_G(6..9) >= 1.501075710016 > 3/2 > 1.49339, PRA 2026 Table 2b).
-    Paired with 37 #guard_msgs-pinned Challenge.lean headline theorems, 14 kernel-failing
-    negative controls (lean/neg/neg_01..neg_14.lean), 20 executable Lean-to-Python/Flint/Z3
+    Qit04Kg4RecordCert certifying K_G(4) >= 1.486089529687 > 1.48579, 44 in
+    Qit04Kg5RecordCert certifying K_G(5) >= 1.497696750267 > 1.49339 with exact beta_exact = 129,704
+    via dual int16/int32 RTX sm_89 NVRTC BnB, and 35 in Qit04Kg6RecordCert certifying
+    K_G(6..9) >= 1.501075710016 > 3/2 > 1.49339, PRA 2026 Table 2b).
+    Paired with 41 #guard_msgs-pinned Challenge.lean headline theorems, 16 kernel-failing
+    negative controls (lean/neg/neg_01..neg_16.lean), 20 executable Lean-to-Python/Flint/Z3
     golden vectors (artifacts/golden_vectors.json), standalone 55-digit outward Decimal QIT-04
     verifiers, and 5/5 independent Palomar kernel replays.
   authors:
@@ -34,7 +36,7 @@ classification:
     - "15A18"
 
 sources:
-  - title: "CounterexampleEngine v2.0.0: GPU Differentiable Relaxation, AVX-512 Exact Search, Triple QIT-04 K_G(3)/K_G(4)/K_G(6..9) World Records, and Pure-Init Lean 4.37.0 Disproof Certification"
+  - title: "CounterexampleEngine v2.1.0: GPU Differentiable Relaxation, RTX sm_89 & AVX-512 Exact Search, Complete d = 3..9 QIT-04 K_G(3..9) World Records, and Pure-Init Lean 4.37.0 Disproof Certification"
     authors:
       - "Jordan D. Endres"
     id: "https://github.com/inSeas0n/CounterexampleEngine"
@@ -58,14 +60,14 @@ automation:
       models:
         - "Gemini 4 Neon xHigh"
       framework: "Antigravity"
-      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs axiom pinning across 37 Challenge theorems (0 Classical.choice on E8MotifBridge, SnapGateSoundness, and core K_G(3)/K_G(4)/K_G(6..9) integer bounds), 14/14 kernel negative controls, 20 differential golden vectors, Z3 5.5.0 laws, and 5-kernel Palomar replay"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs axiom pinning across 41 Challenge theorems (0 Classical.choice on E8MotifBridge, SnapGateSoundness, and core K_G(3)/K_G(4)/K_G(5)/K_G(6..9) integer bounds), 16/16 kernel negative controls, 20 differential golden vectors, Z3 5.5.0 laws, and 5-kernel Palomar replay"
       cost:
         hardware: "CPU-only Lean 4.37.0 verification (0 B GPU); bounded RTX 4070 Ti SUPER sm_89 runtime parity"
   notes: >-
     Research direction, formalization design, and verification gates were directed and reviewed
-    by Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all 194 public core Pure-Init
-    Lean 4.37.0 theorems (+ 7 NonVacuity witnesses), 14 failing negative controls, 20 differential
-    golden vectors, Z3 5.5.0 proofs, AVX-512/GPU hardware checks, and independent external kernel
+    by Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all 238 public core Pure-Init
+    Lean 4.37.0 theorems (+ 8 NonVacuity witnesses), 16 failing negative controls, 20 differential
+    golden vectors, Z3 5.5.0 proofs, sm_89/AVX-512 hardware checks, and independent external kernel
     replays (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were independently
     machine-checked. Affiliation Disclaimer: This work is independent research by Jordan D. Endres
     and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC,
@@ -73,14 +75,15 @@ automation:
 
 status:
   scope: >-
-    Covers 194 public core Pure-Init Lean 4.37.0 theorems (+ 7 NonVacuity.lean witnesses) across
+    Covers 238 public core Pure-Init Lean 4.37.0 theorems (+ 8 NonVacuity.lean witnesses) across
     SpectralCertLib.lean (53 theorems), E8MotifBridge.lean (15 theorems, 0 Classical.choice),
     SnapGateSoundness.lean (15 theorems, 0 Classical.choice), Qit04Kg3RecordCert.lean (30 theorems,
     K_G(3) > 1.437226 > 1.43670), Qit04Kg4RecordCert.lean (46 theorems, K_G(4) > 1.486089 >
-    1.48579), and Qit04Kg6RecordCert.lean (35 theorems, K_G(6..9) > 1.501075 > 3/2 > 1.49339), unified
-    by CounterexampleCert.lean, restated and #guard_msgs-pinned across 37 headline theorems in
+    1.48579), Qit04Kg5RecordCert.lean (44 theorems, K_G(5) > 1.497696 > 1.49339), and
+    Qit04Kg6RecordCert.lean (35 theorems, K_G(6..9) > 1.501075 > 3/2 > 1.49339), unified
+    by CounterexampleCert.lean, restated and #guard_msgs-pinned across 41 headline theorems in
     Challenge.lean, audited in VerifyAxioms.lean, paired with 20 golden vectors in
-    artifacts/golden_vectors.json (via EmitGoldenVectors.lean) and 14 individual failing kernel
+    artifacts/golden_vectors.json (via EmitGoldenVectors.lean) and 16 individual failing kernel
     negative controls in lean/neg/.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -249,6 +252,26 @@ status:
       comparator_config: "comparator.json"
     - declaration: "Qit04Kg4RecordCert.kg4_beats_pra2026_148579"
       file: "lean/Qit04Kg4RecordCert.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Qit04Kg5RecordCert.xOpt_valid"
+      file: "lean/Qit04Kg5RecordCert.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Qit04Kg5RecordCert.uVecs_norm_bound"
+      file: "lean/Qit04Kg5RecordCert.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Qit04Kg5RecordCert.kg5_exceeds_1497696"
+      file: "lean/Qit04Kg5RecordCert.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Qit04Kg5RecordCert.kg5_beats_pra2026_149339"
+      file: "lean/Qit04Kg5RecordCert.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"

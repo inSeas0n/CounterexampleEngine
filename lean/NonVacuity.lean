@@ -91,6 +91,15 @@ theorem nonvac_qit04_kg4_record_inhabitant :
     Qit04Kg4RecordCert.yOpt.length = 720 :=
   ⟨rfl, rfl, rfl, Qit04Kg4RecordCert.yOpt_valid.1⟩
 
+/-- Concrete witness inhabiting `Qit04Kg5RecordCert` (`K_G(5) > 1.497696 > 1.49339` PRA 2026 record). -/
+theorem nonvac_qit04_kg5_record_inhabitant :
+    Qit04Kg5RecordCert.betaPrimal = 129704 ∧
+    Qit04Kg5RecordCert.betaCertifiedUb = 129704 ∧
+    Qit04Kg5RecordCert.u2Max = 1000000000000000000000000 ∧
+    Qit04Kg5RecordCert.xOpt.length = 65 ∧
+    Qit04Kg5RecordCert.yOpt.length = 641 :=
+  ⟨rfl, rfl, rfl, rfl, Qit04Kg5RecordCert.yOpt_valid.1⟩
+
 /-- Concrete witness inhabiting `Qit04Kg6RecordCert` (`K_G(6..9) > 1.501075 > 3/2 > 1.49339` PRA 2026 record). -/
 theorem nonvac_qit04_kg6_record_inhabitant :
     Qit04Kg6RecordCert.betaExact = 68862 ∧

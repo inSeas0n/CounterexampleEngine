@@ -388,6 +388,7 @@ def test_lean_tower_counts_and_palomar_metadata_integrity() -> None:
         "SnapGateSoundness.lean",
         "Qit04Kg3RecordCert.lean",
         "Qit04Kg4RecordCert.lean",
+        "Qit04Kg5RecordCert.lean",
         "Qit04Kg6RecordCert.lean",
         "NonVacuity.lean",
         "CounterexampleCert.lean",

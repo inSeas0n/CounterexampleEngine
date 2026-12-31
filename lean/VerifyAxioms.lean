@@ -65,6 +65,7 @@ import NonVacuity
 #print axioms NonVacuity.nonvac_decoy_quarantine_inhabitant
 #print axioms NonVacuity.nonvac_qit04_kg3_record_inhabitant
 #print axioms NonVacuity.nonvac_qit04_kg4_record_inhabitant
+#print axioms NonVacuity.nonvac_qit04_kg5_record_inhabitant
 #print axioms NonVacuity.nonvac_qit04_kg6_record_inhabitant
 
 -- Module 5: Qit04Kg3RecordCert (QIT-04 K_G(3) >= 1.43722692 > 1.43670 PRA-2026 World Record)
@@ -96,7 +97,20 @@ import NonVacuity
 #print axioms Qit04Kg4RecordCert.kg4_exceeds_1486089
 #print axioms Qit04Kg4RecordCert.kg4_beats_pra2026_148579
 
--- Module 7: Qit04Kg6RecordCert (QIT-04 Part V K_G(6..9) >= 1.50107571 > 3/2 > 1.49339 PRA-2026 World Record)
+-- Module 7: Qit04Kg5RecordCert (QIT-04 Part III K_G(5) >= 1.49769675 > 1.49339 PRA-2026 Exact-Beta Record)
+#print axioms Qit04Kg5RecordCert.ratio_transitivity
+#print axioms Qit04Kg5RecordCert.xOpt_valid
+#print axioms Qit04Kg5RecordCert.yOpt_valid
+#print axioms Qit04Kg5RecordCert.uVecs_norm_bound
+#print axioms Qit04Kg5RecordCert.vVecs_norm_bound
+#print axioms Qit04Kg5RecordCert.classical_witness_l1_exact
+#print axioms Qit04Kg5RecordCert.classical_witness_bilinear_exact
+#print axioms Qit04Kg5RecordCert.classical_primal_le_certified_ub
+#print axioms Qit04Kg5RecordCert.quantum_numerator_exact
+#print axioms Qit04Kg5RecordCert.kg5_exceeds_1497696
+#print axioms Qit04Kg5RecordCert.kg5_beats_pra2026_149339
+
+-- Module 8: Qit04Kg6RecordCert (QIT-04 Part V K_G(6..9) >= 1.50107571 > 3/2 > 1.49339 PRA-2026 World Record)
 #print axioms Qit04Kg6RecordCert.xOpt_valid
 #print axioms Qit04Kg6RecordCert.yOpt_valid
 #print axioms Qit04Kg6RecordCert.uVecs_norm_bound

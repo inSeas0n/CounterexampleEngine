@@ -1,24 +1,22 @@
-# CounterexampleEngine (v2.0.0) — Machine Discovery Card (llms.txt)
+# CounterexampleEngine (v2.1.0) — Machine Discovery Card (llms.txt)
 # Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
 # Repo: https://github.com/inSeas0n/CounterexampleEngine | Site: https://jordanendres.com
-# Concept DOI: https://doi.org/10.5281/zenodo.25492832 (v2.0.0 pending version mint) | Prior v1.0.0: https://doi.org/10.5281/zenodo.25492833
-# Pillar: Pillar II (Silicon & Hardware-Accelerated Search) | License: MIT
+# Concept DOI: https://doi.org/10.5281/zenodo.25492832 (v2.1.0 pending mint) | v1.0.0: https://doi.org/10.5281/zenodo.25492833
+# Pillar: Pillar II (Silicon & Hardware Search) | License: MIT
 # Epistemic Tiers: LEAN_KERNEL, Z3_SMT, HARDWARE_PARITY, EMPIRICAL_BENCH
-# Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio.
+# Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with Google, DeepMind, NVIDIA, AMD, or Springer Nature.
 
 ## Summary
-- Pitch: RTX sm_89 + AVX-512 engine with QIT-04 records K_G(3) >= 1.437226923371, K_G(4) >= 1.486089529687 & K_G(6..9) >= 1.501075710016 > 3/2 (v_W^(6) <= 0.666188916 < 2/3, PRA 2026) and Pure-Init Lean 4.37.0 Palomar 5/5 tower
-- Verified Headline: 194 core (+7 NonVacuity) Lean 4.37.0 thms · 37 Challenge pins · 5/5 KERNEL_PARANOID · C3/A Diffo · 14/14 negs · 20 golden vectors · 8/10 Tier-0 + 0/5 decoys
-- External Status: 0 Mathlib · 0 sorryAx · 0 native_decide · 0 Choice on E8MotifBridge, SnapGateSoundness & K_G(3)/K_G(4)/K_G(6..9) bounds
+- Pitch: RTX sm_89 + AVX-512 engine completing the unbroken d=3..9 QIT-04 Grothendieck tower — K_G(3) >= 1.437226923371, K_G(4) >= 1.486089529687, K_G(5) >= 1.497696750267 (beta_exact=129,704, v_W^(5) <= 0.667691908) & K_G(6..9) >= 1.501075710016 > 3/2 (v_W^(6) <= 0.666188916 < 2/3, PRA 2026)
+- Verified Headline: 238 core (+8 NonVacuity) Lean 4.37.0 thms · 41 Challenge pins · 5/5 KERNEL_PARANOID · C3/A Diffo · 16/16 negs · 20 golden · 8/10 Tier-0 + 0/5 decoys
+- External Status: 0 Mathlib · 0 sorryAx · 0 native_decide · 0 Choice on E8MotifBridge, SnapGateSoundness & K_G(3..9) core bounds
 
 ## Commands
-- Lean 4.37.0 Tower: `cd lean && lake build && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean && lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean`
-- Golden Vectors: `cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean`
-- Fast CPU Parity & QIT-04: `pytest -q tests/test_{lean_palomar_and_golden_vectors,diffo_golden_parity,qit04_kg{3,4,6}_record}.py`
-- Full Calibration Gate: `python -m ce_engine.cli calibrate --min-pass 8 --max-decoy-min 10 --out out/calibration`
+- Lean 4.37.0: `cd lean && lake build && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean && lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean`
+- CPU Parity & QIT-04: `pytest -q tests/test_{lean_palomar_and_golden_vectors,diffo_golden_parity,qit04_kg{3,4,5,6}_record,kg5_sm89_bnb}.py`
+- Calibration Gate: `python -m ce_engine.cli calibrate --min-pass 8 --max-decoy-min 10 --out out/calibration`
 
 ## Key Paths
-- `lean/{CounterexampleCert,SpectralCertLib,E8MotifBridge,SnapGateSoundness,Qit04Kg3RecordCert,Qit04Kg4RecordCert,Qit04Kg6RecordCert,NonVacuity,Challenge,VerifyAxioms,EmitGoldenVectors}.lean`, `lean/neg/neg_01..14.lean`
-- `artifacts/qit04_kg{3,4,6}_record/`, `scripts/qit04_kg{3,4,6}_record/verify_record_standalone.py`, `formalization.yaml`, `comparator.json`, `SHA256SUMS.txt`
-- `src/ce_engine/gpu/tabu_sm89_kernels.cu`, `src/ce_engine/gpu/nvrtc_runner.py`, `src/ce_engine/exact_lane/avx512_graph_bits.cpp`, `src/ce_engine/certify/snap_and_certify.py`
-- `tests/test_lean_palomar_and_golden_vectors.py`, `.github/workflows/ci.yml`
+- `lean/{CounterexampleCert,SpectralCertLib,E8MotifBridge,SnapGateSoundness,Qit04Kg{3,4,5,6}RecordCert,NonVacuity,Challenge,VerifyAxioms,EmitGoldenVectors}.lean`, `lean/neg/neg_01..16.lean`
+- `artifacts/qit04_kg{3,4,5,6}_record/`, `scripts/qit04_kg{3,4,5,6}_record/verify_record_standalone.py`, `formalization.yaml`, `comparator.json`, `SHA256SUMS.txt`
+- `src/ce_engine/gpu/{tabu_sm89_kernels,kg5_shifted_bnb_sm89}.cu`, `src/ce_engine/gpu/{nvrtc_runner,kg5_sm89_runner}.py`, `src/ce_engine/exact_lane/avx512_graph_bits.cpp`

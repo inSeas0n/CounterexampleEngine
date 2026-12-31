@@ -1,6 +1,6 @@
 [project]
 name = "counterexample-engine"
-version = "2.0.0"
+version = "2.1.0"
 description = "Silicon-accelerated differentiable relaxation, AVX-512 exact search, rational witness snapping, and Pure-Init Lean 4.37.0 Palomar 5/5 disproof engine for open mathematical conjectures."
 readme = "README.md"
 license = { text = "MIT" }

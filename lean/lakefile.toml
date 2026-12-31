@@ -1,5 +1,5 @@
 name = "CounterexampleCert"
-version = "2.0.0"
+version = "2.1.0"
 moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
 defaultTargets = [
   "SpectralCertLib",
@@ -7,6 +7,7 @@ defaultTargets = [
   "SnapGateSoundness",
   "Qit04Kg3RecordCert",
   "Qit04Kg4RecordCert",
+  "Qit04Kg5RecordCert",
   "Qit04Kg6RecordCert",
   "CounterexampleCert",
   "NonVacuity",
@@ -28,6 +29,9 @@ name = "Qit04Kg3RecordCert"
 
 [[lean_lib]]
 name = "Qit04Kg4RecordCert"
+
+[[lean_lib]]
+name = "Qit04Kg5RecordCert"
 
 [[lean_lib]]
 name = "Qit04Kg6RecordCert"
