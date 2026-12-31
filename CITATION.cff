@@ -4,11 +4,14 @@ title: "CounterexampleEngine: Silicon-Accelerated Counterexample Discovery and P
 type: software
 version: "2.1.0"
 date-released: "2026-12-31"
-doi: "10.5281/zenodo.25492832"
+doi: "10.5281/zenodo.25824983"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25824983"
+    description: "Zenodo archival Version DOI for CounterexampleEngine v2.1.0"
+  - type: doi
     value: "10.5281/zenodo.25492832"
-    description: "Zenodo concept DOI representing all versions of CounterexampleEngine (v2.1.0 pre-mint branch)"
+    description: "Zenodo concept DOI representing all versions of CounterexampleEngine"
   - type: doi
     value: "10.5281/zenodo.25492833"
     description: "Zenodo prior archival DOI for CounterexampleEngine v1.0.0"
